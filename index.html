@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Explore world destinations for tourism studies: spin the globe, visit landmarks, step into 360° street view." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#07111f" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <title>Globe Traveller</title>
+    <!-- Inline so the loader shows before the app bundle (~750 kB) arrives. -->
+    <style>
+      html, body { margin: 0; height: 100%; background: #07111f; }
+      .boot { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+        background: #07111f; color: #f4f1ea; font: 16px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; transition: opacity 0.4s; }
+      .boot.done { opacity: 0; pointer-events: none; }
+      .boot-globe { width: 84px; height: 84px; border-radius: 50%; position: relative; overflow: hidden;
+        background: radial-gradient(circle at 35% 30%, #9fd8ff, #2465a8 55%, #0b2a4f); box-shadow: 0 0 30px rgba(111, 184, 255, 0.5); }
+      .boot-globe::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px solid transparent; border-top-color: #ffc45c;
+        animation: boot-spin 1s linear infinite; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      .boot-title { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+      .boot-status { color: #93a3b8; font-size: 14px; min-height: 1.2em; }
+    </style>
+  </head>
+  <body>
+    <div class="boot" id="boot">
+      <div class="boot-globe"></div>
+      <div class="boot-title">Globe Traveller</div>
+      <div class="boot-status" id="boot-status">Loading the app…</div>
+    </div>
+    <div id="app"></div>
+    <script type="module" src="/src/pages/main.ts"></script>
+  </body>
+</html>

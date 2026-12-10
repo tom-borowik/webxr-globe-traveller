@@ -1,0 +1,25 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+*:Zone.Identifier
+
+# Secrets: never in the repo
+*.env
+.env*
+.dev.vars*
+.wrangler/
+
+public/xr-profiles/
+
+# Quest app build outputs (keystore + passwords live in ~/.config/step-explorer/)
+dist-apk/
+quest-app/.gradle/
+quest-app/app/build/
+quest-app/build/
+quest-app/*.apk
+quest-app/*.aab
+quest-app/*.idsig
+quest-app/local.properties
+*.keystore
+*.jks

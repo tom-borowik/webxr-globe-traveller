@@ -1,0 +1,15 @@
+{
+  "name": "Globe Traveller",
+  "short_name": "Globe Traveller",
+  "description": "Explore world destinations for tourism studies: spin the globe, visit landmarks, and step into 360° street view.",
+  "start_url": "./?xr=auto",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

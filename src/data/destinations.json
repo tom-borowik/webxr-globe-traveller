@@ -1,0 +1,187 @@
+{
+  "destinations": [
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "France",
+      "lat": 48.8566,
+      "lon": 2.3522,
+      "status": "available",
+      "wikipedia": "Paris",
+      "map": {
+        "provider": "ign-ortho",
+        "zoom": 16,
+        "bbox": [
+          2.284,
+          48.848,
+          2.361,
+          48.892
+        ]
+      },
+      "pois": [
+        {
+          "id": "eiffel-tower",
+          "name": "Eiffel Tower",
+          "category": "Landmark",
+          "lat": 48.85837,
+          "lon": 2.294481,
+          "wikipedia": "Eiffel_Tower",
+          "wikidata": "Q243",
+          "viewpoint": {
+            "lat": 48.85786,
+            "lon": 2.29527
+          },
+          "pano": "2b9ddfde-a342-4424-aaff-2d4414ad2f19"
+        },
+        {
+          "id": "arc-de-triomphe",
+          "name": "Arc de Triomphe",
+          "category": "Monument",
+          "lat": 48.873792,
+          "lon": 2.295028,
+          "wikipedia": "Arc_de_Triomphe",
+          "wikidata": "Q64436",
+          "viewpoint": {
+            "lat": 48.8735,
+            "lon": 2.2941
+          },
+          "pano": "b81ffd26-d8b2-42ce-9945-d57fb199570e"
+        },
+        {
+          "id": "champs-elysees",
+          "name": "Champs-Élysées",
+          "category": "Avenue",
+          "lat": 48.8698,
+          "lon": 2.3075,
+          "wikipedia": "Champs-Élysées",
+          "wikidata": "Q174",
+          "viewpoint": {
+            "lat": 48.8698,
+            "lon": 2.3075
+          },
+          "pano": "de856d79-902b-4a7c-85eb-16d2021ef1fb",
+          "facing": 293
+        },
+        {
+          "id": "place-de-la-concorde",
+          "name": "Place de la Concorde",
+          "category": "Square",
+          "lat": 48.865633,
+          "lon": 2.321236,
+          "wikipedia": "Place_de_la_Concorde",
+          "wikidata": "Q190179",
+          "viewpoint": {
+            "lat": 48.8656,
+            "lon": 2.3212
+          },
+          "pano": "780ad767-b405-448e-825d-b800010edbdc"
+        },
+        {
+          "id": "louvre",
+          "name": "Louvre Museum",
+          "category": "Museum",
+          "lat": 48.861111,
+          "lon": 2.335833,
+          "wikipedia": "Louvre",
+          "wikidata": "Q19675",
+          "viewpoint": {
+            "lat": 48.86138,
+            "lon": 2.33456
+          },
+          "pano": "271e70fb-3c28-458b-b4a5-50963980de86"
+        },
+        {
+          "id": "notre-dame",
+          "name": "Notre-Dame de Paris",
+          "category": "Cathedral",
+          "lat": 48.852968,
+          "lon": 2.349902,
+          "wikipedia": "Notre-Dame_de_Paris",
+          "wikidata": "Q2981",
+          "viewpoint": {
+            "lat": 48.8534,
+            "lon": 2.348
+          },
+          "pano": "dd602ce3-6fca-4c1d-8a28-b1a2d212c1c4"
+        },
+        {
+          "id": "sacre-coeur",
+          "name": "Sacré-Cœur",
+          "category": "Basilica",
+          "lat": 48.886705,
+          "lon": 2.343104,
+          "wikipedia": "Sacré-Cœur,_Paris",
+          "wikidata": "Q188856",
+          "viewpoint": {
+            "lat": 48.8862,
+            "lon": 2.3431
+          },
+          "pano": "ebe50e3b-95e7-4a4b-a7c6-665d1b0e4917"
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "country": "United Kingdom",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "status": "coming-soon",
+      "wikipedia": "London"
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "country": "Italy",
+      "lat": 41.9028,
+      "lon": 12.4964,
+      "status": "coming-soon",
+      "wikipedia": "Rome"
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "country": "United States",
+      "lat": 40.7128,
+      "lon": -74.006,
+      "status": "coming-soon",
+      "wikipedia": "New_York_City"
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "Japan",
+      "lat": 35.6762,
+      "lon": 139.6503,
+      "status": "coming-soon",
+      "wikipedia": "Tokyo"
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "country": "Australia",
+      "lat": -33.8688,
+      "lon": 151.2093,
+      "status": "coming-soon",
+      "wikipedia": "Sydney"
+    },
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "country": "Egypt",
+      "lat": 30.0444,
+      "lon": 31.2357,
+      "status": "coming-soon",
+      "wikipedia": "Cairo"
+    },
+    {
+      "id": "rio",
+      "name": "Rio de Janeiro",
+      "country": "Brazil",
+      "lat": -22.9068,
+      "lon": -43.1729,
+      "status": "coming-soon",
+      "wikipedia": "Rio_de_Janeiro"
+    }
+  ]
+}

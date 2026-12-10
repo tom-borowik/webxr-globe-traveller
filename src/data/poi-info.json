@@ -1,0 +1,246 @@
+{
+  "source": "Wikipedia (CC BY-SA 4.0); images Wikimedia Commons",
+  "fetched": "2026-12-10",
+  "pages": {
+    "Paris": {
+      "title": "Paris",
+      "description": "Capital and largest city of France",
+      "extract": "Paris is the capital and largest city of France, with an estimated city population of 2.04 million in an area of 105.4 km2 (40.7 sq mi), as of January 2026, and a metropolitan population of 13.3 million (2023). Located on the Seine in the centre of the Île-de-France region, it is the largest metropolitan area and fourth-most populous city in the European Union (EU). Paris is nicknamed the \"City of Light\" mainly due to its leading role in the Age of Enlightenment.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg/960px-La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 400,
+        "credit": {
+          "artist": "Yann Caradec from Paris, France",
+          "licence": "CC BY-SA 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques,_Paris_ao%C3%BBt_2014_(2).jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Paris"
+    },
+    "Eiffel_Tower": {
+      "title": "Eiffel Tower",
+      "description": "Tower in Paris, France",
+      "extract": "The Eiffel Tower is a lattice tower on the Champ de Mars in Paris, France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Tour_Eiffel_Wikimedia_Commons.jpg/960px-Tour_Eiffel_Wikimedia_Commons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 1184,
+        "credit": {
+          "artist": "Benh LIEU SONG",
+          "licence": "Public domain",
+          "url": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Eiffel_Tower"
+    },
+    "Arc_de_Triomphe": {
+      "title": "Arc de Triomphe",
+      "description": "Triumphal arch in Paris, France",
+      "extract": "The Arc de Triomphe de l'Étoile, often simply called the Arc de Triomphe, is one of the most famous monuments in Paris, France. It is located at the western end of the Champs-Élysées, at the centre of the Place Charles de Gaulle—formerly known as the \"Place de l'Étoile\"—named for the star-shaped configuration formed by the convergence of twelve radiating avenues. The monument is situated at the intersection of three arrondissements: the 16th, the 17th, and the 8th. Commissioned to honor those who fought and died for France during the French Revolutionary and Napoleonic Wars, the Arc bears the names of French victories and its generals engraved on its inner and outer surfaces. Beneath its vault lies the Tomb of the Unknown Soldier from World War I, marked by an eternal flame commemorating unidentified fallen soldiers of the French Nation.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg/960px-Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "ZeusUpsistos",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Arc_de_Triomphe"
+    },
+    "Champs-Élysées": {
+      "title": "Champs-Élysées",
+      "description": "Avenue in Paris, France",
+      "extract": "The Avenue des Champs-Élysées, usually shortened to the Champs-Élysées, is an avenue in the 8th arrondissement of Paris, France. The avenue is 1.9 kilometres (1.2 mi) long and 70 metres (230 ft) wide, running between the Place de la Concorde in the east and the Place Charles de Gaulle in the west, where the Arc de Triomphe is located. It is known for its theatres, cafés, and luxury shops; as the finish of the Tour de France cycling race; and for its annual Bastille Day military parade.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Avenue_des_Champs-%C3%89lys%C3%A9es_July_24%2C_2009_N1.jpg/960px-Avenue_des_Champs-%C3%89lys%C3%A9es_July_24%2C_2009_N1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "Josh Hallett",
+          "licence": "CC BY-SA 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Avenue_des_Champs-%C3%89lys%C3%A9es_July_24,_2009_N1.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Champs-%C3%89lys%C3%A9es"
+    },
+    "Place_de_la_Concorde": {
+      "title": "Place de la Concorde",
+      "description": "Square in Paris, France",
+      "extract": "The Place de la Concorde, originally the Place Louis XV, and later the Place Louis XVI, is a public square in Paris. Measuring 7.6 ha in area, it is the largest square in the city. It is located in the 8th arrondissement, at the eastern end of the Champs-Élysées.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Place_de_la_Concorde_from_the_Eiffel_Tower%2C_Paris_April_2011.jpg/960px-Place_de_la_Concorde_from_the_Eiffel_Tower%2C_Paris_April_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "Cristian Bortes from Cluj-Napoca, Romania",
+          "licence": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Place_de_la_Concorde_from_the_Eiffel_Tower,_Paris_April_2011.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Place_de_la_Concorde"
+    },
+    "Louvre": {
+      "title": "Louvre",
+      "description": "Art museum in Paris, France",
+      "extract": "The Louvre is a national art museum in Paris, France. It is located on the Right Bank of the Seine in the city's 1st arrondissement (district) and home to some of the most canonical works of Western art, including the Mona Lisa, Venus de Milo, and Winged Victory. The museum is housed in the Louvre Palace, originally built in the late 12th to 13th century under Philip II. Remnants of the Medieval Louvre fortress are visible in the basement of the museum. Due to urban expansion, the fortress eventually lost its defensive function, and in 1546 Francis I converted it into the primary residence of the French kings.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/Louvre_Museum_Wikimedia_Commons.jpg/960px-Louvre_Museum_Wikimedia_Commons.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 269,
+        "credit": {
+          "artist": "Benh LIEU SONG (Flickr)",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Louvre"
+    },
+    "Notre-Dame_de_Paris": {
+      "title": "Notre-Dame de Paris",
+      "description": "Cathedral in Paris, France, built 1163–1345",
+      "extract": "Notre-Dame de Paris, often referred to simply as Notre-Dame, is a medieval Catholic cathedral and basilica on the Île de la Cité, in the 4th arrondissement of Paris, France. It is the cathedral church of the Roman Catholic Archdiocese of Paris.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Notre-Dame_de_Paris%2C_4_October_2017.jpg/960px-Notre-Dame_de_Paris%2C_4_October_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 423,
+        "credit": {
+          "artist": "Ali Sabbagh",
+          "licence": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:Notre-Dame_de_Paris,_4_October_2017.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris"
+    },
+    "Sacré-Cœur,_Paris": {
+      "title": "Sacré-Cœur, Paris",
+      "description": "Catholic basilica and landmark in Paris, France",
+      "extract": "The Basilica of the Sacred Heart of Montmartre, commonly known as Sacré-Cœur Basilica or simply Sacré-Cœur, is a Catholic church and minor basilica in Paris dedicated to the Sacred Heart of Jesus.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Le_sacre_coeur.jpg/960px-Le_sacre_coeur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 722,
+        "credit": {
+          "artist": "Tonchino",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Le_sacre_coeur.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Sacr%C3%A9-C%C5%93ur%2C_Paris"
+    },
+    "London": {
+      "title": "London",
+      "description": "Capital of England and the United Kingdom",
+      "extract": "London is the capital and largest city of England and the United Kingdom, with a population of 9.14 million people in 2025. Its wider metropolitan area is the largest in Western Europe, with a population of 15.4 million. London stands on the River Thames in southeast England, at the head of a 50-mile (80 km) tidal estuary down to the North Sea, and has been a major settlement for nearly 2,000 years. Its ancient core and financial centre, the City of London, was founded by the Romans as Londinium and has retained its medieval boundaries. The City of Westminster, to the west of the City of London, has been the site of the national government and parliament for centuries. London grew rapidly in the 19th century, becoming the world's largest city at the time. Since the 19th century the name \"London\" has referred to the metropolis around the City of London, historically split among the counties of Middlesex, Essex, Surrey, Kent and Hertfordshire. Since 1965 it has largely comprised the administrative area of Greater London, governed by 33 local authorities and the Greater London Authority.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/London_Skyline_%28125508655%29.jpeg/960px-London_Skyline_%28125508655%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 360,
+        "credit": {
+          "artist": "Ilya Grigorik",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:London_Skyline_(125508655).jpeg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/London"
+    },
+    "Rome": {
+      "title": "Rome",
+      "description": "Capital and largest city of Italy",
+      "extract": "Rome is the capital and largest city of Italy. It is also the administrative centre of the Lazio region and of the Metropolitan City of Rome. A special municipality named Roma Capitale with a population of 2.7 million in an area of 1,287.36 km2 (497.1 mi2), Rome is the third most populous city in the European Union by population within city limits. The Metropolitan City of Rome Capital, with a population of 4.2 million, is the most populous metropolitan city in Italy. Its metropolitan area is the third-most populous within Italy. Rome is located in the central-western portion of the Italian Peninsula, within Lazio (Latium), along the shores of the Tiber Valley. Vatican City—the smallest country in the world and headquarters of the worldwide Catholic Church under the governance of the Holy See—is an independent country within Rome's municipal boundaries, the only existing example of a country within a city. Rome is often referred to as the \"City of Seven Hills\" due to its geography, and also as the \"Eternal City\". Rome is generally considered to be one of the cradles of Western civilization and Western Christian culture.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 448,
+        "credit": {
+          "artist": "FeaturedPics",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Rome"
+    },
+    "New_York_City": {
+      "title": "New York City",
+      "description": "Most populous city in the United States",
+      "extract": "New York, often called New York City (NYC), is the most populous city in the United States. It is located at the southern tip of New York State on New York Harbor, one of the world's largest natural harbors. The city comprises five boroughs—Manhattan, Brooklyn, Queens, the Bronx, and Staten Island—each being coextensive with its respective county. It is the geographical and demographic center of both the Northeast megalopolis and the New York metropolitan area, the largest metropolitan area in the United States by both population and urban area and one of the world's most populous urban agglomerations. New York is a global center of technology, finance and commerce, health care and life sciences research, culture, entertainment and media, academics and scientific output, the arts and fashion—and as home to the headquarters of the United Nations, international diplomacy. New York City is known for its fast pace and continuous urban energy.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg/960px-View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 360,
+        "credit": {
+          "artist": "Dllu",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:View_of_Empire_State_Building_from_Rockefeller_Center_New_York_City_dllu_(cropped).jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/New_York_City"
+    },
+    "Tokyo": {
+      "title": "Tokyo",
+      "description": "Capital and most populous city of Japan",
+      "extract": "Tokyo, officially the Tokyo Metropolis, is the capital and most populous city of Japan. The population of the city proper was over 14 million as of 2023. The Greater Tokyo Area, which includes Tokyo and parts of six neighboring prefectures, is the third-most populous metropolitan area in the world, with 33 million residents as of 2025.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Skyscrapers_of_Shinjuku_2009_January.jpg/960px-Skyscrapers_of_Shinjuku_2009_January.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 341,
+        "credit": {
+          "artist": "Morio",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Tokyo"
+    },
+    "Sydney": {
+      "title": "Sydney",
+      "description": "Capital city of New South Wales, Australia",
+      "extract": "Sydney is the capital of the state of New South Wales and the largest city in Australia. The urban area surrounds Sydney Harbour and extends about 60 kilometres (37 mi) from the Pacific Ocean in the east to the escarpment of the Blue Mountains in the west, and at a maximum about 80 kilometres (50 mi) from Palm Beach in the north-east, to Camden in the south-west. Greater Sydney consists of 658 suburbs, spread across 33 local government areas. Residents of the city are colloquially known as \"Sydneysiders\". The estimated population in June 2025 was 5,638,830, which is about 66% of the state's population. The city's nicknames include the Emerald City and the Harbour City.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg/960px-Sydney_Opera_House_and_Harbour_Bridge_Dusk_%282%29_2019-06-21.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 320,
+        "credit": {
+          "artist": "Benh LIEU SONG (Flickr)",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_and_Harbour_Bridge_Dusk_(2)_2019-06-21.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Sydney"
+    },
+    "Cairo": {
+      "title": "Cairo",
+      "description": "Capital and largest city of Egypt",
+      "extract": "Cairo is the capital and largest city of Egypt and the Cairo Governorate. It is home to more than 9.8 million people. The city is also part of the largest urban agglomeration in Africa, the Arab world, and the Middle East. The Greater Cairo metropolitan area is one of the largest in the world by population with over 22 million people. Areas of what would become Cairo were inhabited from pre-dynastic and early-dynastic ancient Egypt c. 6000 years ago, as the Giza pyramid complex and the ancient cities of Memphis and Heliopolis are today within the city.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cairo_From_Tower_%28cropped%29.jpg/960px-Cairo_From_Tower_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 309,
+        "credit": {
+          "artist": "Wael El Sisi",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Cairo_From_Tower_(cropped).jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Cairo"
+    },
+    "Rio_de_Janeiro": {
+      "title": "Rio de Janeiro",
+      "description": "Second-largest city in Brazil",
+      "extract": "Rio de Janeiro, also known simply as Rio, is the capital and largest city of the state of the same name. It is the second-largest city in Brazil after São Paulo, and the largest by number of international tourists. It has a population of 6 million in the city proper, and 13 million in its metropolitan area as of 2025. It is also the sixth-most-populous city in the Americas.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cidade_Maravilhosa.jpg/960px-Cidade_Maravilhosa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 342,
+        "credit": {
+          "artist": "Rafael Rabello de Barros",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Cidade_Maravilhosa.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
+    }
+  }
+}

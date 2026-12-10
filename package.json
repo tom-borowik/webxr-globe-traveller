@@ -1,0 +1,38 @@
+{
+  "name": "globe-traveller",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-xr-profiles.mjs && vite",
+    "dev:https": "node scripts/copy-xr-profiles.mjs && vite --mode https",
+    "build": "node scripts/copy-xr-profiles.mjs && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "data:poi": "node scripts/data/fetch-poi-info.mjs",
+    "data:panos": "node scripts/data/curate-panos.mjs",
+    "data:globe": "node scripts/data/fetch-globe.mjs",
+    "profiles": "node scripts/copy-xr-profiles.mjs",
+    "icons": "node scripts/dev/make-icons.mjs",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name globe-traveller --branch main --commit-dirty=true",
+    "quest:manifest": "node scripts/quest/create-twa-manifest.mjs && cd quest-app && bubblewrap update --skipVersionUpgrade",
+    "quest:build": "node scripts/quest/build.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@meta-quest/bubblewrap-cli": "^1.24.1",
+    "@playwright/test": "^1.65.2",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-basic-ssl": "^2.3.0",
+    "@webxr-input-profiles/assets": "^1.0.20",
+    "iwer": "^2.9.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
+  }
+}

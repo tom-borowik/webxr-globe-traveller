@@ -1,0 +1,153 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "530f6b3d-50a5-4d30-85e4-0c80e19f38eb",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.2940757,
+     48.8735469
+    ]
+   },
+   "assets": {
+    "hd": {
+     "href": "https://panoramax.openstreetmap.fr/images/53/0f/6b/3d/50a5-4d30-85e4-0c80e19f38eb.jpg"
+    },
+    "sd": {
+     "href": "https://panoramax.openstreetmap.fr/derivates/53/0f/6b/3d/50a5-4d30-85e4-0c80e19f38eb/sd.jpg"
+    },
+    "thumb": {
+     "href": "https://panoramax.openstreetmap.fr/derivates/53/0f/6b/3d/50a5-4d30-85e4-0c80e19f38eb/thumb.jpg"
+    }
+   },
+   "providers": [
+    {
+     "name": "AlbaireN"
+    }
+   ],
+   "properties": {
+    "license": "CC-BY-SA-4.0",
+    "datetime": "2025-07-17T14:30:33+00:00",
+    "view:azimuth": 143,
+    "geovisio:status": "ready",
+    "pers:interior_orientation": {
+     "camera_model": "Max",
+     "focal_length": 3.0,
+     "field_of_view": 360,
+     "camera_manufacturer": "GoPro",
+     "sensor_array_dimensions": [
+      5760,
+      2880
+     ]
+    },
+    "exif": {
+     "Exif.Image.Make": "GoPro",
+     "Exif.Image.Model": "GoPro Max",
+     "Xmp.GPano.ProjectionType": "equirectangular",
+     "Exif.Photo.PixelXDimension": "5760",
+     "Exif.Photo.PixelYDimension": "2880"
+    }
+   }
+  },
+  {
+   "id": "b59a8f0e-805c-4bf8-9c16-6f3e4e1d547c",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.336441667,
+     48.861125
+    ]
+   },
+   "assets": {
+    "hd": {
+     "href": "https://panoramax.openstreetmap.fr/images/b5/9a/8f/0e/805c-4bf8-9c16-6f3e4e1d547c.jpg"
+    },
+    "sd": {
+     "href": "https://panoramax.openstreetmap.fr/derivates/b5/9a/8f/0e/805c-4bf8-9c16-6f3e4e1d547c/sd.jpg"
+    },
+    "thumb": {
+     "href": "https://panoramax.openstreetmap.fr/derivates/b5/9a/8f/0e/805c-4bf8-9c16-6f3e4e1d547c/thumb.jpg"
+    }
+   },
+   "providers": [
+    {
+     "name": "slinky309"
+    }
+   ],
+   "properties": {
+    "license": "CC-BY-SA-4.0",
+    "datetime": "2015-07-30T17:10:04+00:00",
+    "view:azimuth": 169,
+    "geovisio:status": "ready",
+    "pers:interior_orientation": {
+     "camera_model": "iPhone7,1 iPhone OS 9.0",
+     "camera_manufacturer": "Apple",
+     "sensor_array_dimensions": [
+      15423,
+      2500
+     ]
+    },
+    "exif": {
+     "Exif.Image.Make": "Apple",
+     "Exif.Image.Model": "iPhone7,1 iPhone OS 9.0",
+     "Exif.Photo.PixelXDimension": 15423,
+     "Exif.Photo.PixelYDimension": 2500
+    }
+   }
+  },
+  {
+   "id": "a2a3d073-8887-4d76-a9b4-3cc089937ef6",
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     2.294639703,
+     48.858235544
+    ]
+   },
+   "assets": {
+    "hd": {
+     "href": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/a2/a3/d0/73/8887-4d76-a9b4-3cc089937ef6.jpg"
+    },
+    "sd": {
+     "href": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/derivates/a2/a3/d0/73/8887-4d76-a9b4-3cc089937ef6/sd.jpg"
+    },
+    "thumb": {
+     "href": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/derivates/a2/a3/d0/73/8887-4d76-a9b4-3cc089937ef6/thumb.jpg"
+    }
+   },
+   "providers": [
+    {
+     "name": "vellu@reilukerho.net"
+    }
+   ],
+   "properties": {
+    "license": "etalab-2.0",
+    "datetime": "2025-10-10T08:51:12.648000+00:00",
+    "view:azimuth": 172,
+    "geovisio:status": "ready",
+    "pers:interior_orientation": {
+     "camera_model": "SM-S721B",
+     "focal_length": 5.4,
+     "field_of_view": 76,
+     "camera_manufacturer": "samsung",
+     "sensor_array_dimensions": [
+      2160,
+      3840
+     ]
+    },
+    "exif": {
+     "Exif.Image.Make": "samsung",
+     "Exif.Image.Model": "SM-S721B",
+     "Exif.Image.ImageWidth": "3840",
+     "Exif.Image.ImageLength": "2160",
+     "Exif.Photo.PixelXDimension": 2160,
+     "Exif.Photo.PixelYDimension": 3840
+    }
+   }
+  }
+ ]
+}
