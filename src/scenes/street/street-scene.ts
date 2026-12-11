@@ -13,6 +13,8 @@ import type { PanoMeta, StreetImageryProvider } from '../../imagery/provider';
 import { CanvasPanel, wrapText } from '../../xr/panel';
 import { NameTag } from '../../xr/name-tag';
 import { CompassRose, placeHud, viewYaw } from '../../xr/compass';
+import { DEBUG } from '../../app/debug';
+import { StreetDebug } from './street-debug';
 import { THEME } from '../../theme/theme';
 import { disposeTexture, formatProgress, loadPanoTexture, type LoadProgress } from './pano-texture';
 import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
@@ -70,6 +72,8 @@ export class StreetScene extends BaseScene {
   private lastProgress = 0;
   private ui: { title: HTMLElement; credit: HTMLElement; status: HTMLElement };
   onBack: () => void = () => {};
+  /** Curating panel (`?debug`, desktop only). */
+  readonly debug: StreetDebug | null = DEBUG ? new StreetDebug(this) : null;
 
   constructor(
     shell: AppShell,
@@ -104,6 +108,7 @@ export class StreetScene extends BaseScene {
       status: this.dom.querySelector('.street-status')!,
     };
     this.dom.querySelector('[data-act=back]')!.addEventListener('click', () => this.onBack());
+    if (this.debug) this.dom.append(this.debug.el);
     shell.narrator.on('change', () => this.active && this.drawPanel());
   }
 
@@ -151,8 +156,14 @@ export class StreetScene extends BaseScene {
       this.content.rotation.y = 0;
       // Face the place being visited (or its curated direction), where the user looks now.
       const hw = this.xr ? dirHeading(...this.headDir()) : 0;
-      this.show(meta, tex, rotationFacing(this.poiBearing(meta), meta.heading, hw));
+      this.show(meta, tex, rotationFacing(this.entryBearing(meta), meta.heading, hw));
     }
+  }
+
+  /** Direction to face on arrival: the curated view (`facing` on the curated picture), else toward the place. */
+  private entryBearing(m: PanoMeta): number {
+    const poi = this.poi!;
+    return m.id === poi.pano && poi.facing !== undefined ? poi.facing : this.poiBearing(m);
   }
 
   /** Compass bearing from a picture to the place; the POI's own `facing` when standing on it. */
@@ -281,6 +292,35 @@ export class StreetScene extends BaseScene {
     h.group.rotation.y = -THREE.MathUtils.degToRad(wh);
   }
 
+  /**
+   * Compass bearing at the centre of the desktop view (debug: becomes a POI's `facing`), or null.
+   * Inverse of worldHeadingOf: the view looks along world heading -yaw.
+   */
+  viewCompass(): number | null {
+    if (!this.pano) return null;
+    const wh = -THREE.MathUtils.radToDeg(this.look.yaw) + THREE.MathUtils.radToDeg(this.content.rotation.y);
+    return THREE.MathUtils.euclideanModulo(wh - 270 + this.rotation + this.pano.heading, 360);
+  }
+
+  /** Debug: show another picture of this place in place of the current one, facing the place. */
+  async showAlternative(meta: PanoMeta): Promise<void> {
+    const poi = this.poi;
+    if (!poi) return;
+    if (poi.panoHeading !== undefined && meta.id === poi.pano) meta = { ...meta, heading: poi.panoHeading, headingKnown: true };
+    const token = ++this.loadToken;
+    this.setStatus('Loading…');
+    try {
+      const tex = await loadPanoTexture(meta.urls.preview, this.maxTex(), {
+        onProgress: (p) => token === this.loadToken && this.progressStatus('Loading', p),
+      });
+      if (token !== this.loadToken) return disposeTexture(tex);
+      const hw = THREE.MathUtils.euclideanModulo(-THREE.MathUtils.radToDeg(this.look.yaw), 360);
+      this.show(meta, tex, rotationFacing(this.entryBearing(meta), meta.heading, hw));
+    } catch {
+      if (token === this.loadToken) this.setStatus('Could not load that picture');
+    }
+  }
+
   /** Walk to a neighbouring picture, keeping north where it was. */
   async hop(meta: PanoMeta): Promise<void> {
     const from = this.pano;
@@ -313,6 +353,7 @@ export class StreetScene extends BaseScene {
     this.ui.title.textContent = this.title;
     this.ui.credit.innerHTML = `<a href="${esc(m.pageUrl)}" target="_blank" rel="noopener">${esc(this.credit(m))}${icon('external', 12)}</a>`;
     this.drawPanel();
+    this.debug?.refresh();
   }
 
   /**
@@ -456,6 +497,7 @@ export class StreetScene extends BaseScene {
       this.camera.rotation.set(this.look.pitch, this.look.yaw, 0, 'YXZ');
     }
     this.updateCompass(dt);
+    if (!this.xr) this.debug?.tick();
     const eye = this.eye();
     // the place being visited, floating in its direction
     if (this.pano && this.poi) {

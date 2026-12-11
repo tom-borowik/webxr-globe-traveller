@@ -737,6 +737,134 @@
         }
       },
       "url": "https://en.wikipedia.org/wiki/Rio_de_Janeiro"
+    },
+    "Prague": {
+      "title": "Prague",
+      "description": "Capital and largest city of the Czech Republic",
+      "extract": "Prague is the capital and largest city of the Czech Republic and the historical capital of Bohemia. Located on the Vltava River, the city has a population of about 1.4 million, making it the twelfth-largest city in the European Union. Its metropolitan area is home to approximately 2.3 million people.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Prague_%286365119737%29.jpg/960px-Prague_%286365119737%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 381,
+        "credit": {
+          "artist": "Moyan Brenn from Italy",
+          "licence": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Prague_(6365119737).jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Prague"
+    },
+    "Old_Town_Square": {
+      "title": "Old Town Square",
+      "description": "Historic square in Prague, Czech Republic",
+      "extract": "Old Town Square is a historic square in the Old Town quarter of Prague, the capital of the Czech Republic. It is located between Wenceslas Square and Charles Bridge.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg/960px-Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 400,
+        "credit": {
+          "artist": "A.Savin",
+          "licence": "FAL",
+          "url": "https://commons.wikimedia.org/wiki/File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Old_Town_Square"
+    },
+    "Prague_astronomical_clock": {
+      "title": "Prague astronomical clock",
+      "description": "Medieval astronomical clock in the Czech Republic",
+      "extract": "The Prague astronomical clock, or Prague Orloj, is a medieval astronomical clock attached to the Old Town Hall in Prague, the capital of the Czech Republic.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Astronomical_Clock_%288341899828%29.jpg/960px-Astronomical_Clock_%288341899828%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 959,
+        "credit": {
+          "artist": "Steve Collis from Melbourne, Australia",
+          "licence": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Astronomical_Clock_(8341899828).jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Prague_astronomical_clock"
+    },
+    "Charles_Bridge": {
+      "title": "Charles Bridge",
+      "description": "Medieval stone arch bridge across the Vltava river in Prague, Czechia",
+      "extract": "Charles Bridge is a medieval stone arch bridge that crosses the Vltava river in Prague, Czech Republic. Its construction started in 1357 under the auspices of King Charles IV, and finished in the early 15th century. The bridge replaced the old Judith Bridge built 1158–1172 that had been severely damaged by a flood in 1342. This new bridge was originally called Stone Bridge or Prague Bridge, but has been referred to as \"Charles Bridge\" since 1870.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg/960px-Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "A.Savin",
+          "licence": "FAL",
+          "url": "https://commons.wikimedia.org/wiki/File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Charles_Bridge"
+    },
+    "Prague_Castle": {
+      "title": "Prague Castle",
+      "description": "Historic building in the Czech Republic",
+      "extract": "Prague Castle is a castle complex in Prague, Czech Republic serving as the official residence and workplace of the president of the Czech Republic. Built in the 9th century, the castle has long served as the seat of power for kings of Bohemia, Holy Roman emperors, and presidents of Czechoslovakia. As such, the term \"Prague Castle\" or simply \"Hrad\" are often used as metonymy for the president and his staff and advisors. The Bohemian Crown Jewels are kept within a hidden room inside it.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Karl%C5%AFv_most_Praha%2C_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg/960px-Karl%C5%AFv_most_Praha%2C_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "Tilman2007",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Karl%C5%AFv_most_Praha,_Star%C3%A9_M%C4%9Bsto_20170810_007.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Prague_Castle"
+    },
+    "Lennon_Wall": {
+      "title": "Lennon Wall",
+      "description": "Wall in Prague, Czech Republic",
+      "extract": "The Lennon Wall or John Lennon Wall, located at Velkopřevorské náměstí, Malá Strana, is a historic legal graffiti wall in Prague, Czechia. After the 1980 murder of John Lennon a mural of Lennon was painted by an unknown artist onto the wall and as more people expanded upon it, the wall slowly became a place for free expression of then communist Czechoslovakia. It has historically been used for demonstrations and carries a central theme of John Lennon, but it also features designs relating to local and global causes such as global warming. The wall has also inspired other walls across the globe, such as the Hong Kong Lennon wall.",
+      "thumbnail": {
+        "src": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Lennon_Wall%2C_August_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+        "width": 640,
+        "height": 480,
+        "credit": {
+          "artist": "Spaul57",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Lennon_Wall,_August_2014.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Lennon_Wall"
+    },
+    "Dancing_House": {
+      "title": "Dancing House",
+      "description": "Building in Prague, Czech Republic",
+      "extract": "The Dancing House, or Ginger and Fred, is the nickname given to the Nationale-Nederlanden building on the Rašínovo nábřeží in Prague, Czech Republic. It was designed by the Croatian-Czech architect Vlado Milunić in cooperation with Canadian-American architect Frank Gehry on a vacant riverfront plot. The building was designed in 1992. The construction, carried out by BESIX, was completed four years later in 1996.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Tanzendes_Haus_2023.jpg/960px-Tanzendes_Haus_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 640,
+        "credit": {
+          "artist": "Danny Alexander Lettkemann, Architekt",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Tanzendes_Haus_2023.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Dancing_House"
+    },
+    "Wenceslas_Square": {
+      "title": "Wenceslas Square",
+      "description": "City square in Prague, Czechia",
+      "extract": "Wenceslas Square is one of the main city squares and the centre of the business and cultural communities in the New Town of Prague, Czech Republic. Many historical events occurred there, and it is a traditional setting for demonstrations, celebrations, and other public gatherings. It is also the place with the busiest pedestrian traffic in the whole country. The square is named after Saint Wenceslas, the patron saint of Bohemia. It is part of the historic centre of Prague, a World Heritage Site.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Prague_Praha_2014_Holmstad_Vaclavplassen_i_nybyen_Nove_Mesto_flott.jpg/960px-Prague_Praha_2014_Holmstad_Vaclavplassen_i_nybyen_Nove_Mesto_flott.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "Øyvind Holmstad",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Prague_Praha_2014_Holmstad_Vaclavplassen_i_nybyen_Nove_Mesto_flott.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Wenceslas_Square"
     }
   }
 }

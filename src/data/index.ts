@@ -17,7 +17,10 @@ export interface POI {
   viewpoint?: { lat: number; lon: number };
   /** Curated street imagery picture id (Panoramax). */
   pano?: string;
-  /** Compass direction to face in street view when standing on the place itself (e.g. along an avenue). */
+  /**
+   * Compass direction to face on entering street view: always on the curated `pano`, and on any picture
+   * standing on the place itself (within 25 m, e.g. along an avenue). Otherwise the view faces the place.
+   */
   facing?: number;
   /** Street imagery source for this place, overriding the destination's (e.g. a Commons panorama). */
   imagery?: ImagerySource;

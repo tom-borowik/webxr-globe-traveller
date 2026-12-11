@@ -4,7 +4,7 @@ A WebXR app for tourism students. It runs in desktop browsers and on Meta Quest,
 
 The student path is: spin a 3D globe → pick a destination → see a tabletop map with POI pins → open a POI's 360° street view. In XR the student looks around with head tracking.
 
-The proof of concept covers Paris, Nice, Edinburgh, Rome and Kraków (7 POIs each). The other destinations on the globe are marked "coming soon".
+The proof of concept covers Paris, Nice, Edinburgh, Rome, Kraków and Prague (7 POIs each). The other destinations on the globe are marked "coming soon".
 
 ## Commands
 - `npm run dev`: dev server on :5173.
@@ -46,7 +46,7 @@ The proof of concept covers Paris, Nice, Edinburgh, Rome and Kraków (7 POIs eac
   - Panorama downloads stream with byte progress (`pano-texture.ts`), shown in the status line and on the XR panel, which redraws at most ~6×/s.
 - **Moving the city map (XR):** grip anywhere, or trigger-drag on an empty part of the map, and the map follows the hand (`CityScene.grab` / `updateGrab`). It follows the hand's position and turn (yaw only), so the map stays level. The card and control panels are children of `root`, so they move with it. A view reset re-places the map and drops the grab.
 - **Narration** (`src/audio/narrator.ts`, one shared `shell.narrator`):
-  - **Clips:** 41, rendered offline by **Kokoro-82M**, voice `bf_isabella`, as MP3 64 kbps mono 24 kHz, in `public/audio/` + `manifest.json`.
+  - **Clips:** 49, rendered offline by **Kokoro-82M**, voice `bf_isabella`, as MP3 64 kbps mono 24 kHz, in `public/audio/` + `manifest.json`.
   - **Scripts:** in `src/data/narration.json`. Clip ids are `globe`, `city:<dest>` and `poi:<dest>/<poi>`.
   - **Generator:** `tools/voice/generate.py`, a uv project with CPU-only torch; no ffmpeg or espeak-ng install needed (LAME through `lameenc`; misaki brings espeak).
     - It hashes text + voice + speed + Kokoro version, so only edited clips re-render.
@@ -78,7 +78,7 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
   - The pano sphere is an inverted `SphereGeometry`.
   - Compass bearing `c` shows at world heading `270 - R + (c - A)`, where `R` is the sphere rotation and `A` is the picture's `view:azimuth`, the compass direction of the image centre.
 - **Entering** a street view faces the POI: `rotationFacing`.
-  - When the picture stands on the POI (closer than 25 m), the view uses the POI's `facing` instead. Avenues such as the Champs-Élysées set it.
+  - The POI's `facing` overrides that on its curated picture (any distance: the curator chose the view, e.g. with the debug panel), and on any picture standing on the POI (closer than 25 m; avenues such as the Champs-Élysées). The floating name label always points at the place itself.
 - **Hopping** to a neighbour keeps north fixed: `rotationKeepingNorth`.
 - **Don't apply `pers:pitch`/`pers:roll`.** GoPro Max pictures are already levelled in-camera, so the values would tilt them.
   - If a picture's horizon is tilted, curate a different picture instead.
@@ -112,6 +112,12 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
     - Usable: Main Market Square, St. Mary's (both 2017, the photographer's hand at the bottom), Wawel Hill (it faces the cathedral, with the castle just behind) and the Barbican.
     - None: Collegium Maius (only Planty park pictures, which can't see the courtyard building), Kazimierz (only car pictures on Dietla/Starowiślna, 200 m off) and Schindler's Factory (nothing within 300 m). They have `streetView: false`.
     - The Barbican picture's GPS sits 5 m from the Barbican, yet the picture shows it about 60 m ahead. So it uses `facing: 35`, read off the picture.
+  - **Prague coverage, checked 2026-12-11:**
+    - Panoramax has nothing in central Prague, so Prague uses Mapillary, which is dense in the Old Town, the castle and the Lesser Town.
+    - Many pictures are by Bahai_Praha (2023): sharp, but with a "Bahá'í Praha" logo patch over the nadir (visible only looking straight down). The Old Town Square, Astronomical Clock and castle courtyard pictures are theirs; Charles Bridge, Lennon Wall and the Dancing House are jeffreymartin's (black nadir).
+    - None: Wenceslas Square (no full sphere within 170 m of the square). It has `streetView: false`.
+    - The Dancing House and Charles Bridge pictures were picked in the debug panel (`facing: 176` and `309`, 34 m and 44 m from their pins). Old Town Square (facing the Týn Church), the clock, the castle courtyard (facing St Vitus) and the Lennon Wall have pictures within 25 m, so they set `facing`.
+    - `npm run data:poi` skips a page whose fetch fails and drops it from `poi-info.json`: check `git diff` for removed pages after a run (Paris was dropped once by a timeout).
   - **Nice coverage, checked 2026-12-11:**
     - Nice uses Panoramax (France) and IGN maps like Paris. July 2024 IGN car pictures cover the Promenade, the Negresco and Place Masséna (the car roof shows at the bottom, and Masséna has Tour de France fencing). June 2024 pedestrian pictures (the photographer's cap at the bottom) cover the old town.
     - None: Castle Hill (Panoramax, Mapillary and Commons have no sphere on the hill; the nearest are lanes at its foot) and the Orthodox cathedral (only car pictures 120 m off, which can't see it). They have `streetView: false`. Castle Hill's card photo is the view from the top (`image`).
@@ -164,3 +170,4 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
 - The right controller's B button is `'b-button'`, which is `gamepad.buttons[5]`.
 - In AR the canvas is transparent, so screenshots show the page background (navy) where a headset shows the room.
 - `window.gt` exposes `{ shell, globe, street, imagery }` for tests and debugging.
+- **Debug mode** (`src/app/debug.ts`): `?debug` (or `#debug`) turns it on and it persists (`localStorage gt:debug`); `?debug=0` turns it off. In street view on desktop it adds a panel (`src/scenes/street/street-debug.ts`) listing the other 360° pictures within 150 m of the place's viewpoint. Click one to look at it here, facing the place (`StreetScene.showAlternative`). The copy button gives `{"poi":"dest/poi","pano":"…","facing":N}`: N is the compass bearing at the centre of the view (`StreetScene.viewCompass`). Set `pano`, `facing` and the picture's position as `viewpoint`; drop any `panoHeading` (the copied facing is measured with the picture's own heading).

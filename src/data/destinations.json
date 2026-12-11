@@ -627,6 +627,130 @@
       ]
     },
     {
+      "id": "prague",
+      "name": "Prague",
+      "country": "Czechia",
+      "lat": 50.0875,
+      "lon": 14.4214,
+      "status": "available",
+      "wikipedia": "Prague",
+      "imagery": "mapillary",
+      "map": {
+        "styles": [
+          "osm-liberty"
+        ],
+        "zoom": 16,
+        "bbox": [
+          14.391,
+          50.073,
+          14.434,
+          50.0965
+        ]
+      },
+      "pois": [
+        {
+          "id": "old-town-square",
+          "name": "Old Town Square",
+          "category": "Square",
+          "lat": 50.087459,
+          "lon": 14.420985,
+          "wikipedia": "Old_Town_Square",
+          "wikidata": "Q421678",
+          "viewpoint": {
+            "lat": 50.087573193336,
+            "lon": 14.421013843122
+          },
+          "pano": "1078307694080543",
+          "facing": 83
+        },
+        {
+          "id": "astronomical-clock",
+          "name": "Prague Astronomical Clock",
+          "category": "Landmark",
+          "lat": 50.08698,
+          "lon": 14.420714,
+          "wikipedia": "Prague_astronomical_clock",
+          "wikidata": "Q729370",
+          "viewpoint": {
+            "lat": 50.086907051121,
+            "lon": 14.420679836705
+          },
+          "pano": "1546429675996776",
+          "facing": 17
+        },
+        {
+          "id": "charles-bridge",
+          "name": "Charles Bridge",
+          "category": "Landmark",
+          "lat": 50.0865,
+          "lon": 14.4113,
+          "wikipedia": "Charles_Bridge",
+          "wikidata": "Q204871",
+          "viewpoint": {
+            "lat": 50.086566532411,
+            "lon": 14.410697948287
+          },
+          "pano": "1481540925912904",
+          "facing": 309
+        },
+        {
+          "id": "prague-castle",
+          "name": "Prague Castle",
+          "category": "Castle",
+          "lat": 50.0908,
+          "lon": 14.4017,
+          "wikipedia": "Prague_Castle",
+          "wikidata": "Q193369",
+          "viewpoint": {
+            "lat": 50.090976690476,
+            "lon": 14.401744148709
+          },
+          "pano": "1045302937381928",
+          "facing": 275
+        },
+        {
+          "id": "lennon-wall",
+          "name": "Lennon Wall",
+          "category": "Landmark",
+          "lat": 50.086239,
+          "lon": 14.406815,
+          "wikipedia": "Lennon_Wall",
+          "wikidata": "Q1630131",
+          "viewpoint": {
+            "lat": 50.086254775873,
+            "lon": 14.406819627594
+          },
+          "pano": "1048012763313024",
+          "facing": 340
+        },
+        {
+          "id": "dancing-house",
+          "name": "Dancing House",
+          "category": "Landmark",
+          "lat": 50.075423,
+          "lon": 14.414169,
+          "wikipedia": "Dancing_House",
+          "wikidata": "Q244816",
+          "viewpoint": {
+            "lat": 50.075726777683,
+            "lon": 14.414086083192
+          },
+          "pano": "763544864308783",
+          "facing": 176
+        },
+        {
+          "id": "wenceslas-square",
+          "name": "Wenceslas Square",
+          "category": "Square",
+          "lat": 50.081593,
+          "lon": 14.427081,
+          "wikipedia": "Wenceslas_Square",
+          "wikidata": "Q847613",
+          "streetView": false
+        }
+      ]
+    },
+    {
       "id": "new-york",
       "name": "New York",
       "country": "United States",

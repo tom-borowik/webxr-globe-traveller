@@ -233,6 +233,55 @@ test('Nice: seven places on IGN maps, five curated Panoramax street views, two w
   }
 });
 
+test('Prague: seven places, six curated Mapillary street views, none on Wenceslas Square', async ({ page }) => {
+  await page.goto('/#prague');
+  await settled(page, 'city:prague');
+  await expect(page.locator('.crumb')).toHaveText('Prague, Czechia');
+  const ids: string[] = await page.evaluate(() => (window as any).gt.shell.active.pins.map((p: any) => p.poi.id));
+  expect(ids).toEqual(['old-town-square', 'astronomical-clock', 'charles-bridge', 'prague-castle', 'lennon-wall', 'dancing-house', 'wenceslas-square']);
+  test.skip(!(await page.evaluate(() => (window as any).gt.imagery.mapillary.available)), 'needs MAPILLARY_TOKEN in .env.local');
+  await page.evaluate(() => {
+    const c = (window as any).gt.shell.active;
+    c.showPoi(c.pins.find((x: any) => x.poi.id === 'wenceslas-square').poi);
+  });
+  await expect(page.locator('.info-card button[data-id=street]')).toHaveText('No 360° imagery here yet');
+  for (const id of ['old-town-square', 'astronomical-clock', 'charles-bridge', 'prague-castle', 'lennon-wall', 'dancing-house']) {
+    await page.evaluate((i) => (location.hash = `#prague/${i}`), id);
+    await settled(page, 'street');
+    await page.waitForFunction((i) => (window as any).gt.street.poi?.id === i && (window as any).gt.street.pano, id, { timeout: 60_000 });
+    const s = await page.evaluate(() => {
+      const st = (window as any).gt.street;
+      return { source: st.provider.name, pano: st.pano.id, curated: st.poi.pano };
+    });
+    expect(s.source, id).toBe('Mapillary');
+    expect(s.pano, id).toBe(s.curated);
+    await page.evaluate(() => (location.hash = '#prague'));
+    await settled(page, 'city:prague');
+  }
+});
+
+test('?debug lists other pictures near a place; viewing one and copying its id and facing', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/?debug#paris/eiffel-tower');
+  await settled(page, 'street');
+  await page.waitForFunction(() => (window as any).gt.street.pano, null, { timeout: 60_000 });
+  const rows = page.locator('.debug-panel li');
+  await expect(rows.nth(2)).toBeVisible({ timeout: 60_000 });
+  await expect(rows.first()).toContainText('curated');
+  const alt = (await rows.nth(1).locator('.dbg-id').textContent())!;
+  await rows.nth(1).locator('.dbg-main').click();
+  await page.waitForFunction((id) => (window as any).gt.street.pano?.id === id, alt, { timeout: 60_000 });
+  await page.locator('.debug-panel li.current [data-dbg=copy]').click();
+  const copied = JSON.parse(await page.evaluate(() => navigator.clipboard.readText()));
+  expect(copied.poi).toBe('paris/eiffel-tower');
+  expect(copied.pano).toBe(alt);
+  expect(copied.facing).toBeGreaterThanOrEqual(0);
+  // off again for this browser
+  await page.goto('/?debug=0#paris');
+  await settled(page, 'city:paris');
+  await expect(page.locator('.debug-panel')).toHaveCount(0);
+});
+
 test('street view survives tracker blockers that stop Meta domains (Mapillary goes through /mly)', async ({ page }) => {
   // what Firefox's strict tracking protection or a content blocker does to Mapillary's own hosts
   const direct: string[] = [];

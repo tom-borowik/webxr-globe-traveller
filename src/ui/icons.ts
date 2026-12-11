@@ -20,6 +20,7 @@ import speakerSlash from '@phosphor-icons/core/assets/regular/speaker-slash.svg?
 import virtualReality from '@phosphor-icons/core/assets/regular/virtual-reality.svg?raw';
 import warningCircle from '@phosphor-icons/core/assets/regular/warning-circle.svg?raw';
 import x from '@phosphor-icons/core/assets/regular/x.svg?raw';
+import copy from '@phosphor-icons/core/assets/regular/copy.svg?raw';
 import eyeSlash from '@phosphor-icons/core/assets/regular/eye-slash.svg?raw';
 
 /** Icons by what they mean in this app (so a scene asks for 'globe', not a Phosphor name). */
@@ -42,6 +43,7 @@ const SVGS = {
   muted: speakerSlash,
   external: arrowSquareOut,
   warning: warningCircle,
+  copy,
 } as const;
 
 export type IconName = keyof typeof SVGS;

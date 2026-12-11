@@ -94,3 +94,26 @@ dialog.credits::backdrop { background: rgba(0, 0, 0, 0.55); }
 dialog.credits table { border-collapse: collapse; font-size: 14px; margin-bottom: 14px; }
 dialog.credits th, dialog.credits td { text-align: left; padding: 6px 10px 6px 0; vertical-align: top; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
 dialog.credits th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+/* Debug panel (?debug): curating street views */
+.debug-panel { position: absolute; top: 64px; right: 18px; width: min(430px, calc(100vw - 36px)); max-height: calc(100% - 230px); overflow: auto; z-index: 20;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13px; color: var(--text); }
+body.xr-presenting .debug-panel { display: none; }
+.debug-panel header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.debug-panel header span, .debug-panel .dbg-hint { color: var(--muted); }
+.debug-panel .dbg-hint { margin: 4px 0 8px; line-height: 1.4; }
+.debug-panel .dbg-look { color: var(--accent); font-weight: 700; }
+.debug-panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.debug-panel li { display: flex; gap: 4px; align-items: stretch; }
+.debug-panel li.current .dbg-main { border-color: var(--accent); }
+.debug-panel .dbg-main { flex: 1; min-width: 0; text-align: left; display: grid; gap: 2px; padding: 6px 8px; cursor: pointer; color: inherit; font: inherit;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 8px; }
+.debug-panel .dbg-main:hover { background: rgba(255, 196, 92, 0.12); }
+.debug-panel .dbg-id { font-family: ui-monospace, monospace; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.debug-panel .dbg-meta { color: var(--muted); font-size: 12px; }
+.debug-panel .dbg-meta b { color: var(--teal); font-weight: 600; }
+.debug-panel .dbg-meta b.dbg-now { color: var(--accent); }
+.debug-panel .dbg-btn { display: grid; place-items: center; width: 34px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--text); cursor: pointer; }
+.debug-panel .dbg-btn:hover { background: rgba(255, 196, 92, 0.14); }
+.debug-panel .dbg-btn.done { background: var(--accent); color: var(--accent-dark); }
+.debug-panel a.dbg-btn .icon { margin: 0; opacity: 1; }

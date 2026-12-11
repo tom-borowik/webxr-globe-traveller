@@ -24,6 +24,12 @@
       "duration": 23.69,
       "bytes": 189504
     },
+    "city:prague": {
+      "file": "city-prague.mp3",
+      "hash": "c7d520ae2775c0ae",
+      "duration": 30.55,
+      "bytes": 244416
+    },
     "city:rome": {
       "file": "city-rome.mp3",
       "hash": "c673f3f30f054e3c",
@@ -203,6 +209,48 @@
       "hash": "c5a8e6e64f01fbb2",
       "duration": 26.93,
       "bytes": 215424
+    },
+    "poi:prague/astronomical-clock": {
+      "file": "poi-prague-astronomical-clock.mp3",
+      "hash": "2078a9b7fb17a67d",
+      "duration": 26.38,
+      "bytes": 211008
+    },
+    "poi:prague/charles-bridge": {
+      "file": "poi-prague-charles-bridge.mp3",
+      "hash": "a0dd29dc0525c2b7",
+      "duration": 29.38,
+      "bytes": 235008
+    },
+    "poi:prague/dancing-house": {
+      "file": "poi-prague-dancing-house.mp3",
+      "hash": "2578aedf27f9ff2b",
+      "duration": 30.05,
+      "bytes": 240384
+    },
+    "poi:prague/lennon-wall": {
+      "file": "poi-prague-lennon-wall.mp3",
+      "hash": "f7af8f0ea8d73d78",
+      "duration": 30.34,
+      "bytes": 242688
+    },
+    "poi:prague/old-town-square": {
+      "file": "poi-prague-old-town-square.mp3",
+      "hash": "c43a82b7b5fe14c2",
+      "duration": 26.54,
+      "bytes": 212352
+    },
+    "poi:prague/prague-castle": {
+      "file": "poi-prague-prague-castle.mp3",
+      "hash": "da63592a5d7d9053",
+      "duration": 29.28,
+      "bytes": 234240
+    },
+    "poi:prague/wenceslas-square": {
+      "file": "poi-prague-wenceslas-square.mp3",
+      "hash": "59e3d0838c91f75f",
+      "duration": 27.17,
+      "bytes": 217344
     },
     "poi:rome/colosseum": {
       "file": "poi-rome-colosseum.mp3",
