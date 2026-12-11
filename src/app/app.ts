@@ -14,6 +14,7 @@ import type { AppScene } from './scene';
 import { Hud } from '../ui/hud';
 import { NameTag } from '../xr/name-tag';
 import { THEME } from '../theme/theme';
+import { Narrator } from '../audio/narrator';
 
 const FADE_S = 0.25;
 
@@ -36,9 +37,13 @@ export class AppShell {
   readonly root: HTMLElement;
   readonly hud: Hud;
   readonly environment: THREE.Texture;
+  /** Scene voiceover (src/audio/narrator.ts), shared so mute carries over between scenes. */
+  readonly narrator: Narrator;
   private scenes = new Map<string, AppScene>();
   private factories = new Map<string, () => AppScene>();
   active: AppScene | null = null;
+  /** The scene shown before the active one (e.g. city intros don't replay when coming back from street view). */
+  previous: AppScene | null = null;
   /** Id of the scene being switched to (public for tests). */
   switching: string | null = null;
   private timer = new THREE.Timer();
@@ -65,6 +70,9 @@ export class AppShell {
     this.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     pmrem.dispose();
     this.host.environment = this.environment;
+    this.narrator = new Narrator(new URL('audio/', appBase).href);
+    // browsers only allow audio after a user gesture: start a waiting clip on the first click or key
+    for (const type of ['pointerdown', 'keydown'] as const) window.addEventListener(type, () => this.narrator.unlock(), { capture: true });
     this.hud = new Hud(root, this);
     this.fader = new THREE.Mesh(
       new THREE.SphereGeometry(0.25, 24, 12),
@@ -145,6 +153,7 @@ export class AppShell {
         this.active.scene.remove(this.fader);
         this.active.dom.hidden = true;
       }
+      this.previous = this.active;
       this.active = next;
       next.scene.add(this.fader);
       next.dom.hidden = false;

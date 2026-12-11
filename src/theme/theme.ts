@@ -24,4 +24,8 @@ export const CATEGORY_COLOURS: Record<string, string> = {
   Museum: '#c9a2ff',
   Cathedral: '#ff8fb8',
   Basilica: '#ffe08a',
+  Castle: '#ff9f6b',
+  Street: '#7fd6ff',
+  Palace: '#c9a2ff',
+  Viewpoint: '#9be38f',
 };

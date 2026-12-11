@@ -64,6 +64,7 @@ export function toPanoMeta(f: Feature): PanoMeta {
 
 export class PanoramaxProvider implements StreetImageryProvider {
   readonly name = 'Panoramax';
+  readonly available = true;
   private api: string;
   private fetchFn: typeof fetch;
   // No parameter properties: Node's type stripping (used by the curate script) can't handle them.

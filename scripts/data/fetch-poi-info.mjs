@@ -38,6 +38,13 @@ async function json(url, tries = 5) {
 
 const strip = (html) => (html ?? '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
+/** Commons' "No machine-readable author provided. X~commonswiki assumed (…)" → "X". */
+function artistName(raw) {
+  const a = strip(raw);
+  const assumed = /No machine-readable author provided\.\s*(.+?)\s+assumed/i.exec(a);
+  return (assumed ? assumed[1] : a).replace(/~commonswiki\b/g, '');
+}
+
 /** Commons file name from a upload/thumb URL on /wikipedia/commons/, or null when the file is local to a wiki. */
 function commonsFile(src) {
   const m = /\/wikipedia\/commons\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/.exec(src ?? '');
@@ -56,7 +63,7 @@ async function commonsImage(file) {
     src: info.thumburl,
     width: info.thumbwidth,
     height: info.thumbheight,
-    credit: { artist: strip(m.Artist?.value) || 'Unknown', licence: strip(m.LicenseShortName?.value) || 'see source', url: info.descriptionurl },
+    credit: { artist: artistName(m.Artist?.value) || 'Unknown', licence: strip(m.LicenseShortName?.value) || 'see source', url: info.descriptionurl },
   };
 }
 

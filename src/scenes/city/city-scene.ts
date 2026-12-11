@@ -6,10 +6,12 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { BaseScene, type Pick, type Source } from '../../app/base-scene';
 import type { AppShell } from '../../app/app';
 import { cardImage, wiki, type Destination, type POI } from '../../data';
-import { buildMosaic, fitZoom, MAP_PROVIDERS, tileRange, toMosaicUV, type TileRange } from '../../geo/tiles';
+import { bboxProjection, buildMosaic, fitZoom, MAP_PROVIDERS, tileRange, toMosaicUV, type MapProjection, type TileRange } from '../../geo/tiles';
 import { InfoCard } from '../../ui/info-card';
 import { CanvasPanel } from '../../xr/panel';
 import { NameTag } from '../../xr/name-tag';
+import { showDecluttered } from '../../xr/declutter';
+import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
 import { CATEGORY_COLOURS, THEME } from '../../theme/theme';
 
 const MAP_W = 0.9;
@@ -30,11 +32,13 @@ export class CityScene extends BaseScene {
   readonly map: THREE.Mesh;
   readonly pins: Pin[] = [];
   readonly card = new InfoCard();
-  readonly controls = new CanvasPanel(1400, 260, 0.5);
+  readonly controls = new CanvasPanel(1800, 260, 0.643);
   private orbit: OrbitControls;
+  /** Tile range shared by a destination's tile styles (all styles of one destination share a projection). */
   private range: TileRange | null = null;
+  private projection: MapProjection | null = null;
   private textures = new Map<string, THREE.Texture>();
-  private style = 'ign-ortho';
+  private style: string;
   private mapH = MAP_W;
   private hoverIds = new Set<string>();
   private selected: POI | null = null;
@@ -51,11 +55,13 @@ export class CityScene extends BaseScene {
   constructor(
     shell: AppShell,
     readonly dest: Destination,
+    /** Whether a place has usable street view (open imagery exists, and its source is configured). */
+    private streetAvailable: (poi: POI) => boolean = () => true,
   ) {
     super(shell);
     this.id = `city:${dest.id}`;
     this.title = `${dest.name}, ${dest.country}`;
-    this.style = dest.map?.provider ?? 'ign-ortho';
+    this.style = this.styles[0];
     this.background = new THREE.Color(THEME.bg2);
     this.scene.add(this.root);
     this.scene.add(new THREE.AmbientLight(0xffffff, 1.2));
@@ -94,6 +100,7 @@ export class CityScene extends BaseScene {
     this.styleBtn.addEventListener('click', () => void this.toggleStyle());
     this.updateStyleLabel();
     shell.host.on('reset', () => (this.needsPlacement = true));
+    shell.narrator.on('change', () => this.drawControls());
   }
 
   private addPin(poi: POI) {
@@ -114,30 +121,32 @@ export class CityScene extends BaseScene {
   }
 
   private updateStyleLabel() {
-    const other = this.style === 'ign-ortho' ? 'ign-plan' : 'ign-ortho';
-    this.styleBtn.textContent = `Show ${MAP_PROVIDERS[other].label.toLowerCase()}`;
+    const other = this.otherStyle();
+    this.styleBtn.hidden = !other;
+    if (other) this.styleBtn.textContent = `Show ${MAP_PROVIDERS[other].label.toLowerCase()}`;
     this.drawControls();
   }
 
   private drawControls() {
-    const other = this.style === 'ign-ortho' ? 'ign-plan' : 'ign-ortho';
+    const other = this.otherStyle();
     this.controls.set(
       (c) => {
         c.textAlign = 'left';
         c.textBaseline = 'middle';
         c.fillStyle = THEME.text;
         c.font = `700 60px ${THEME.font}`;
-        c.fillText(this.dest.name, 50, 92, 560);
+        c.fillText(this.dest.name, 50, 92, 510);
         c.fillStyle = THEME.muted;
         c.font = `400 32px ${THEME.font}`;
-        c.fillText(MAP_PROVIDERS[this.style].attribution, 50, 160, 560);
+        c.fillText(MAP_PROVIDERS[this.style].attribution, 50, 160, 510);
         c.fillStyle = THEME.accent;
         c.font = `500 30px ${THEME.font}`;
-        c.fillText('Grip or drag the map to move it', 50, 215, 560);
+        c.fillText('Grip or drag the map to move it', 50, 215, 510);
       },
       [
-        { id: 'globe', label: '◂ Globe', x: 640, y: 60, w: 330, h: 140 },
-        { id: 'style', label: MAP_PROVIDERS[other].label, x: 1000, y: 60, w: 350, h: 140 },
+        { id: 'globe', label: '◂ Globe', x: 590, y: 60, w: 280, h: 140 },
+        ...(other ? [{ id: 'style', label: MAP_PROVIDERS[other].label, x: 890, y: 60, w: 280, h: 140 }] : []),
+        ...audioButtons(this.shell.narrator.state, 1190, 60, 270, 140, 20),
       ],
     );
   }
@@ -152,14 +161,25 @@ export class CityScene extends BaseScene {
   private async loadStyle(style: string) {
     const cfg = this.dest.map;
     if (!cfg) throw new Error(`${this.dest.name} has no map`);
-    const maxPx = Math.min(4096, this.shell.renderer.capabilities.maxTextureSize);
-    if (!this.range) {
-      this.range = tileRange(cfg.bbox, fitZoom(cfg.bbox, cfg.zoom, maxPx));
-      this.mapH = (MAP_W * this.range.ny) / this.range.nx;
-      this.fitGeometry();
+    const provider = MAP_PROVIDERS[style];
+    if (!provider) throw new Error(`unknown map style ${style}`);
+    let tex: THREE.Texture;
+    if (provider.kind === 'baked') {
+      // pre-rendered image + its exact bounds (scripts/data/bake-map.mjs)
+      const base = `${import.meta.env.BASE_URL}maps/${this.dest.id}-${provider.style}`;
+      const meta = (await fetch(`${base}.json`).then((r) => {
+        if (!r.ok) throw new Error(`map ${r.status}`);
+        return r.json();
+      })) as { bbox: [number, number, number, number]; width: number; height: number };
+      tex = await new THREE.TextureLoader().loadAsync(`${base}.jpg`);
+      this.setProjection(bboxProjection(meta.bbox), meta.height / meta.width);
+    } else {
+      const maxPx = Math.min(4096, this.shell.renderer.capabilities.maxTextureSize);
+      if (!this.range) this.range = tileRange(cfg.bbox, fitZoom(cfg.bbox, cfg.zoom, maxPx));
+      const r = this.range;
+      this.setProjection((lat, lon) => toMosaicUV(r, lat, lon), r.ny / r.nx);
+      tex = new THREE.CanvasTexture(await buildMosaic(provider, r));
     }
-    const canvas = await buildMosaic(MAP_PROVIDERS[style], this.range);
-    const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = this.shell.renderer.capabilities.getMaxAnisotropy();
     this.textures.set(style, tex);
@@ -175,8 +195,19 @@ export class CityScene extends BaseScene {
     this.updateStyleLabel();
   }
 
+  private get styles(): string[] {
+    return this.dest.map?.styles?.length ? this.dest.map.styles : ['osm-liberty'];
+  }
+
+  /** The style the switch goes to next, or null when the destination has only one. */
+  private otherStyle(): string | null {
+    const s = this.styles;
+    return s.length > 1 ? s[(s.indexOf(this.style) + 1) % s.length] : null;
+  }
+
   private async toggleStyle() {
-    const next = this.style === 'ign-ortho' ? 'ign-plan' : 'ign-ortho';
+    const next = this.otherStyle();
+    if (!next) return;
     if (this.textures.has(next)) return this.applyStyle(next);
     this.shell.hud.busy(true);
     try {
@@ -188,15 +219,23 @@ export class CityScene extends BaseScene {
     }
   }
 
-  /** Size the map, base and pins once the tile range (and so the aspect) is known. */
+  /** First map loaded: fix where places fall on it and the table's shape. */
+  private setProjection(project: MapProjection, aspect: number) {
+    if (this.projection) return;
+    this.projection = project;
+    this.mapH = MAP_W * aspect;
+    this.fitGeometry();
+  }
+
+  /** Size the map, base and pins once the projection (and so the aspect) is known. */
   private fitGeometry() {
-    const r = this.range!;
+    const project = this.projection!;
     this.map.scale.set(MAP_W, this.mapH, 1);
     const base = this.root.getObjectByName('map-base')!;
     base.scale.set(MAP_W + 0.02, 0.02, this.mapH + 0.02);
     base.position.y = -0.0105;
     for (const p of this.pins) {
-      const [u, v] = toMosaicUV(r, p.poi.lat, p.poi.lon);
+      const [u, v] = project(p.poi.lat, p.poi.lon);
       p.group.position.set((u - 0.5) * MAP_W, 0, (v - 0.5) * this.mapH);
     }
     this.card.panel.mesh.position.set(MAP_W / 2 + 0.36, 0.3, -0.05);
@@ -236,6 +275,13 @@ export class CityScene extends BaseScene {
   enter(): void {
     super.enter();
     this.orbit.enabled = !this.xr;
+    // the city intro plays on arrival, not when coming back from one of its street views
+    if (this.shell.previous?.id !== 'street') void this.shell.narrator.play(`city:${this.dest.id}`);
+  }
+
+  /** Voiceover clip id of a place. */
+  private clipOf(poi: POI): string {
+    return `poi:${this.dest.id}/${poi.id}`;
   }
 
   leave(): void {
@@ -340,6 +386,7 @@ export class CityScene extends BaseScene {
     } else if (id.startsWith('btn:')) {
       const [, panel, btn] = id.split(':');
       if (panel === 'card') this.action(btn);
+      else if (pressAudioButton(btn, this.shell.narrator)) return;
       else if (btn === 'globe') this.onGlobe();
       else if (btn === 'style') void this.toggleStyle();
     }
@@ -347,6 +394,7 @@ export class CityScene extends BaseScene {
 
   showPoi(poi: POI): void {
     this.selected = poi;
+    void this.shell.narrator.play(this.clipOf(poi));
     const w = wiki(poi.wikipedia);
     this.card.show({
       title: poi.name,
@@ -355,7 +403,9 @@ export class CityScene extends BaseScene {
       ...cardImage(w),
       source: w ? { label: 'Wikipedia · CC BY-SA 4.0', url: w.url } : undefined,
       actions: [
-        { id: 'street', label: 'Street view 360°', primary: true },
+        this.streetAvailable(poi)
+          ? { id: 'street', label: 'Street view 360°', primary: true }
+          : { id: 'street', label: poi.streetView === false ? 'No 360° imagery here yet' : 'Street view unavailable', disabled: true },
         { id: 'close', label: 'Close' },
       ],
     });
@@ -363,6 +413,8 @@ export class CityScene extends BaseScene {
 
   private action(id: string) {
     if (id === 'close') {
+      // closing the card means "not this one": its narration stops too
+      if (this.selected && this.shell.narrator.state.clip === this.clipOf(this.selected)) this.shell.narrator.stop();
       this.card.hide();
       this.selected = null;
     } else if (id === 'street' && this.selected) {
@@ -383,13 +435,15 @@ export class CityScene extends BaseScene {
     if (!this.xr) this.orbit.update();
     this.card.panel.mesh.visible = this.xr && this.card.visible;
     const eye = this.eye();
-    for (const p of this.pins) {
+    const tags = this.pins.map((p) => {
       const hot = this.hoverIds.has(`pin:${p.poi.id}`) || this.selected === p.poi;
       p.head.scale.setScalar(hot ? 1.4 : 1);
-      p.head.getWorldPosition(tmpV);
-      tmpV.y += 0.014;
-      p.tag.show(p.poi.name, tmpV, eye, hot ? 0.034 : 0.026);
       p.tag.sprite.renderOrder = hot ? 31 : 30;
-    }
+      const anchor = p.head.getWorldPosition(new THREE.Vector3());
+      anchor.y += 0.014;
+      return { tag: p.tag, text: p.poi.name, anchor, angular: hot ? 0.034 : 0.026, priority: hot };
+    });
+    // labels lift clear of each other as seen from where the user is (crowded old towns, any viewing side)
+    showDecluttered(tags, eye, this.xr ? this.shell.host.head.quaternion : this.camera.quaternion);
   }
 }

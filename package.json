@@ -18,7 +18,9 @@
     "icons": "node scripts/dev/make-icons.mjs",
     "deploy": "npm run build && wrangler pages deploy dist --project-name globe-traveller --branch main --commit-dirty=true",
     "quest:manifest": "node scripts/quest/create-twa-manifest.mjs && cd quest-app && bubblewrap update --skipVersionUpgrade",
-    "quest:build": "node scripts/quest/build.mjs"
+    "quest:build": "node scripts/quest/build.mjs",
+    "voice": "uv run --project tools/voice python tools/voice/generate.py",
+    "voice:check": "uv run --project tools/voice python tools/voice/generate.py --check"
   },
   "dependencies": {
     "three": "^0.187.0"
@@ -30,6 +32,7 @@
     "@vitejs/plugin-basic-ssl": "^2.3.0",
     "@webxr-input-profiles/assets": "^1.0.20",
     "iwer": "^2.9.2",
+    "maplibre-gl": "^5.24.1",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",

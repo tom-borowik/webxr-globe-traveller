@@ -13,6 +13,8 @@ export class NameTag {
   private texture: THREE.CanvasTexture;
   private text = '';
   private aspect = 4;
+  /** Width of the drawn box as a fraction of the sprite (the canvas is wider than short names). */
+  boxFraction = 1;
 
   constructor(private style: { border: string; text: string; bg: string }) {
     this.canvas.width = W;
@@ -32,6 +34,21 @@ export class NameTag {
    * Show the tag above a world-space point, sized for the viewer at `eye`.
    * @param angular text height as a fraction of distance (~0.045 ≈ 2.6°)
    */
+  /** Width : height of the sprite. */
+  get aspectRatio(): number {
+    return this.aspect;
+  }
+
+  /** Height of the tag (world units) when shown at `anchor` for a viewer at `eye`. */
+  heightAt(anchor: THREE.Vector3, eye: THREE.Vector3, angular: number): number {
+    return Math.max(0.2, eye.distanceTo(anchor)) * angular * 1.6;
+  }
+
+  /** Make sure the canvas holds `text` (so boxFraction is current) without showing the tag. */
+  prepare(text: string): void {
+    if (text !== this.text) this.draw(text);
+  }
+
   show(text: string, anchor: THREE.Vector3, eye: THREE.Vector3, angular = 0.045): void {
     if (text !== this.text) this.draw(text);
     const d = Math.max(0.2, eye.distanceTo(anchor));
@@ -56,6 +73,7 @@ export class NameTag {
     c.font = '600 84px system-ui, sans-serif';
     const tw = Math.min(W - 80, c.measureText(text).width);
     const bw = tw + 80;
+    this.boxFraction = bw / W;
     const x = (W - bw) / 2;
     c.beginPath();
     c.roundRect(x, 10, bw, H - 20, 36);

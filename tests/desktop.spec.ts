@@ -63,3 +63,150 @@ test('hopping keeps north fixed', async ({ page }) => {
   expect(after.id).toBe(before.target);
   expect(Math.abs(after.northAt - before.northAt)).toBeLessThan(1e-6);
 });
+
+test('Edinburgh: OpenStreetMap-based map, seven places, street view source', async ({ page }) => {
+  await page.goto('/#edinburgh');
+  await settled(page, 'city:edinburgh');
+  await expect(page.locator('.crumb')).toHaveText('Edinburgh, United Kingdom');
+  const ids: string[] = await page.evaluate(() => (window as any).gt.shell.active.pins.map((p: any) => p.poi.id));
+  expect(ids).toEqual(['edinburgh-castle', 'royal-mile', 'st-giles', 'holyroodhouse', 'arthurs-seat', 'calton-hill', 'national-museum']);
+  // one map style only: no switch
+  await expect(page.locator('[data-act=style]')).toBeHidden();
+  await page.evaluate(() => {
+    const c = (window as any).gt.shell.active;
+    c.showPoi(c.pins.find((x: any) => x.poi.id === 'edinburgh-castle').poi);
+  });
+  await expect(page.locator('.info-card h2')).toHaveText('Edinburgh Castle');
+  await expect(page.locator('.info-card figcaption')).toContainText('Photo:');
+  const hasToken = await page.evaluate(() => (window as any).gt.imagery.mapillary.available);
+  const street = page.locator('.info-card button[data-id=street]');
+  if (hasToken) await expect(street).toBeEnabled();
+  else await expect(street).toBeDisabled();
+});
+
+test('Edinburgh street views: five places load, two say there is no imagery', async ({ page }) => {
+  await page.goto('/#edinburgh');
+  await settled(page, 'city:edinburgh');
+  test.skip(!(await page.evaluate(() => (window as any).gt.imagery.mapillary.available)), 'needs VITE_MAPILLARY_TOKEN in .env.local');
+  for (const id of ['royal-mile', 'st-giles']) {
+    await page.evaluate((i) => {
+      const c = (window as any).gt.shell.active;
+      c.showPoi(c.pins.find((x: any) => x.poi.id === i).poi);
+    }, id);
+    await expect(page.locator('.info-card button[data-id=street]')).toHaveText('No 360° imagery here yet');
+    await expect(page.locator('.info-card button[data-id=street]')).toBeDisabled();
+  }
+  const sources: Record<string, string> = {
+    'edinburgh-castle': 'Mapillary',
+    holyroodhouse: 'Wikimedia Commons',
+    'arthurs-seat': 'Mapillary',
+    'calton-hill': 'Wikimedia Commons',
+    'national-museum': 'Mapillary',
+  };
+  for (const [id, source] of Object.entries(sources)) {
+    await page.evaluate((i) => (location.hash = `#edinburgh/${i}`), id);
+    await settled(page, 'street');
+    await page.waitForFunction((i) => (window as any).gt.street.poi?.id === i && (window as any).gt.street.pano, id, { timeout: 60_000 });
+    const s = await page.evaluate(() => {
+      const st = (window as any).gt.street;
+      return { source: st.provider.name, pano: st.pano.id, curated: st.poi.pano };
+    });
+    expect(s.source, id).toBe(source);
+    expect(s.pano, id).toBe(s.curated);
+    await page.evaluate(() => (location.hash = '#edinburgh'));
+    await settled(page, 'city:edinburgh');
+  }
+});
+
+test('Rome: seven places, six curated Mapillary street views, none at the Roman Forum', async ({ page }) => {
+  await page.goto('/#rome');
+  await settled(page, 'city:rome');
+  await expect(page.locator('.crumb')).toHaveText('Rome, Italy');
+  const ids: string[] = await page.evaluate(() => (window as any).gt.shell.active.pins.map((p: any) => p.poi.id));
+  expect(ids).toEqual(['colosseum', 'roman-forum', 'pantheon', 'trevi-fountain', 'spanish-steps', 'piazza-navona', 'st-peters']);
+  await expect(page.locator('[data-act=style]')).toBeHidden();
+  test.skip(!(await page.evaluate(() => (window as any).gt.imagery.mapillary.available)), 'needs MAPILLARY_TOKEN in .env.local');
+  await page.evaluate(() => {
+    const c = (window as any).gt.shell.active;
+    c.showPoi(c.pins.find((x: any) => x.poi.id === 'roman-forum').poi);
+  });
+  await expect(page.locator('.info-card button[data-id=street]')).toHaveText('No 360° imagery here yet');
+  for (const id of ['colosseum', 'pantheon', 'trevi-fountain', 'spanish-steps', 'piazza-navona', 'st-peters']) {
+    await page.evaluate((i) => (location.hash = `#rome/${i}`), id);
+    await settled(page, 'street');
+    await page.waitForFunction((i) => (window as any).gt.street.poi?.id === i && (window as any).gt.street.pano, id, { timeout: 60_000 });
+    const s = await page.evaluate(() => {
+      const st = (window as any).gt.street;
+      return { source: st.provider.name, pano: st.pano.id, curated: st.poi.pano };
+    });
+    expect(s.source, id).toBe('Mapillary');
+    expect(s.pano, id).toBe(s.curated);
+    await page.evaluate(() => (location.hash = '#rome'));
+    await settled(page, 'city:rome');
+  }
+});
+
+test('street view survives tracker blockers that stop Meta domains (Mapillary goes through /mly)', async ({ page }) => {
+  // what Firefox's strict tracking protection or a content blocker does to Mapillary's own hosts
+  const direct: string[] = [];
+  // match on the host, as blockers do (the proxy's own URLs mention fbcdn.net in their query string)
+  await page.route((url) => url.hostname === 'graph.mapillary.com' || /(^|\.)fbcdn\.net$/.test(url.hostname), (route) => {
+    direct.push(route.request().url());
+    return route.abort('blockedbyclient');
+  });
+  await page.goto('/#edinburgh');
+  await settled(page, 'city:edinburgh');
+  test.skip(!(await page.evaluate(() => (window as any).gt.imagery.mapillary.available)), 'needs MAPILLARY_TOKEN in .env.local');
+  await page.evaluate(() => (location.hash = '#edinburgh/edinburgh-castle'));
+  await settled(page, 'street');
+  await page.waitForFunction(() => (window as any).gt.street.pano?.id === '2609995656491712', null, { timeout: 60_000 });
+  await expect(page.locator('.toast')).toBeHidden();
+  expect(direct, 'the app must not call Meta domains directly').toEqual([]);
+  // and the bundle carries no token
+  const scripts = await page.evaluate(() => [...document.scripts].map((s) => s.src).filter(Boolean));
+  for (const src of scripts) expect(await (await page.request.get(src)).text()).not.toContain('MLY|');
+});
+
+test('narration: city intro, place clip continues into street view, pause, and mute that persists', async ({ page }) => {
+  const state = () => page.evaluate(() => (window as any).gt.shell.narrator.state);
+  const time = () => page.evaluate(() => (window as any).gt.shell.narrator.audio.currentTime as number);
+  await page.goto('/#paris');
+  await settled(page, 'city:paris');
+  await expect.poll(async () => (await state()).clip).toBe('city:paris');
+  await expect.poll(async () => (await state()).playing).toBe(true);
+
+  // a place's card plays its clip
+  await page.evaluate(() => {
+    const c = (window as any).gt.shell.active;
+    c.showPoi(c.pins.find((x: any) => x.poi.id === 'eiffel-tower').poi);
+  });
+  await expect.poll(async () => (await state()).clip).toBe('poi:paris/eiffel-tower');
+  await expect.poll(time).toBeGreaterThan(0.5);
+  const before = await time();
+  // street view continues it rather than starting again
+  await page.click('.info-card button[data-id=street]');
+  await settled(page, 'street');
+  expect((await state()).clip).toBe('poi:paris/eiffel-tower');
+  expect(await time()).toBeGreaterThanOrEqual(before);
+
+  // pause and resume from the bottom menu
+  await page.click('.audio-controls [data-act=audio-pause]');
+  await expect.poll(async () => (await state()).paused).toBe(true);
+  await expect(page.locator('.audio-controls [data-act=audio-pause]')).toHaveAttribute('aria-label', 'Play narration');
+  await page.click('.audio-controls [data-act=audio-pause]');
+  await expect.poll(async () => (await state()).playing).toBe(true);
+
+  // mute carries over to the next scene and the next visit
+  await page.click('.audio-controls [data-act=audio-mute]');
+  await expect(page.locator('.audio-controls [data-act=audio-mute]')).toHaveAttribute('aria-pressed', 'true');
+  await page.click('[data-act=back]');
+  await settled(page, 'city:paris');
+  expect((await state()).muted).toBe(true);
+  // back from street view: the city intro does not replay
+  expect((await state()).clip).toBe('poi:paris/eiffel-tower');
+  await page.reload();
+  await settled(page, 'city:paris');
+  expect((await state()).muted).toBe(true);
+  await page.click('.audio-controls [data-act=audio-mute]');
+  expect((await state()).muted).toBe(false);
+});

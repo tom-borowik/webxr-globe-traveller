@@ -7,6 +7,7 @@ playwright-report/
 # Secrets: never in the repo
 *.env
 .env*
+!.env.example
 .dev.vars*
 .wrangler/
 
@@ -23,3 +24,6 @@ quest-app/*.idsig
 quest-app/local.properties
 *.keystore
 *.jks
+
+# narration generator environment (uv)
+tools/voice/.venv/

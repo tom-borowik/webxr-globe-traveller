@@ -12,6 +12,6 @@
     "resolveJsonModule": true,
     "noUnusedLocals": true
   },
-  "include": ["src", "tests", "vite.config.ts"],
+  "include": ["src", "tests", "functions", "vite.config.ts"],
   "exclude": ["tests/**/*.spec.ts"]
 }

@@ -1,0 +1,82 @@
+{
+  "voice": "bf_isabella",
+  "speed": 1.0,
+  "note": "Narration scripts, rendered by `npm run voice` (Kokoro-82M) to public/audio/. [word](/phonemes/) fixes a pronunciation, in misaki's alphabet (A = 'ay', I = 'eye', Q = British 'oh', ɹ = r). Only edited clips re-render.",
+  "clips": {
+    "globe": {
+      "text": "Welcome to Globe Traveller. Spin the globe to explore some of the world's great destinations. The glowing pins mark the places you can visit today. Choose one to read about it, then travel there to explore its most famous sights, and stand in the streets yourself in three hundred and sixty degrees. You can pause or mute this narration at any time from the menu."
+    },
+    "city:paris": {
+      "text": "Welcome to Paris, the capital of France and one of the most visited cities on Earth, welcoming tens of millions of visitors every year. The River Seine curves through its heart, past landmarks known around the world. On this map you'll find seven of them, from the Eiffel Tower in the west to the Sacré-Cœur on the hill of Montmartre in the north. Choose a pin to learn about a place, then step into street view to see it for yourself."
+    },
+    "poi:paris/eiffel-tower": {
+      "text": "The Eiffel Tower was built by [Gustave](/ɡʊstˈɑːv/) Eiffel's company for the World's Fair of 1889, a hundred years after the French Revolution. Many Parisians first thought it ugly. Today, at about three hundred and thirty metres tall, it is the symbol of the city, and around six million people go up it every year. A tip for visitors: book a timed ticket online, and stay until dark, when the tower sparkles with lights for five minutes every hour."
+    },
+    "poi:paris/arc-de-triomphe": {
+      "text": "The [Arc de Triomphe](/ˈɑːk də tɹiˈɒmf/) was commissioned by Napoleon in 1806 to honour the French army, and completed in 1836. It stands at the centre of the Place [Charles de Gaulle](/ʃˈɑːl də ɡˈQl/), where twelve avenues meet. Beneath the arch lies the Tomb of the Unknown Soldier from the First World War, and its flame is rekindled every evening. Visitors reach the arch through an underground passage, never across the traffic, and can climb to the roof for a view straight down the [Champs-Élysées](/ʃˌɒnz ɛlˈiːzA/)."
+    },
+    "poi:paris/champs-elysees": {
+      "text": "The [Champs-Élysées](/ʃˌɒnz ɛlˈiːzA/) runs for nearly two kilometres, from the Place de la Concorde to the [Arc de Triomphe](/ˈɑːk də tɹiˈɒmf/). Its name means the Elysian Fields, the paradise of Greek myth. Lined with plane trees, theatres and flagship shops, it is the stage for national celebrations: the military parade on the fourteenth of July, and the final stage of the Tour de France. In street view, look along the avenue towards the [Arc de Triomphe](/ˈɑːk də tɹiˈɒmf/)."
+    },
+    "poi:paris/place-de-la-concorde": {
+      "text": "The Place de la Concorde is the largest square in Paris. During the French Revolution it held the guillotine, where King Louis the Sixteenth and Marie Antoinette were executed in 1793. Its centrepiece is the Luxor Obelisk, more than three thousand years old, a gift from Egypt that arrived in Paris in 1833. From here you can see the Tuileries Garden, the [Champs-Élysées](/ʃˌɒnz ɛlˈiːzA/), and, across the river, the National Assembly."
+    },
+    "poi:paris/louvre": {
+      "text": "The Louvre is the most visited museum in the world, welcoming close to nine million people a year. It began as a fortress around the year twelve hundred, became a royal palace, and opened as a public museum in 1793. Its collection includes the Mona Lisa and the Venus de [Milo](/mˈiːlQ/). The glass pyramid, designed by the architect I. M. Pei and opened in 1989, is now the main entrance. A tip for visitors: book a time slot in advance, and plan your route, because it would take weeks to see everything."
+    },
+    "poi:paris/notre-dame": {
+      "text": "[Notre-Dame](/nˌɒtɹə dˈɑːm/) de Paris is a masterpiece of French Gothic architecture, begun in 1163 on the [Île](/ˈiːl/) de la Cité, the island where Paris began. In April 2019, a fire destroyed its roof and spire. After five years of restoration by hundreds of craftspeople, the cathedral reopened in December 2024, with a new spire faithful to the old one. Look up at the west front, with its great rose window and twin towers, and at the carvings around its three doorways."
+    },
+    "poi:paris/sacre-coeur": {
+      "text": "The Basilica of the Sacré-Cœur crowns the hill of Montmartre, the highest point in Paris. It was built between 1875 and 1914, and its white domes are made of a stone that whitens in the rain. From the steps in front, visitors enjoy one of the best free views over the city. Montmartre itself was once a village of artists, home to painters such as Renoir and Picasso, and its streets and squares are still among the most charming places in Paris to wander."
+    },
+    "city:edinburgh": {
+      "text": "Welcome to Edinburgh, the capital of Scotland. The city is built among old volcanic hills, and its medieval Old Town and elegant Georgian New Town together form a UNESCO World Heritage Site. Every August, the Edinburgh Festival Fringe makes it home to the largest arts festival in the world. On this map you'll find seven highlights, from the castle on its rock to Arthur's Seat, the ancient volcano in Holyrood Park. Choose a pin to learn more."
+    },
+    "poi:edinburgh/edinburgh-castle": {
+      "text": "Edinburgh Castle stands on Castle Rock, the core of an extinct volcano, which has been occupied since at least the Iron Age. Inside the castle you can see Scotland's crown jewels, known as the Honours of Scotland, and its oldest building, Saint Margaret's Chapel, from the twelfth century. Every day except Sunday, the One O'Clock Gun is fired from the castle walls. In street view, you're in the Grassmarket, looking up at the castle above."
+    },
+    "poi:edinburgh/royal-mile": {
+      "text": "The Royal Mile is the main street of Edinburgh's Old Town, running downhill from the castle to the Palace of Holyroodhouse. It is about one Scots mile long, a little longer than an English mile. Narrow alleys called closes lead off it on both sides, many with hidden courtyards and stories of their own. In August, the street fills with performers during the Festival Fringe. There's no street view here yet, but you'll find the castle and the palace at either end of the map."
+    },
+    "poi:edinburgh/st-giles": {
+      "text": "Saint Giles' Cathedral, also known as the High Kirk of Edinburgh, has stood on the Royal Mile for around nine hundred years. Its famous crown spire was added in the fifteenth century, and the reformer John Knox preached here during the Scottish Reformation. Inside, look for the Thistle Chapel, with its richly carved woodwork. Entry is free, and visitors are welcome outside service times."
+    },
+    "poi:edinburgh/holyroodhouse": {
+      "text": "The Palace of Holyroodhouse is the King's official residence in Scotland, at the foot of the Royal Mile. Mary, Queen of Scots, lived here, and visitors can see her rooms in the palace's oldest tower. Beside the palace stand the ruins of Holyrood Abbey, founded in 1128. In street view, you're looking out from Salisbury Crags, the cliffs of Holyrood Park above the palace, across the city to the Firth of Forth."
+    },
+    "poi:edinburgh/arthurs-seat": {
+      "text": "Arthur's Seat is the summit of an ancient volcano, around three hundred and fifty million years old, rising two hundred and fifty one metres above the sea in Holyrood Park. The climb takes most walkers between thirty and forty five minutes, and the reward is a view over the whole of Edinburgh. In street view, you're standing on the summit: look out across the city, to the Firth of Forth beyond."
+    },
+    "poi:edinburgh/calton-hill": {
+      "text": "Calton Hill rises at the east end of Princes Street and gives one of the classic views of the city. Its monuments helped earn Edinburgh the nickname the Athens of the North. Look for the National Monument, an unfinished copy of the Parthenon begun in 1826, the Nelson Monument, shaped like an upturned telescope, and the City Observatory. It's a short walk from the city centre, and a favourite spot at sunset."
+    },
+    "poi:edinburgh/national-museum": {
+      "text": "The National Museum of Scotland on Chambers Street tells the story of Scotland and the wider world, from geology and natural history to science, art and design. Its Victorian Grand Gallery is a light-filled hall of cast iron and glass, joined to a modern sandstone building that opened in 1998. Highlights include the Lewis chessmen, and Dolly the sheep, the first mammal cloned from an adult cell. Entry is free, and the rooftop terrace has a fine view of the castle."
+    },
+    "city:rome": {
+      "text": "Welcome to Rome, the capital of Italy, often called the Eternal City. For more than two thousand years it has stood at the heart of history, first as the capital of the Roman Empire, and then as the centre of the Catholic Church. Its historic centre is a UNESCO World Heritage Site. On this map you'll find seven highlights, from the Colosseum in the south-east to Saint Peter's Basilica in Vatican City, the smallest country in the world, across the River Tiber. Choose a pin to learn more."
+    },
+    "poi:rome/colosseum": {
+      "text": "The Colosseum is the largest amphitheatre ever built. The emperor Vespasian began it around the year seventy-two, and his son Titus opened it in the year eighty with a hundred days of games. It held around fifty thousand spectators, who came to watch gladiator fights and wild animal hunts. Earthquakes and builders taking its stone have left it half ruined, but it is still the symbol of Rome. A tip for visitors: book a timed ticket online, which also covers the Roman Forum. In street view, you're on the square beside it."
+    },
+    "poi:rome/roman-forum": {
+      "text": "The Roman Forum was the centre of public life in ancient Rome. Among its temples, law courts and government buildings, citizens met to trade, vote and listen to speeches, and victorious generals paraded along its Sacred Way. After the fall of the empire it was slowly buried, and for centuries cattle grazed here, until archaeologists uncovered it again. Today you can walk among its columns and arches with the same ticket as the Colosseum. There's no street view here yet, but the Colosseum is just a short walk away to the east."
+    },
+    "poi:rome/pantheon": {
+      "text": "The Pantheon was built as a temple to all the gods. The building you see today was completed under the emperor Hadrian, around the year one hundred and twenty-five, and has been a church since the seventh century, which is why it survives so well. Its concrete dome is still the largest unreinforced concrete dome in the world, and at its top an open circle, the oculus, lets in light and rain. The painter Raphael is buried inside. In street view, you're in the square in front of its great portico."
+    },
+    "poi:rome/trevi-fountain": {
+      "text": "The [Trevi](/tɹˈɛvi/) Fountain is the largest Baroque fountain in Rome. Completed in 1762, it shows the sea god Oceanus riding a chariot pulled by sea horses, set against the front of a palace. Tradition says that if you throw a coin over your shoulder into the water, you will return to Rome one day. Thousands of euros are thrown in every day, and the money goes to charity. A tip for visitors: come early in the morning, before the crowds. In street view, you're standing in the little square in front of the fountain."
+    },
+    "poi:rome/spanish-steps": {
+      "text": "The Spanish Steps climb one hundred and thirty-five steps from the Piazza di [Spagna](/spˈænjə/) up to the church of [Trinità dei Monti](/tɹˌinitˈɑ dˌA mˈɒnti/). They were built in the 1720s, and the square takes its name from the Spanish embassy nearby. At the foot of the steps is a fountain shaped like a sinking boat, made by Pietro [Bernini](/bəːnˈini/) and his famous son. Please note that sitting on the steps is not allowed, and you can be fined. In street view, you're in the square, looking up towards the steps."
+    },
+    "poi:rome/piazza-navona": {
+      "text": "Piazza [Navona](/nəvˈQnə/) keeps the long, oval shape of the stadium of the emperor Domitian, which stood here nearly two thousand years ago. Today it is one of Rome's liveliest squares, full of cafés, street artists and painters. In its centre stands [Bernini](/bəːnˈini/)'s Fountain of the Four Rivers, completed in 1651, with giant figures of the Nile, the Ganges, the Danube and the River Plate. In street view, you're beside the fountain, with the church of Saint Agnes behind it."
+    },
+    "poi:rome/st-peters": {
+      "text": "Saint Peter's Basilica stands in Vatican City, the smallest country in the world, and is one of the largest churches ever built. It was built between 1506 and 1626, over the place where Saint Peter is believed to be buried, and Michelangelo designed its great dome. In front of it, [Bernini](/bəːnˈini/)'s square is wrapped in curving rows of columns, like arms welcoming visitors. Entry to the basilica is free, but shoulders and knees must be covered. In street view, you're in Saint Peter's Square, looking towards the basilica."
+    }
+  }
+}

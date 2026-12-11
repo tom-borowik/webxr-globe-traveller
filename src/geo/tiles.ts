@@ -4,16 +4,44 @@ export interface MapTileProvider {
   id: string;
   label: string;
   attribution: string;
+  kind: 'tiles';
   url(z: number, x: number, y: number): string;
+}
+
+/** A map rendered at build time (scripts/data/bake-map.mjs): public/maps/<destination>-<style>.jpg + .json. */
+export interface BakedMapProvider {
+  id: string;
+  label: string;
+  attribution: string;
+  kind: 'baked';
+  style: string;
+}
+
+export type MapProvider = MapTileProvider | BakedMapProvider;
+
+/** Where lat/lon falls on a map image, as fractions (0..1) of its width and height (v down = south). */
+export type MapProjection = (lat: number, lon: number) => [number, number];
+
+const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+
+/** Projection for a Web Mercator image covering exactly bbox [west, south, east, north]. */
+export function bboxProjection([w, s, e, n]: [number, number, number, number]): MapProjection {
+  return (lat, lon) => [(lon - w) / (e - w), (mercY(n) - mercY(lat)) / (mercY(n) - mercY(s))];
 }
 
 const ign = (layer: string, format: string) => (z: number, x: number, y: number) =>
   `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=${z}&TILEROW=${y}&TILECOL=${x}&FORMAT=${encodeURIComponent(format)}`;
 
-/** IGN Géoplateforme (France), open licence Etalab 2.0, no key. */
-export const MAP_PROVIDERS: Record<string, MapTileProvider> = {
-  'ign-ortho': { id: 'ign-ortho', label: 'Aerial', attribution: 'IGN orthophotos · Etalab 2.0', url: ign('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg') },
-  'ign-plan': { id: 'ign-plan', label: 'Map', attribution: 'Plan IGN · Etalab 2.0', url: ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png') },
+/**
+ * - IGN Géoplateforme (France only): aerial photos and Plan IGN as live tiles, open licence Etalab 2.0, no key.
+ * - OpenStreetMap (anywhere), baked: OpenFreeMap vector tiles rendered once at build time. Live OSM raster
+ *   tiles aren't an option for a distributed app: tile.openstreetmap.org's policy forbids it and CARTO's
+ *   basemaps now return an "API key required" placeholder.
+ */
+export const MAP_PROVIDERS: Record<string, MapProvider> = {
+  'osm-liberty': { id: 'osm-liberty', label: 'Map', kind: 'baked', style: 'liberty', attribution: '© OpenStreetMap contributors · OpenFreeMap' },
+  'ign-ortho': { id: 'ign-ortho', label: 'Aerial', kind: 'tiles', attribution: 'IGN orthophotos · Etalab 2.0', url: ign('ORTHOIMAGERY.ORTHOPHOTOS', 'image/jpeg') },
+  'ign-plan': { id: 'ign-plan', label: 'Map', kind: 'tiles', attribution: 'Plan IGN · Etalab 2.0', url: ign('GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2', 'image/png') },
 };
 
 export const TILE = 256;

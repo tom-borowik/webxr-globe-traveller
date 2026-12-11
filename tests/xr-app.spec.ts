@@ -29,6 +29,9 @@ async function trigger(page: Page, button = 'trigger') {
 test('XR: globe → Paris → Eiffel Tower street view → back, in one session', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
+  // name the failing resource (the console only says "Failed to load resource: …404")
+  const failed: string[] = [];
+  page.on('response', (r) => r.status() >= 400 && failed.push(`${r.status()} ${r.url().slice(0, 140)}`));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/tests/xr/app-test.html?xr=auto');
   await page.waitForFunction(() => (window as any).xrt?.presenting(), null, { timeout: 60_000 });
@@ -131,9 +134,18 @@ test('XR: globe → Paris → Eiffel Tower street view → back, in one session'
   await frames(page, 3);
   expect(await tagSide()).toBeLessThan(-5);
 
+  // Narration: the place's clip plays; the panel's Mute key mutes it, and mute carries over to the map
+  expect(await page.evaluate(() => (window as any).xrt.gt().shell.narrator.state.clip)).toBe('poi:paris/eiffel-tower');
+  expect(await page.evaluate(() => (window as any).xrt.aimAtButton('street', 'audio-mute'))).not.toBeNull();
+  await trigger(page);
+  expect(await page.evaluate(() => (window as any).xrt.gt().shell.narrator.state.muted)).toBe(true);
+  expect(await page.evaluate(() => (window as any).xrt.gt().street.panel.buttons.find((b: any) => b.id === 'audio-mute').label)).toBe('Unmute');
+
   // B returns to the map, still in the same session
   await trigger(page, 'b-button');
   await settled(page, 'city:paris');
   expect(await page.evaluate(() => (window as any).xrt.session() === (window as any).__s0)).toBe(true);
-  expect(errors).toEqual([]);
+  expect(await page.evaluate(() => (window as any).xrt.gt().shell.narrator.state.muted)).toBe(true);
+  expect(await page.evaluate(() => (window as any).xrt.gt().shell.active.controls.buttons.find((b: any) => b.id === 'audio-mute').label)).toBe('Unmute');
+  expect(errors, failed.join('\n')).toEqual([]);
 });

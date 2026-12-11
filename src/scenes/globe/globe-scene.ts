@@ -9,9 +9,11 @@ import { angleDelta, facingRotation, latLonToXYZ } from '../../geo/coords';
 import { InfoCard } from '../../ui/info-card';
 import { CanvasPanel } from '../../xr/panel';
 import { NameTag } from '../../xr/name-tag';
+import { showDecluttered, type TagItem } from '../../xr/declutter';
 import { THEME } from '../../theme/theme';
 import { CREDITS } from '../../ui/credits';
 import { createEarth, createStars } from './globe-mesh';
+import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
 
 export const GLOBE_RADIUS = 0.3;
 const PITCH_LIMIT = 1.35;
@@ -36,7 +38,7 @@ export class GlobeScene extends BaseScene {
   readonly spin = new THREE.Group();
   readonly pins: Pin[] = [];
   readonly card = new InfoCard();
-  readonly controls = new CanvasPanel(1200, 240, 0.42);
+  readonly controls = new CanvasPanel(1700, 240, 0.595);
   private stars = createStars();
   private yaw = -0.9;
   private pitch = 0.5;
@@ -76,6 +78,7 @@ export class GlobeScene extends BaseScene {
     this.dom.insertAdjacentHTML('beforeend', `<p class="hint">Drag to spin the globe · click a glowing pin to visit</p>`);
     this.drawControls();
     shell.host.on('reset', () => (this.needsPlacement = true));
+    shell.narrator.on('change', () => this.drawControls());
   }
 
   private addPin(dest: Destination) {
@@ -120,6 +123,7 @@ export class GlobeScene extends BaseScene {
       [
         { id: 'credits', label: 'Credits', x: 760, y: 50, w: 200, h: 140 },
         { id: 'exit', label: 'Exit', x: 980, y: 50, w: 170, h: 140 },
+        ...audioButtons(this.shell.narrator.state, 1180, 50, 230, 140),
       ],
     );
   }
@@ -127,6 +131,20 @@ export class GlobeScene extends BaseScene {
   /** Show the globe only once its imagery is in (first load). */
   prepare(): Promise<void> {
     return this.earthReady;
+  }
+
+  /** The welcome plays on the first globe visit of a browser session; coming back later is quiet. */
+  enter(): void {
+    super.enter();
+    let welcomed = false;
+    try {
+      welcomed = sessionStorage.getItem('gt:welcomed') === '1';
+      sessionStorage.setItem('gt:welcomed', '1');
+    } catch {
+      /* storage blocked: welcome every time */
+    }
+    if (welcomed) this.shell.narrator.stop();
+    else void this.shell.narrator.play('globe');
   }
 
   // ── Layout ────────────────────────────────────────────────────────────
@@ -212,6 +230,7 @@ export class GlobeScene extends BaseScene {
     } else if (id.startsWith('btn:')) {
       const [, panel, btn] = id.split(':');
       if (panel === 'card') this.action(btn);
+      else if (pressAudioButton(btn, this.shell.narrator)) return;
       else if (btn === 'exit') this.shell.host.end();
       else if (btn === 'credits') this.showCredits();
     }
@@ -346,6 +365,7 @@ export class GlobeScene extends BaseScene {
 
     const eye = this.eye();
     const t = performance.now() / 1000;
+    const tags: TagItem[] = [];
     for (const p of this.pins) {
       const id = `pin:${p.dest.id}`;
       const hot = this.hoverIds.has(id) || this.selected === p.dest;
@@ -353,12 +373,13 @@ export class GlobeScene extends BaseScene {
       p.head.scale.setScalar(hot ? 1.5 : 1);
       const halo = p.head.getObjectByName('halo');
       if (halo) halo.scale.setScalar(1 + 0.35 * Math.sin(t * 3));
-      const show = this.facing(p, eye) && (available || hot);
-      if (show) {
-        p.head.getWorldPosition(tmpV);
-        p.tag.show(available ? p.dest.name : `${p.dest.name} · soon`, tmpV, eye, hot ? 0.04 : 0.032);
+      if (this.facing(p, eye) && (available || hot)) {
+        const text = available ? p.dest.name : `${p.dest.name} · soon`;
+        tags.push({ tag: p.tag, text, anchor: p.head.getWorldPosition(new THREE.Vector3()), angular: hot ? 0.04 : 0.032, priority: hot });
       } else p.tag.hide();
     }
+    // Paris, Edinburgh and London sit close together on a 30 cm globe
+    showDecluttered(tags, eye, this.xr ? this.shell.host.head.quaternion : this.camera.quaternion);
     // the card is DOM on desktop; its 3D panel is for XR only
     this.card.panel.mesh.visible = this.xr && this.card.visible;
   }

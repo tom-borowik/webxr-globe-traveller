@@ -2,8 +2,11 @@
 // /?xr=auto is the Quest app's start URL (enters XR at launch).
 import '../app/app.css';
 import { AppShell } from '../app/app';
-import { DESTINATIONS, destination, type Destination, type POI } from '../data';
+import { DESTINATIONS, destination, type Destination, type ImagerySource, type POI } from '../data';
 import { PanoramaxProvider } from '../imagery/panoramax';
+import { MapillaryProvider } from '../imagery/mapillary';
+import { CommonsProvider } from '../imagery/commons';
+import type { StreetImageryProvider } from '../imagery/provider';
 import { GlobeScene } from '../scenes/globe/globe-scene';
 import { CityScene } from '../scenes/city/city-scene';
 import { StreetScene } from '../scenes/street/street-scene';
@@ -14,16 +17,26 @@ const bootStatus = document.getElementById('boot-status');
 const bootSay = (s: string) => bootStatus && (bootStatus.textContent = s);
 bootSay('Loading the globe…');
 const shell = new AppShell(root);
-const imagery = new PanoramaxProvider();
+const imagery: Record<ImagerySource, StreetImageryProvider> = {
+  panoramax: new PanoramaxProvider(),
+  // through the site's /mly proxy (the token is server-side); enabled when the build found a token (vite.config.ts)
+  mapillary: new MapillaryProvider({
+    api: new URL('mly/api', new URL(import.meta.env.BASE_URL, document.baseURI)).href,
+    enabled: import.meta.env.VITE_MAPILLARY_ENABLED === 'true',
+  }),
+  commons: new CommonsProvider(),
+};
+/** A place's own source wins (a curated Commons sphere), then its destination's, then Panoramax. */
+const providerFor = (d: Destination, poi?: POI) => imagery[poi?.imagery ?? d.imagery ?? 'panoramax'];
 
 const globe = new GlobeScene(shell);
 shell.add('globe', () => globe);
-const street = new StreetScene(shell, imagery);
+const street = new StreetScene(shell, providerFor);
 shell.add('street', () => street);
 for (const d of DESTINATIONS) {
   if (d.status !== 'available') continue;
   shell.add(`city:${d.id}`, () => {
-    const city = new CityScene(shell, d);
+    const city = new CityScene(shell, d, (poi) => poi.streetView !== false && providerFor(d, poi).available);
     city.onStreet = (poi) => void openStreet(d, poi);
     city.onGlobe = () => void go('globe', '');
     return city;

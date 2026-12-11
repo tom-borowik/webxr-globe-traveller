@@ -14,6 +14,7 @@ import { CanvasPanel, wrapText } from '../../xr/panel';
 import { NameTag } from '../../xr/name-tag';
 import { THEME } from '../../theme/theme';
 import { disposeTexture, formatProgress, loadPanoTexture, type LoadProgress } from './pano-texture';
+import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
 import { dirHeading, headingDir, rotationFacing, rotationKeepingNorth, spreadNeighbours, worldHeadingOf } from './orientation';
 
 const SPHERE_R = 50;
@@ -41,9 +42,10 @@ export class StreetScene extends BaseScene {
   readonly content = new THREE.Group();
   readonly sphere: THREE.Mesh;
   readonly hotspotGroup = new THREE.Group();
-  readonly panel = new CanvasPanel(1300, 330, 0.5);
+  readonly panel = new CanvasPanel(1700, 330, 0.654);
   hotspots: Hotspot[] = [];
   dest: Destination | null = null;
+  provider!: StreetImageryProvider;
   poi: POI | null = null;
   pano: PanoMeta | null = null;
   /** Sphere rotation, degrees. */
@@ -66,7 +68,8 @@ export class StreetScene extends BaseScene {
 
   constructor(
     shell: AppShell,
-    private provider: StreetImageryProvider,
+    /** Street imagery source for a destination (Panoramax in France, Mapillary elsewhere). */
+    private providerFor: (d: Destination, poi?: POI) => StreetImageryProvider,
   ) {
     super(shell);
     this.background = new THREE.Color(0x000000);
@@ -93,11 +96,13 @@ export class StreetScene extends BaseScene {
       status: this.dom.querySelector('.street-status')!,
     };
     this.dom.querySelector('[data-act=back]')!.addEventListener('click', () => this.onBack());
+    shell.narrator.on('change', () => this.active && this.drawPanel());
   }
 
   /** Choose the place to show; then shell.go('street', { force: true }). */
   open(dest: Destination, poi: POI): void {
     this.dest = dest;
+    this.provider = this.providerFor(dest, poi);
     this.poi = poi;
     this.title = `${poi.name} · ${dest.name}`;
   }
@@ -108,6 +113,7 @@ export class StreetScene extends BaseScene {
   async prepare(): Promise<void> {
     const poi = this.poi;
     if (!poi) throw new Error('No place chosen');
+    if (!this.provider.available) throw new Error(`Street view for ${poi.name} isn't set up yet (${this.provider.name} needs an access token)`);
     let meta: PanoMeta | null = null;
     if (poi.pano) meta = await this.provider.get(poi.pano).catch(() => null);
     if (!meta) {
@@ -115,6 +121,8 @@ export class StreetScene extends BaseScene {
       [meta] = await this.provider.findNear(v.lat, v.lon, 120);
     }
     if (!meta) throw new Error(`No 360° street view near ${poi.name} yet`);
+    // a curated heading for pictures whose source has none (Commons) or a wrong one
+    if (poi.panoHeading !== undefined && meta.id === poi.pano) meta = { ...meta, heading: poi.panoHeading, headingKnown: true };
     const tex = await loadPanoTexture(meta.urls.preview, this.maxTex());
     disposeTexture(this.pending?.tex);
     this.pending = { meta, tex };
@@ -126,6 +134,8 @@ export class StreetScene extends BaseScene {
 
   enter(): void {
     super.enter();
+    // the place's voiceover: continues the clip its card started, or starts it (direct links)
+    if (this.dest && this.poi) void this.shell.narrator.ensure(`poi:${this.dest.id}/${this.poi.id}`);
     if (this.pending && this.poi) {
       const { meta, tex } = this.pending;
       this.pending = null;
@@ -267,6 +277,8 @@ export class StreetScene extends BaseScene {
   async hop(meta: PanoMeta): Promise<void> {
     const from = this.pano;
     if (!from) return;
+    // no orientation on the next picture: assume it faces like this one (pictures in a sequence usually do)
+    if (meta.headingKnown === false) meta = { ...meta, heading: from.heading };
     const token = ++this.loadToken;
     this.setStatus('Loading…');
     try {
@@ -320,15 +332,15 @@ export class StreetScene extends BaseScene {
         c.textBaseline = 'alphabetic';
         c.fillStyle = THEME.text;
         c.font = `700 58px ${THEME.font}`;
-        c.fillText(this.poi?.name ?? '', 50, 100, 820);
+        c.fillText(this.poi?.name ?? '', 50, 100, 740);
         c.fillStyle = THEME.muted;
         c.font = `400 30px ${THEME.font}`;
-        if (m) wrapText(c, this.credit(m), 50, 160, 820, 40, 2);
+        if (m) wrapText(c, this.credit(m), 50, 160, 740, 40, 2);
         c.fillStyle = THEME.accent;
         c.font = `500 30px ${THEME.font}`;
-        c.fillText(this.statusText || 'Look around · point at a floor marker to walk', 50, 280, 820);
+        c.fillText(this.statusText || 'Look around · point at a floor marker to walk', 50, 280, 740);
       },
-      [{ id: 'back', label: '◂ Map', x: 920, y: 80, w: 330, h: 170 }],
+      [{ id: 'back', label: '◂ Map', x: 820, y: 80, w: 280, h: 170 }, ...audioButtons(this.shell.narrator.state, 1120, 80, 270, 170, 20)],
     );
   }
 
@@ -381,6 +393,7 @@ export class StreetScene extends BaseScene {
 
   protected select(id: string, _source: Source): void {
     if (id === 'btn:back') this.onBack();
+    else if (id.startsWith('btn:') && pressAudioButton(id.slice(4), this.shell.narrator)) return;
     else if (id.startsWith('hop:')) {
       const h = this.hotspots.find((x) => `hop:${x.meta.id}` === id);
       if (h) void this.hop(h.meta);

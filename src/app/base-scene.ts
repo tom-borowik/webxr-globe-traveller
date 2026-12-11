@@ -147,6 +147,8 @@ export abstract class BaseScene implements AppScene, XRInputHandler {
   }
 
   onSelectStart(i: number): void {
+    // a controller press is a user gesture: lets a waiting voiceover start (the APK enters XR without a click)
+    this.shell.narrator.unlock();
     this.shell.host.rayOf(i, this.ray);
     const p = this.pick(this.ray, i);
     if (!p) return;
@@ -172,6 +174,7 @@ export abstract class BaseScene implements AppScene, XRInputHandler {
   }
 
   onSqueezeStart(i: number): void {
+    this.shell.narrator.unlock();
     this.squeeze(i, true);
   }
 

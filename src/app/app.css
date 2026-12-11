@@ -68,6 +68,14 @@ body.xr-presenting .hud-header, body.xr-presenting .scene-ui { display: none; }
 .street-credit, .street-credit a { color: var(--muted); font-size: 12px; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .street-status { margin-left: auto; color: var(--accent); font-size: 13px; white-space: nowrap; }
 
+.audio-controls { position: absolute; right: 18px; bottom: 12px; z-index: 25; display: flex; gap: 8px; }
+body.xr-presenting .audio-controls { display: none; }
+.btn.round, .round { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+.round:hover:not(:disabled) { border-color: var(--line-strong); color: var(--accent); }
+.round:disabled { opacity: 0.4; cursor: default; }
+.round[aria-pressed="true"] { color: var(--accent); border-color: var(--line-strong); }
+
 .toast { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); z-index: 40; background: var(--panel); border: 1px solid var(--line-strong);
   border-radius: 10px; padding: 10px 16px; font-size: 14px; }
 .toast[hidden] { display: none; }

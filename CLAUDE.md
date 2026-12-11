@@ -4,7 +4,7 @@ A WebXR app for tourism students. It runs in desktop browsers and on Meta Quest,
 
 The student path is: spin a 3D globe → pick a destination → see a tabletop map with POI pins → open a POI's 360° street view. In XR the student looks around with head tracking.
 
-The proof of concept covers Paris (7 POIs). The other destinations on the globe are marked "coming soon".
+The proof of concept covers Paris, Edinburgh and Rome (7 POIs each). The other destinations on the globe are marked "coming soon".
 
 ## Commands
 - `npm run dev`: dev server on :5173.
@@ -16,6 +16,8 @@ The proof of concept covers Paris (7 POIs). The other destinations on the globe 
   - `npm run data:poi`: Wikipedia summaries → `src/data/poi-info.json`.
   - `npm run data:panos [poi-id] [radius]`: lists 360° Panoramax candidates for a POI.
   - `npm run data:globe`: globe texture and borders.
+  - `npm run voice`: renders changed narration clips (see Narration); `npm run voice:check` verifies the MP3s.
+  - `node scripts/data/bake-map.mjs <destination-id>`: renders an OpenStreetMap city map (OpenFreeMap vector tiles, MapLibre in headless Chromium) to `public/maps/<id>-liberty.jpg` + `.json` (exact bounds).
 - `npm run icons`: regenerates the icons and the APK banner from the globe texture.
 - `node scripts/dev/live-check.mjs [url]`: smoke-tests the deployed site (globe → map → street view, no errors).
 - Deploy and APK: `npm run deploy` → `npm run quest:manifest` → `npm run quest:build`. These are the same steps and secrets as Auto Explorer; see below.
@@ -41,6 +43,22 @@ The proof of concept covers Paris (7 POIs). The other destinations on the globe 
   - In XR, a "Loading…" tag sits in front of the head while a scene switch prepares (`AppShell.updateLoadingTag`).
   - Panorama downloads stream with byte progress (`pano-texture.ts`), shown in the status line and on the XR panel, which redraws at most ~6×/s.
 - **Moving the city map (XR):** grip anywhere, or trigger-drag on an empty part of the map, and the map follows the hand (`CityScene.grab` / `updateGrab`). It follows the hand's position and turn (yaw only), so the map stays level. The card and control panels are children of `root`, so they move with it. A view reset re-places the map and drops the grab.
+- **Narration** (`src/audio/narrator.ts`, one shared `shell.narrator`):
+  - **Clips:** 17, rendered offline by **Kokoro-82M**, voice `bf_isabella`, as MP3 64 kbps mono 24 kHz, in `public/audio/` + `manifest.json`.
+  - **Scripts:** in `src/data/narration.json`. Clip ids are `globe`, `city:<dest>` and `poi:<dest>/<poi>`.
+  - **Generator:** `tools/voice/generate.py`, a uv project with CPU-only torch; no ffmpeg or espeak-ng install needed (LAME through `lameenc`; misaki brings espeak).
+    - It hashes text + voice + speed + Kokoro version, so only edited clips re-render.
+    - It checks every file's MPEG frame headers and fails if they're wrong.
+  - **Pronunciation:** use `[word](/phonemes/)` in misaki's alphabet (A = "ay", I = "eye", Q = British "oh", ɹ = r). Check with `npm run voice -- --only <id> --phonemes`.
+  - **Listening:** at `tests/audio-review.html` (dev server). Nobody has verified the audio by ear except through that page.
+  - **When clips play:**
+    - welcome on the first globe visit per browser session (`sessionStorage gt:welcomed`); later globe visits stop narration
+    - city intro on arrival, not when coming back from street view (`shell.previous`)
+    - place clip when its card opens; closing the card stops it
+    - street view `ensure()`s the place's clip, so it continues
+  - **Mute** silences without stopping and persists in `localStorage gt:muted`; **pause** is per clip.
+  - **Autoplay:** browsers refuse audio before a user gesture. A refused clip waits (`pending`) and `unlock()` starts it on the first click, key, or XR select/squeeze. Playwright runs with `--autoplay-policy=no-user-gesture-required`; the refused path is unit-tested.
+  - **Controls:** desktop `.audio-controls` (bottom right, `hud.ts`); XR Pause/Mute keys on each scene's panel (`src/ui/audio-buttons.ts`).
 - **Snap turn:** stick right turns the user right, so `content.rotation.y` increases. The XR test checks it with the landmark label.
 - **AR first:** passthrough comes first, so the globe and map stand in the room. `BaseScene` sets `scene.background = null` in AR.
   - The street-view sphere is opaque, so it covers passthrough.
@@ -58,7 +76,31 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
   - If a picture's horizon is tilted, curate a different picture instead.
 
 ## Open data
-- **Street imagery:** Panoramax, behind the `StreetImageryProvider` interface (`src/imagery/`). No API key.
+- **Street imagery** sits behind the `StreetImageryProvider` interface (`src/imagery/`), chosen per destination by `imagery` in `destinations.json` (`providerFor` in `main.ts`).
+  - **Panoramax** (default, France): no API key.
+  - **Mapillary** (Edinburgh; anywhere outside France) is reached **only through the site's own `/mly` proxy** (`src/server/mapillary-proxy.ts`; Cloudflare Pages Function `functions/mly/[[path]].ts`, Vite middleware in dev).
+    - Why: tracker protection and content blockers block Meta domains. Firefox reported "CORS request did not succeed", status (null), on `graph.mapillary.com`. Through the proxy the browser only talks to our own origin, and the token stays server-side. The proxy rewrites picture URLs to `/mly/img?u=…` and only fetches `https://*.fbcdn.net` (never an open proxy).
+    - The token is `MAPILLARY_TOKEN`: in `.env.local` for dev and builds, and a **Cloudflare Pages secret** in production (`wrangler pages secret put MAPILLARY_TOKEN --project-name globe-traveller`). It must **never** have the `VITE_` prefix: Vite hands every `VITE_` variable to the page in dev, read or not. `vite.config.ts` refuses to start if it does.
+    - The build only records whether a token exists (`VITE_MAPILLARY_ENABLED`). The browser test "street view survives tracker blockers" blocks Meta hosts and checks the bundle for `MLY|`.
+    - Without the secret in production the proxy answers 503, and Edinburgh's street views fail with a toast. Set the secret before deploying a build that has a token.
+    - Cost: Pages Functions run on the Workers free plan (100,000 function requests/day; static files don't count). An Edinburgh street view makes about 4–6 `/mly` requests. Past the limit the function fails for the day; nothing is billed on the free plan.
+    - Check a deploy with `node scripts/dev/blocked-meta-check.mjs`: it loads Edinburgh street views in Chromium and Firefox with Meta's domains blocked.
+  - Panoramax had **0** 360° pictures at all 10 Edinburgh landmarks checked, and Wikimedia Commons had a usable full sphere only at Calton Hill, hence Mapillary.
+  - **Wikimedia Commons** (`src/imagery/commons.ts`): single curated full spheres (Pano360 template) for places no service covers. A POI picks it with `imagery: "commons"` and `pano: "<file name>"`.
+    - Commons has no heading, so set `panoHeading`, the compass direction of the image centre, found from landmarks in the picture.
+    - Never download the original (Calton Hill's is 12750 px, 65 MB): it uses Wikimedia's standard 3840 px thumbnail as full resolution and 1920 px as the preview.
+    - There is no "nearby" search, so no floor markers to hop.
+  - **Mapillary headings:** the image centre is `computed_compass_angle`, verified on the castle and museum pictures. Some uploads (AllWays360) report exactly 0 for both angles, meaning no orientation (`headingKnown: false`): curate `panoHeading` for them (Arthur's Seat: 10°), and a hop to such a picture keeps the previous picture's heading.
+  - **Edinburgh coverage, checked 2026-12-11:**
+    - Mapillary has full spheres near the castle (Grassmarket, the castle visible above), the museum and the Arthur's Seat summit, but none on the Royal Mile, at Holyroodhouse or on Calton Hill.
+    - Commons fills Calton Hill (summit sphere) and Holyroodhouse (a sphere from Salisbury Crags overlooking it; the palace itself sits below the slope).
+    - The Royal Mile and St Giles' have no open 360° imagery: `streetView: false`, and the card says "No 360° imagery here yet".
+  - **Rome coverage, checked 2026-12-11:**
+    - Panoramax had 1–2 pictures near the 7 sights, so Rome uses Mapillary, which has dense recent full spheres at all of them except the Roman Forum.
+    - Neither service has pictures inside the Forum, on the Capitoline overlooks or on the Palatine. The nearby ones on Via dei Fori Imperiali show the Imperial Fora instead, and the only Commons "360" picture there (Arch of Septimius Severus) is a cylindrical strip. So the Forum has `streetView: false`.
+    - The Trevi Fountain's Wikipedia coordinate is about 15 m south of the fountain; the POI uses OpenStreetMap's. Trevi and Piazza Navona have pictures within 25 m, so they set `facing`. The Pantheon picture has no heading (`panoHeading: 191`).
+  - **Curating:** run `npm run data:panos <poi> [radius]`, then download candidates' previews and *look at them*. The nearest picture is often a side street that can't see the landmark.
+  - The Panoramax rules below are about Panoramax only.
   - A picture counts as 360° only when it declares it (`field_of_view: 360` or GPano equirectangular) **and** it is about 2:1. The ratio check drops cylindrical strips.
   - Curated picture ids are in `src/data/destinations.json` (`pano`). The app falls back to a live search around `viewpoint`.
   - Search results by bbox are *not* sorted by distance and are capped by `limit`. In dense areas, search small areas.
@@ -67,9 +109,15 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
 - **HD loading:** sizes range from 3 to 18 MB, and some pictures are up to 13888 px wide.
   - They are decoded with `createImageBitmap` straight to ≤ 6144 px using the metadata size (`pano-texture.ts`). Never decode full-size first: it can take ~385 MB on the headset.
   - Textures have no mipmaps.
-- **Maps:** IGN Géoplateforme WMTS (aerial and Plan IGN), Etalab 2.0, no key. The tiles are stitched into one canvas texture (`src/geo/tiles.ts`) at the zoom that fits 4096 px. This only covers France; other countries need another `MapTileProvider`.
+- **Maps** (`src/geo/tiles.ts`, `MAP_PROVIDERS`; a destination lists its `map.styles`, first shown first, one style hides the switch):
+  - **France:** IGN Géoplateforme WMTS tiles (aerial and Plan IGN), Etalab 2.0, no key, stitched at runtime into one canvas texture at the zoom that fits 4096 px.
+  - **Elsewhere:** `osm-liberty`, a map *baked at build time* by `scripts/data/bake-map.mjs` and shipped in `public/maps/`. Re-bake after changing a destination's `bbox`.
+  - **No live OSM raster tiles:** tile.openstreetmap.org's policy forbids distributed apps (an APK), and CARTO basemaps now serve an "API KEY REQUIRED" placeholder image with a 200 (curl checks pass; look at the pixels).
+  - Both kinds give a `MapProjection` (lat/lon → image fractions); pins are placed with it.
+  - Name tags on the map and globe are decluttered in view space every frame (`src/xr/declutter.ts`): nearest first, overlapping tags are lifted. This works from any side, which matters once the map is moved.
 - **Globe:** NASA Blue Marble from Wikimedia Commons, because `eoimages.gsfc.nasa.gov` was unreachable from here. Borders are Natural Earth 110m.
 - **Text:** Wikipedia summaries, baked at build time.
+- **Card photos:** always Wikimedia Commons, with photographer and licence shown on the card. A summary thumbnail that is local to Wikipedia (the Eiffel Tower's was its trademark logo) is replaced by the item's Wikidata image (P18); a POI can name its own Commons file with `image`. The script paces requests and retries 429s.
 - Every source is credited in `src/ui/credits.ts`, and the photographer and licence show in street view. Keep both.
 - **Network:** CORS is open on api.panoramax.xyz, both image hosts, data.geopf.fr and Wikimedia. Node's `fetch` sometimes times out on `panoramax.openstreetmap.fr` from this machine where curl works.
 

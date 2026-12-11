@@ -9,7 +9,10 @@
       "status": "available",
       "wikipedia": "Paris",
       "map": {
-        "provider": "ign-ortho",
+        "styles": [
+          "ign-ortho",
+          "ign-plan"
+        ],
         "zoom": 16,
         "bbox": [
           2.284,
@@ -121,6 +124,134 @@
       ]
     },
     {
+      "id": "edinburgh",
+      "name": "Edinburgh",
+      "country": "United Kingdom",
+      "lat": 55.95333,
+      "lon": -3.18917,
+      "status": "available",
+      "wikipedia": "Edinburgh",
+      "imagery": "mapillary",
+      "map": {
+        "styles": [
+          "osm-liberty"
+        ],
+        "zoom": 16,
+        "bbox": [
+          -3.2075,
+          55.9405,
+          -3.1565,
+          55.9585
+        ]
+      },
+      "pois": [
+        {
+          "id": "edinburgh-castle",
+          "name": "Edinburgh Castle",
+          "category": "Castle",
+          "lat": 55.948611,
+          "lon": -3.200833,
+          "wikipedia": "Edinburgh_Castle",
+          "wikidata": "Q212065",
+          "viewpoint": {
+            "lat": 55.94694,
+            "lon": -3.19735
+          },
+          "pano": "2609995656491712"
+        },
+        {
+          "id": "royal-mile",
+          "name": "Royal Mile",
+          "category": "Street",
+          "lat": 55.950556,
+          "lon": -3.185556,
+          "wikipedia": "Royal_Mile",
+          "wikidata": "Q852908",
+          "viewpoint": {
+            "lat": 55.9504,
+            "lon": -3.187
+          },
+          "streetView": false
+        },
+        {
+          "id": "st-giles",
+          "name": "St Giles' Cathedral",
+          "category": "Cathedral",
+          "lat": 55.949444,
+          "lon": -3.190833,
+          "wikipedia": "St_Giles'_Cathedral",
+          "wikidata": "Q1547466",
+          "viewpoint": {
+            "lat": 55.94975,
+            "lon": -3.1902
+          },
+          "streetView": false
+        },
+        {
+          "id": "holyroodhouse",
+          "name": "Palace of Holyroodhouse",
+          "category": "Palace",
+          "lat": 55.9525,
+          "lon": -3.1725,
+          "wikipedia": "Holyrood_Palace",
+          "wikidata": "Q505950",
+          "viewpoint": {
+            "lat": 55.945782,
+            "lon": -3.174018
+          },
+          "imagery": "commons",
+          "pano": "Edinburgh from Salisbury Crags panosphere 20211019.jpg",
+          "panoHeading": 280
+        },
+        {
+          "id": "arthurs-seat",
+          "name": "Arthur's Seat",
+          "category": "Viewpoint",
+          "lat": 55.944167,
+          "lon": -3.161944,
+          "wikipedia": "Arthur's_Seat",
+          "wikidata": "Q712311",
+          "viewpoint": {
+            "lat": 55.94405,
+            "lon": -3.16208
+          },
+          "facing": 300,
+          "pano": "707038968728792",
+          "panoHeading": 10
+        },
+        {
+          "id": "calton-hill",
+          "name": "Calton Hill",
+          "category": "Viewpoint",
+          "lat": 55.955278,
+          "lon": -3.182222,
+          "wikipedia": "Calton_Hill",
+          "wikidata": "Q1199959",
+          "viewpoint": {
+            "lat": 55.955739,
+            "lon": -3.182414
+          },
+          "imagery": "commons",
+          "pano": "Calton Hill north panosphere 20211020.jpg",
+          "panoHeading": 246
+        },
+        {
+          "id": "national-museum",
+          "name": "National Museum of Scotland",
+          "category": "Museum",
+          "lat": 55.946944,
+          "lon": -3.19,
+          "wikipedia": "National_Museum_of_Scotland",
+          "wikidata": "Q1633842",
+          "viewpoint": {
+            "lat": 55.94719,
+            "lon": -3.19018
+          },
+          "pano": "1368057403060248"
+        }
+      ]
+    },
+    {
       "id": "london",
       "name": "London",
       "country": "United Kingdom",
@@ -135,8 +266,124 @@
       "country": "Italy",
       "lat": 41.9028,
       "lon": 12.4964,
-      "status": "coming-soon",
-      "wikipedia": "Rome"
+      "status": "available",
+      "wikipedia": "Rome",
+      "imagery": "mapillary",
+      "map": {
+        "styles": [
+          "osm-liberty"
+        ],
+        "zoom": 16,
+        "bbox": [
+          12.448,
+          41.8855,
+          12.4985,
+          41.9095
+        ]
+      },
+      "pois": [
+        {
+          "id": "colosseum",
+          "name": "Colosseum",
+          "category": "Amphitheatre",
+          "lat": 41.8903,
+          "lon": 12.4922,
+          "wikipedia": "Colosseum",
+          "wikidata": "Q10285",
+          "viewpoint": {
+            "lat": 41.890834,
+            "lon": 12.491285
+          },
+          "pano": "1204573237670020"
+        },
+        {
+          "id": "roman-forum",
+          "name": "Roman Forum",
+          "category": "Archaeological site",
+          "lat": 41.8922,
+          "lon": 12.4852,
+          "wikipedia": "Roman_Forum",
+          "wikidata": "Q180212",
+          "viewpoint": {
+            "lat": 41.8929,
+            "lon": 12.4846
+          },
+          "streetView": false
+        },
+        {
+          "id": "pantheon",
+          "name": "Pantheon",
+          "category": "Temple",
+          "lat": 41.8986,
+          "lon": 12.4768,
+          "wikipedia": "Pantheon,_Rome",
+          "wikidata": "Q99309",
+          "viewpoint": {
+            "lat": 41.899067,
+            "lon": 12.476786
+          },
+          "pano": "132603698801802",
+          "panoHeading": 191
+        },
+        {
+          "id": "trevi-fountain",
+          "name": "Trevi Fountain",
+          "category": "Fountain",
+          "lat": 41.900978,
+          "lon": 12.483285,
+          "wikipedia": "Trevi_Fountain",
+          "wikidata": "Q185382",
+          "viewpoint": {
+            "lat": 41.900845,
+            "lon": 12.483362
+          },
+          "facing": 344,
+          "pano": "432054542572306"
+        },
+        {
+          "id": "spanish-steps",
+          "name": "Spanish Steps",
+          "category": "Landmark",
+          "lat": 41.9061,
+          "lon": 12.4828,
+          "wikipedia": "Spanish_Steps",
+          "wikidata": "Q848072",
+          "viewpoint": {
+            "lat": 41.905731,
+            "lon": 12.482317
+          },
+          "pano": "791871872799043"
+        },
+        {
+          "id": "piazza-navona",
+          "name": "Piazza Navona",
+          "category": "Square",
+          "lat": 41.899,
+          "lon": 12.4731,
+          "wikipedia": "Piazza_Navona",
+          "wikidata": "Q463400",
+          "viewpoint": {
+            "lat": 41.898991,
+            "lon": 12.473335
+          },
+          "facing": 262,
+          "pano": "383655407774987"
+        },
+        {
+          "id": "st-peters",
+          "name": "St. Peter's Basilica",
+          "category": "Basilica",
+          "lat": 41.902222,
+          "lon": 12.453333,
+          "wikipedia": "St._Peter's_Basilica",
+          "wikidata": "Q12512",
+          "viewpoint": {
+            "lat": 41.901972,
+            "lon": 12.456918
+          },
+          "pano": "3454705581333238"
+        }
+      ]
     },
     {
       "id": "new-york",

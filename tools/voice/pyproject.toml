@@ -1,0 +1,23 @@
+[project]
+name = "globe-traveller-voice"
+version = "0.1.0"
+description = "Renders Globe Traveller's narration with Kokoro-82M (voice bf_isabella) to 64 kbps mono MP3"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "kokoro>=0.9.4",
+  "lameenc>=1.7",
+  "numpy",
+  "torch",
+]
+
+# CPU-only PyTorch: Kokoro-82M is small, and this avoids a multi-GB CUDA download
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false

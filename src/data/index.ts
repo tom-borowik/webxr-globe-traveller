@@ -3,6 +3,8 @@
 import raw from './destinations.json';
 import info from './poi-info.json';
 
+export type ImagerySource = 'panoramax' | 'mapillary' | 'commons';
+
 export interface POI {
   id: string;
   name: string;
@@ -17,10 +19,17 @@ export interface POI {
   pano?: string;
   /** Compass direction to face in street view when standing on the place itself (e.g. along an avenue). */
   facing?: number;
+  /** Street imagery source for this place, overriding the destination's (e.g. a Commons panorama). */
+  imagery?: ImagerySource;
+  /** Compass heading of the curated panorama's centre, when its source has none (Commons) or a wrong one. */
+  panoHeading?: number;
+  /** false: no open 360° imagery exists here (the card says so instead of offering street view). */
+  streetView?: boolean;
 }
 
 export interface MapConfig {
-  provider: string;
+  /** Map styles offered, first shown first (keys of MAP_PROVIDERS). One style hides the switch. */
+  styles: string[];
   zoom: number;
   /** [west, south, east, north] */
   bbox: [number, number, number, number];
@@ -35,6 +44,8 @@ export interface Destination {
   status: 'available' | 'coming-soon';
   wikipedia?: string;
   map?: MapConfig;
+  /** Street imagery source; default Panoramax (France). */
+  imagery?: ImagerySource;
   pois?: POI[];
 }
 

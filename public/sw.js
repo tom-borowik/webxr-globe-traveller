@@ -5,7 +5,7 @@
 //  - textures, data, controller profiles, icons: serve cached, refresh in background
 //  - open data from other hosts (map tiles, Panoramax pictures and searches, Wikipedia thumbnails): a separate
 //    media cache, capped in entries so 360° pictures can't fill the headset's storage
-const CACHE = 'globe-traveller-v2';
+const CACHE = 'globe-traveller-v6';
 const MEDIA = 'globe-traveller-media-v1';
 const MEDIA_MAX = 400;
 // Module scripts and crossorigin styles send an Origin header; servers answering with Vary: Origin would
@@ -13,8 +13,9 @@ const MEDIA_MAX = 400;
 const MATCH = { ignoreVary: true };
 const START = './?xr=auto';
 const CORE = [START, './', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './textures/earth.jpg', './data/borders.json'];
-const MEDIA_HOSTS = ['data.geopf.fr', 'panoramax.openstreetmap.fr', 'panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net', 'upload.wikimedia.org'];
-const API_HOSTS = ['api.panoramax.xyz'];
+const MEDIA_HOSTS = ['data.geopf.fr', 'panoramax.openstreetmap.fr', 'panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net', 'upload.wikimedia.org', 'thumb.wikimedia.org'];
+const MEDIA_SUFFIXES = [];
+const API_HOSTS = ['api.panoramax.xyz', 'commons.wikimedia.org'];
 
 // Cloudflare Pages serves "pretty" URLs (/index.html → /). Pages are cached under the .html-less key.
 const pageKey = (url) => {
@@ -130,13 +131,16 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) {
-    if (MEDIA_HOSTS.includes(url.hostname)) e.respondWith(cacheFirst(req, MEDIA));
+    if (MEDIA_HOSTS.includes(url.hostname) || MEDIA_SUFFIXES.some((s) => url.hostname.endsWith(s))) e.respondWith(cacheFirst(req, MEDIA));
     else if (API_HOSTS.includes(url.hostname)) e.respondWith(networkFirst(req, MEDIA));
     return;
   }
   const p = url.pathname;
-  if (p.includes('/assets/')) e.respondWith(cacheFirst(req));
-  else if (/\/(textures|data|xr-profiles|icons)\//.test(p)) e.respondWith(staleWhileRevalidate(req, e));
+  // Mapillary through the site's own proxy (functions/mly): pictures keep, searches refresh
+  if (p.startsWith('/mly/img')) e.respondWith(cacheFirst(req, MEDIA));
+  else if (p.startsWith('/mly/api/')) e.respondWith(networkFirst(req, MEDIA));
+  else if (p.includes('/assets/')) e.respondWith(cacheFirst(req));
+  else if (/\/(textures|data|maps|audio|xr-profiles|icons)\//.test(p)) e.respondWith(staleWhileRevalidate(req, e));
   else if (isPage(req, url)) e.respondWith(pageNetworkFirst(req));
   else e.respondWith(networkFirst(req));
 });

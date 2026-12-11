@@ -1,0 +1,158 @@
+{
+  "clips": {
+    "city:edinburgh": {
+      "file": "city-edinburgh.mp3",
+      "hash": "2e3db8cc4ae16d46",
+      "duration": 26.14,
+      "bytes": 209088
+    },
+    "city:paris": {
+      "file": "city-paris.mp3",
+      "hash": "c1b66ac840759fe0",
+      "duration": 23.69,
+      "bytes": 189504
+    },
+    "city:rome": {
+      "file": "city-rome.mp3",
+      "hash": "c673f3f30f054e3c",
+      "duration": 27.65,
+      "bytes": 221184
+    },
+    "globe": {
+      "file": "globe.mp3",
+      "hash": "e94e8958830692aa",
+      "duration": 20.69,
+      "bytes": 165504
+    },
+    "poi:edinburgh/arthurs-seat": {
+      "file": "poi-edinburgh-arthurs-seat.mp3",
+      "hash": "a64b259a323095a2",
+      "duration": 22.68,
+      "bytes": 181440
+    },
+    "poi:edinburgh/calton-hill": {
+      "file": "poi-edinburgh-calton-hill.mp3",
+      "hash": "acda9a686caa040f",
+      "duration": 24.62,
+      "bytes": 196992
+    },
+    "poi:edinburgh/edinburgh-castle": {
+      "file": "poi-edinburgh-edinburgh-castle.mp3",
+      "hash": "884944b3eaac5f80",
+      "duration": 24.86,
+      "bytes": 198912
+    },
+    "poi:edinburgh/holyroodhouse": {
+      "file": "poi-edinburgh-holyroodhouse.mp3",
+      "hash": "d564db6d3e687117",
+      "duration": 24.31,
+      "bytes": 194496
+    },
+    "poi:edinburgh/national-museum": {
+      "file": "poi-edinburgh-national-museum.mp3",
+      "hash": "c8c89b0ce1d73d75",
+      "duration": 27.26,
+      "bytes": 218112
+    },
+    "poi:edinburgh/royal-mile": {
+      "file": "poi-edinburgh-royal-mile.mp3",
+      "hash": "5a38fd87a156af09",
+      "duration": 26.16,
+      "bytes": 209280
+    },
+    "poi:edinburgh/st-giles": {
+      "file": "poi-edinburgh-st-giles.mp3",
+      "hash": "89ab3e1a547bde39",
+      "duration": 22.54,
+      "bytes": 180288
+    },
+    "poi:paris/arc-de-triomphe": {
+      "file": "poi-paris-arc-de-triomphe.mp3",
+      "hash": "f8847806018772ff",
+      "duration": 26.45,
+      "bytes": 211584
+    },
+    "poi:paris/champs-elysees": {
+      "file": "poi-paris-champs-elysees.mp3",
+      "hash": "25b896a230d72e50",
+      "duration": 24.14,
+      "bytes": 193152
+    },
+    "poi:paris/eiffel-tower": {
+      "file": "poi-paris-eiffel-tower.mp3",
+      "hash": "661e8dba3f52234a",
+      "duration": 26.3,
+      "bytes": 210432
+    },
+    "poi:paris/louvre": {
+      "file": "poi-paris-louvre.mp3",
+      "hash": "22e315a971efe7b4",
+      "duration": 31.58,
+      "bytes": 252672
+    },
+    "poi:paris/notre-dame": {
+      "file": "poi-paris-notre-dame.mp3",
+      "hash": "bf646a55091f1803",
+      "duration": 28.68,
+      "bytes": 229440
+    },
+    "poi:paris/place-de-la-concorde": {
+      "file": "poi-paris-place-de-la-concorde.mp3",
+      "hash": "04c31496c16bf434",
+      "duration": 25.18,
+      "bytes": 201408
+    },
+    "poi:paris/sacre-coeur": {
+      "file": "poi-paris-sacre-coeur.mp3",
+      "hash": "c5a8e6e64f01fbb2",
+      "duration": 26.93,
+      "bytes": 215424
+    },
+    "poi:rome/colosseum": {
+      "file": "poi-rome-colosseum.mp3",
+      "hash": "991f2d28a7339a57",
+      "duration": 31.25,
+      "bytes": 249984
+    },
+    "poi:rome/pantheon": {
+      "file": "poi-rome-pantheon.mp3",
+      "hash": "203dc2541801c1a7",
+      "duration": 27.48,
+      "bytes": 219840
+    },
+    "poi:rome/piazza-navona": {
+      "file": "poi-rome-piazza-navona.mp3",
+      "hash": "ef675cf69ecc3a96",
+      "duration": 26.95,
+      "bytes": 215616
+    },
+    "poi:rome/roman-forum": {
+      "file": "poi-rome-roman-forum.mp3",
+      "hash": "b8d4270fa75cf9cf",
+      "duration": 31.92,
+      "bytes": 255360
+    },
+    "poi:rome/spanish-steps": {
+      "file": "poi-rome-spanish-steps.mp3",
+      "hash": "1ff588648f60dddf",
+      "duration": 26.04,
+      "bytes": 208320
+    },
+    "poi:rome/st-peters": {
+      "file": "poi-rome-st-peters.mp3",
+      "hash": "d712693ac0b34019",
+      "duration": 31.68,
+      "bytes": 253440
+    },
+    "poi:rome/trevi-fountain": {
+      "file": "poi-rome-trevi-fountain.mp3",
+      "hash": "0659a5b0b10ee91e",
+      "duration": 30.65,
+      "bytes": 245184
+    }
+  },
+  "voice": "bf_isabella",
+  "speed": 1.0,
+  "model": "Kokoro-82M (kokoro 0.9.4)",
+  "format": "mp3-64k-mono-24000-v1"
+}
