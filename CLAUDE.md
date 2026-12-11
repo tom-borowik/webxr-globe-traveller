@@ -28,6 +28,7 @@ The proof of concept covers Paris, Edinburgh and Rome (7 POIs each). The other d
   - The scenes are `globe`, `city:<id>` and `street`.
   - The URL hash routes desktop navigation in `src/pages/main.ts`: `#paris`, `#paris/eiffel-tower`.
   - `?xr=auto` enters XR at launch. It is the APK's start URL.
+  - A navigation asked for during a scene switch (Back while a panorama loads) is queued, latest wins, and runs when the switch ends; the in-flight switch then skips its `pushState`. Side effects of a navigation go in `go`'s `before` (e.g. `street.open`), so they wait too.
 - **Input:** `BaseScene` (`src/app/base-scene.ts`) turns mouse events, XR select/squeeze, thumbsticks and B/Y into `pick` / `select` / `drag*` / `thumb` / `back`.
   - A scene only says what a ray hits.
   - XR UI is `CanvasPanel` (`src/xr/panel.ts`). Desktop UI is DOM in `scene.dom`.

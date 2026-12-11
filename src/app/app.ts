@@ -31,6 +31,15 @@ export function createRenderer(): THREE.WebGLRenderer {
   return r;
 }
 
+export interface GoOptions {
+  hash?: string;
+  push?: boolean;
+  /** Re-enter the active scene (e.g. street view opening another place). */
+  force?: boolean;
+  /** Runs when this switch actually starts (after any switch in progress), e.g. choosing the place to show. */
+  before?: () => void;
+}
+
 export class AppShell {
   readonly renderer: THREE.WebGLRenderer;
   readonly host: XRHost;
@@ -46,6 +55,8 @@ export class AppShell {
   previous: AppScene | null = null;
   /** Id of the scene being switched to (public for tests). */
   switching: string | null = null;
+  /** The latest navigation asked for during a switch; runs when it ends. */
+  private queued: { id: string; opts: GoOptions; settle: (p: Promise<void>) => void } | null = null;
   private timer = new THREE.Timer();
   /** XR: a black sphere around the head; desktop: a DOM overlay. */
   private fader: THREE.Mesh;
@@ -139,13 +150,23 @@ export class AppShell {
    * Switch to a scene. Resolves once it is showing; rejects (and stays put) when the target can't load.
    * `force` re-enters the active scene (e.g. street view opening another place).
    */
-  async go(id: string, { hash, push = true, force = false }: { hash?: string; push?: boolean; force?: boolean } = {}): Promise<void> {
-    if (this.switching || (this.active?.id === id && !force)) return;
+  async go(id: string, opts: GoOptions = {}): Promise<void> {
+    if (this.switching) {
+      // Mid-switch (e.g. Back while a panorama loads): keep only the latest request and run it once this
+      // switch ends. Dropping it left the URL on one scene and the screen on another.
+      this.queued?.settle(Promise.resolve());
+      return new Promise<void>((resolve, reject) => {
+        this.queued = { id, opts, settle: (p) => void p.then(resolve, reject) };
+      });
+    }
+    const { hash, push = true, force = false, before } = opts;
+    if (this.active?.id === id && !force) return;
     const next = this.scene(id);
     if (!next) return;
     this.switching = id;
     this.hud.busy(true);
     try {
+      before?.();
       await next.prepare?.();
       if (this.active) await this.fadeTo(1);
       this.active?.leave();
@@ -160,13 +181,17 @@ export class AppShell {
       if (this.host.presenting) this.host.adopt(next.scene);
       next.enter();
       const h = hash ?? '';
-      if (push && location.hash !== h) history.pushState(null, '', h ? h : location.pathname + location.search);
+      // a newer request is waiting: it owns the URL now (Back already moved it)
+      if (push && !this.queued && location.hash !== h) history.pushState(null, '', h ? h : location.pathname + location.search);
       document.title = next.title ? `${next.title} · Globe Traveller` : 'Globe Traveller';
       this.hud.setTitle(next.title);
       await this.fadeTo(0);
     } finally {
       this.switching = null;
       this.hud.busy(false);
+      const q = this.queued;
+      this.queued = null;
+      if (q) q.settle(this.go(q.id, q.opts));
     }
   }
 

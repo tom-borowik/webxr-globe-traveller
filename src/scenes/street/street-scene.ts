@@ -99,7 +99,7 @@ export class StreetScene extends BaseScene {
     shell.narrator.on('change', () => this.active && this.drawPanel());
   }
 
-  /** Choose the place to show; then shell.go('street', { force: true }). */
+  /** Choose the place to show: pass it as shell.go('street', { force: true, before }) so it waits for any switch in progress. */
   open(dest: Destination, poi: POI): void {
     this.dest = dest;
     this.provider = this.providerFor(dest, poi);

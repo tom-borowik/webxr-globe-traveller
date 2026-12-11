@@ -44,6 +44,36 @@ test('every Paris POI has a street view', async ({ page }) => {
   }
 });
 
+test('Back while a street view is still loading is not lost', async ({ page }) => {
+  await page.goto('/');
+  await settled(page, 'globe');
+  await page.evaluate(() => (location.hash = '#paris'));
+  await settled(page, 'city:paris');
+  // open a place from its card (pushes #paris/louvre once showing), then Back in the same tick: mid-switch
+  const during = await page.evaluate(() => {
+    const c = (window as any).gt.shell.active;
+    c.onStreet(c.pins.find((x: any) => x.poi.id === 'louvre').poi);
+    const switching = (window as any).gt.shell.switching;
+    history.back();
+    return switching;
+  });
+  expect(during).toBe('street');
+  // the street view finishes loading, then Back's target (the globe) follows; the URL agrees with the screen
+  await page.waitForFunction(() => (window as any).gt.street.poi?.id === 'louvre', null, { timeout: 60_000 });
+  await settled(page, 'globe');
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => (window as any).gt.shell.active.id)).toBe('globe');
+  expect(await page.evaluate(() => location.hash)).toBe('');
+
+  // the same by hash: a street view, then straight back to the map
+  await page.evaluate(() => (location.hash = '#paris/louvre'));
+  await page.waitForFunction(() => (window as any).gt.shell.switching === 'street');
+  await page.evaluate(() => (location.hash = '#paris'));
+  await settled(page, 'city:paris');
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => [(window as any).gt.shell.active.id, location.hash])).toEqual(['city:paris', '#paris']);
+});
+
 test('hopping keeps north fixed', async ({ page }) => {
   await page.goto('/#paris/arc-de-triomphe');
   await settled(page, 'street');

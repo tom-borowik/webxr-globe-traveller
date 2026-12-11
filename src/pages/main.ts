@@ -1,7 +1,7 @@
 // Globe Traveller: globe → destination map → 360° street view, sharing one renderer and one XR session.
 // /?xr=auto is the Quest app's start URL (enters XR at launch).
 import '../app/app.css';
-import { AppShell } from '../app/app';
+import { AppShell, type GoOptions } from '../app/app';
 import { DESTINATIONS, destination, type Destination, type ImagerySource, type POI } from '../data';
 import { PanoramaxProvider } from '../imagery/panoramax';
 import { MapillaryProvider } from '../imagery/mapillary';
@@ -43,7 +43,7 @@ for (const d of DESTINATIONS) {
   });
 }
 
-async function go(id: string, hash: string, opts: { push?: boolean; force?: boolean } = {}) {
+async function go(id: string, hash: string, opts: Omit<GoOptions, 'hash'> = {}) {
   try {
     await shell.go(id, { hash, ...opts });
   } catch (err) {
@@ -57,8 +57,8 @@ function openCity(d: Destination, push = true) {
 }
 
 function openStreet(d: Destination, poi: POI, push = true) {
-  street.open(d, poi);
-  return go('street', `#${d.id}/${poi.id}`, { push, force: true });
+  // chosen when the switch starts, not now: a street view may still be loading
+  return go('street', `#${d.id}/${poi.id}`, { push, force: true, before: () => street.open(d, poi) });
 }
 
 globe.onVisit = (d) => void openCity(d);
