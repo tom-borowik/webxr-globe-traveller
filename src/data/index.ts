@@ -28,6 +28,12 @@ export interface POI {
   panoHeading?: number;
   /** false: no open 360° imagery exists here (the card says so instead of offering street view). */
   streetView?: boolean;
+  /**
+   * A 3D photo gallery baked by `npm run gallery -- <dest>/<poi>` into public/gallery/<dest>-<poi>/:
+   * Commons photos with depth maps. `category` overrides the Wikidata item's Commons category;
+   * `files` (Commons file names, in order) overrides the automatic pick (see the ?debug panel).
+   */
+  gallery?: { category?: string; files?: string[] };
 }
 
 export interface MapConfig {

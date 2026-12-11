@@ -5,7 +5,7 @@
 //  - textures, data, controller profiles, icons: serve cached, refresh in background
 //  - open data from other hosts (map tiles, Panoramax pictures and searches, Wikipedia thumbnails): a separate
 //    media cache, capped in entries so 360° pictures can't fill the headset's storage
-const CACHE = 'globe-traveller-v6';
+const CACHE = 'globe-traveller-v7';
 const MEDIA = 'globe-traveller-media-v1';
 const MEDIA_MAX = 400;
 // Module scripts and crossorigin styles send an Origin header; servers answering with Vary: Origin would
@@ -140,7 +140,7 @@ self.addEventListener('fetch', (e) => {
   if (p.startsWith('/mly/img')) e.respondWith(cacheFirst(req, MEDIA));
   else if (p.startsWith('/mly/api/')) e.respondWith(networkFirst(req, MEDIA));
   else if (p.includes('/assets/')) e.respondWith(cacheFirst(req));
-  else if (/\/(textures|data|maps|audio|xr-profiles|icons)\//.test(p)) e.respondWith(staleWhileRevalidate(req, e));
+  else if (/\/(textures|data|maps|audio|gallery|xr-profiles|icons)\//.test(p)) e.respondWith(staleWhileRevalidate(req, e));
   else if (isPage(req, url)) e.respondWith(pageNetworkFirst(req));
   else e.respondWith(networkFirst(req));
 });

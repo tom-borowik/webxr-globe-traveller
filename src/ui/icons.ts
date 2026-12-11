@@ -20,6 +20,9 @@ import speakerSlash from '@phosphor-icons/core/assets/regular/speaker-slash.svg?
 import virtualReality from '@phosphor-icons/core/assets/regular/virtual-reality.svg?raw';
 import warningCircle from '@phosphor-icons/core/assets/regular/warning-circle.svg?raw';
 import x from '@phosphor-icons/core/assets/regular/x.svg?raw';
+import caretLeft from '@phosphor-icons/core/assets/regular/caret-left.svg?raw';
+import caretRight from '@phosphor-icons/core/assets/regular/caret-right.svg?raw';
+import images from '@phosphor-icons/core/assets/regular/images.svg?raw';
 import copy from '@phosphor-icons/core/assets/regular/copy.svg?raw';
 import eyeSlash from '@phosphor-icons/core/assets/regular/eye-slash.svg?raw';
 
@@ -44,6 +47,9 @@ const SVGS = {
   external: arrowSquareOut,
   warning: warningCircle,
   copy,
+  gallery: images,
+  prev: caretLeft,
+  next: caretRight,
 } as const;
 
 export type IconName = keyof typeof SVGS;

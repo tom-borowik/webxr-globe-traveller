@@ -9,6 +9,7 @@ export const CREDITS: { what: string; source: string; licence: string; url: stri
   { what: 'Narration voice', source: 'Kokoro-82M by hexgrad (voice bf_isabella), rendered offline', licence: 'Apache 2.0', url: 'https://huggingface.co/hexgrad/Kokoro-82M' },
   { what: 'Icons', source: 'Phosphor Icons', licence: 'MIT', url: 'https://phosphoricons.com/' },
   { what: 'Place photos', source: 'Wikimedia Commons contributors (photographer shown on each card)', licence: 'Per photo: CC BY / CC BY-SA / CC0 / public domain', url: 'https://commons.wikimedia.org/' },
+  { what: '3D photo galleries', source: 'Wikimedia Commons contributors (photographer shown with each photo); depth by Depth Anything V2 Small, estimated offline', licence: 'Photos: per photo · model: Apache 2.0', url: 'https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf' },
 ];
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);

@@ -10,6 +10,7 @@ import type { StreetImageryProvider } from '../imagery/provider';
 import { GlobeScene } from '../scenes/globe/globe-scene';
 import { CityScene } from '../scenes/city/city-scene';
 import { StreetScene } from '../scenes/street/street-scene';
+import { GalleryScene } from '../scenes/gallery/gallery-scene';
 
 const root = document.getElementById('app')!;
 const boot = document.getElementById('boot');
@@ -33,11 +34,14 @@ const globe = new GlobeScene(shell);
 shell.add('globe', () => globe);
 const street = new StreetScene(shell, providerFor);
 shell.add('street', () => street);
+const gallery = new GalleryScene(shell);
+shell.add('gallery', () => gallery);
 for (const d of DESTINATIONS) {
   if (d.status !== 'available') continue;
   shell.add(`city:${d.id}`, () => {
     const city = new CityScene(shell, d, (poi) => poi.streetView !== false && providerFor(d, poi).available);
     city.onStreet = (poi) => void openStreet(d, poi);
+    city.onGallery = (poi) => void openGallery(d, poi);
     city.onGlobe = () => void go('globe', '');
     return city;
   });
@@ -61,17 +65,25 @@ function openStreet(d: Destination, poi: POI, push = true) {
   return go('street', `#${d.id}/${poi.id}`, { push, force: true, before: () => street.open(d, poi) });
 }
 
+function openGallery(d: Destination, poi: POI, push = true) {
+  return go('gallery', `#${d.id}/${poi.id}/gallery`, { push, force: true, before: () => gallery.open(d, poi) });
+}
+
 globe.onVisit = (d) => void openCity(d);
+gallery.onBack = () => {
+  if (gallery.dest) void openCity(gallery.dest);
+};
 street.onBack = () => {
   if (street.dest) void openCity(street.dest);
 };
 
-/** #paris → city; #paris/eiffel-tower → street view; anything else → globe. */
+/** #paris → city; #paris/eiffel-tower → street view; #krakow/schindler-factory/gallery → its 3D photos; anything else → globe. */
 function route(hash: string, push = false) {
-  const [destId, poiId] = decodeURIComponent(hash.replace(/^#/, '')).split('/');
+  const [destId, poiId, view] = decodeURIComponent(hash.replace(/^#/, '')).split('/');
   const d = destId ? destination(destId) : undefined;
   if (d?.status === 'available') {
     const poi = poiId ? d.pois?.find((p) => p.id === poiId) : undefined;
+    if (poi && view === 'gallery' && poi.gallery) return openGallery(d, poi, push);
     if (poi) return openStreet(d, poi, push);
     return openCity(d, push);
   }
@@ -79,7 +91,7 @@ function route(hash: string, push = false) {
 }
 shell.router = (hash) => void route(hash, hash === '');
 
-(window as unknown as { gt: unknown }).gt = { shell, globe, street, imagery };
+(window as unknown as { gt: unknown }).gt = { shell, globe, street, gallery, imagery };
 void route(location.hash).then(() => {
   // the first scene is showing: fade the boot loader out
   boot?.classList.add('done');

@@ -20,7 +20,8 @@
     "quest:manifest": "node scripts/quest/create-twa-manifest.mjs && cd quest-app && bubblewrap update --skipVersionUpgrade",
     "quest:build": "node scripts/quest/build.mjs",
     "voice": "uv run --project tools/voice python tools/voice/generate.py",
-    "voice:check": "uv run --project tools/voice python tools/voice/generate.py --check"
+    "voice:check": "uv run --project tools/voice python tools/voice/generate.py --check",
+    "gallery": "node scripts/data/gallery.mjs"
   },
   "dependencies": {
     "@phosphor-icons/core": "^2.1.1",

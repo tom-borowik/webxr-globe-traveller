@@ -17,6 +17,7 @@ The proof of concept covers Paris, Nice, Edinburgh, Rome, Kraków and Prague (7 
   - `npm run data:panos [poi-id] [radius]`: lists 360° Panoramax candidates for a POI.
   - `npm run data:globe`: globe texture and borders.
   - `npm run voice`: renders changed narration clips (see Narration); `npm run voice:check` verifies the MP3s.
+  - `npm run gallery -- <dest>/<poi> [--force]`: bakes a place's 3D photo gallery (see 3D photo galleries).
   - `node scripts/data/bake-map.mjs <destination-id>`: renders an OpenStreetMap city map (OpenFreeMap vector tiles, MapLibre in headless Chromium) to `public/maps/<id>-liberty.jpg` + `.json` (exact bounds).
 - `npm run icons`: regenerates the icons and the APK banner from the globe texture.
 - `node scripts/dev/live-check.mjs [url]`: smoke-tests the deployed site (globe → map → street view, no errors).
@@ -145,6 +146,17 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
 - **Card photos:** always Wikimedia Commons, with photographer and licence shown on the card. A summary thumbnail that is local to Wikipedia (the Eiffel Tower's was its trademark logo) is replaced by the item's Wikidata image (P18); a POI can name its own Commons file with `image`. The script paces requests and retries 429s.
 - Every source is credited in `src/ui/credits.ts`, and the photographer and licence show in street view. Keep both.
 - **Network:** CORS is open on api.panoramax.xyz, both image hosts, data.geopf.fr and Wikimedia. Node's `fetch` sometimes times out on `panoramax.openstreetmap.fr` from this machine where curl works.
+
+## 3D photo galleries
+For places without street view (proof of concept: Kraków's Schindler's Factory). The card offers "3D photo gallery" instead of "No 360° imagery here yet" when the POI has `gallery` (`#krakow/schindler-factory/gallery`).
+- **Bake** (`npm run gallery -- krakow/schindler-factory`):
+  - `scripts/data/fetch-gallery.mjs` reads the Commons category (POI `gallery.category`, else Wikidata P373, plus direct subcategories) and picks 10 with `src/data/gallery-pick.ts` (unit-tested): open-licence JPEGs, long side ≥ 1600 px, no plaques/maps/film stills/edits, at most 2 per numbered series and 3 portrait, newest first. Nazi-insignia close-ups (museum exhibits) are never picked automatically, only by hand. `gallery.files` (Commons names, in order) overrides the pick.
+  - It downloads Wikimedia's standard 1920/1280 px thumbnails through curl, never originals, into `public/gallery/<dest>-<poi>/NN.jpg` + `manifest.json` (title, author, licence, Commons page).
+  - `tools/depth/depth.py` (uv project, CPU torch, like `tools/voice`) scales photos to ≤ 1600 px and writes `NN-depth.png` with **Depth Anything V2 Small** (Apache-2.0; the Base/Large checkpoints are CC BY-NC, don't use them): 8-bit, ≤ 512 px, near = white, blurred a little. Unchanged photos are skipped (hash in the manifest).
+- **Viewer** (`src/scenes/gallery/gallery-scene.ts`, scene `gallery`): one photo at a time on a 256×256 plane. The material's vertex shader (`onBeforeCompile`) pushes each vertex back by `(1 - depth) × 7.5 %` of the width, so it is a real relief: stereoscopic in XR, parallax on desktop (the camera drifts with the mouse).
+  - Desktop: Prev/Next, thumbnails, ←/→. XR: ~1.9 m wide, 2 m ahead, panel below (Prev, Next, Map, audio), thumbstick left/right, B/Y back.
+  - Each photo's author and licence show in the bar and on the panel; textures are cached per gallery and disposed when another one opens.
+- **Curating** (`?debug`, `src/scenes/gallery/gallery-debug.ts`): lists the photos in use (drop, move up) and every other photo in the category, fetched live from Commons (`origin=*`); others preview flat (no depth until baked). "Copy list" gives `{"poi":"dest/poi","gallery":[…]}`: put it in `gallery.files` and run `npm run gallery` again. Debug thumbnails must use a standard Wikimedia width (330 px); other widths are refused.
 
 ## Service worker (`public/sw.js`)
 - **Install:** it precaches the core files *and* the hashed `/assets/` bundles it reads from `index.html`. Without that, the first visit's bundles never get cached, because they load before the worker controls the page.

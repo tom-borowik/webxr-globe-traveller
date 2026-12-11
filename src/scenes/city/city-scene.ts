@@ -57,6 +57,7 @@ export class CityScene extends BaseScene {
    */
   private grab: { hand: number; ctrlPos: THREE.Vector3; ctrlYaw: number; rootPos: THREE.Vector3; rootYaw: number } | null = null;
   onStreet: (poi: POI) => void = () => {};
+  onGallery: (poi: POI) => void = () => {};
   onGlobe: () => void = () => {};
 
   constructor(
@@ -421,7 +422,9 @@ export class CityScene extends BaseScene {
       actions: [
         this.streetAvailable(poi)
           ? { id: 'street', label: 'Street view 360°', icon: 'street', primary: true }
-          : { id: 'street', label: poi.streetView === false ? 'No 360° imagery here yet' : 'Street view unavailable', icon: 'noStreet', disabled: true },
+          : poi.gallery
+            ? { id: 'gallery', label: '3D photo gallery', icon: 'gallery', primary: true }
+            : { id: 'street', label: poi.streetView === false ? 'No 360° imagery here yet' : 'Street view unavailable', icon: 'noStreet', disabled: true },
         { id: 'close', label: 'Close', icon: 'close' },
       ],
     });
@@ -435,6 +438,8 @@ export class CityScene extends BaseScene {
       this.selected = null;
     } else if (id === 'street' && this.selected) {
       this.onStreet(this.selected);
+    } else if (id === 'gallery' && this.selected) {
+      this.onGallery(this.selected);
     }
   }
 

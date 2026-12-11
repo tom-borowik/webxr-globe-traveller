@@ -1,0 +1,23 @@
+[project]
+name = "globe-traveller-depth"
+version = "0.1.0"
+description = "Depth maps for Globe Traveller's 3D photo galleries (Depth Anything V2 Small, Apache-2.0)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "numpy",
+  "pillow",
+  "torch",
+  "transformers>=4.45",
+]
+
+# CPU-only PyTorch: the Small model runs fine on CPU, and this avoids a multi-GB CUDA download
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false

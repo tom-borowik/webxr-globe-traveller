@@ -622,7 +622,8 @@
             "lat": 50.0476,
             "lon": 19.9616
           },
-          "streetView": false
+          "streetView": false,
+          "gallery": {}
         }
       ]
     },

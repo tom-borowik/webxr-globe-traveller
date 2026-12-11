@@ -8,6 +8,8 @@ Globe Traveller is a WebXR app that helps tourism students get to know world des
 
 A 3D compass rose turns with the view on the map and in street view, so north is always clear.
 
+Places without street view can have a **3D photo gallery** instead (first: Schindler's Factory in Kraków): ten Wikimedia Commons photos, each given depth offline by Depth Anything V2 Small, shown as a relief you can see in stereo on Quest or with mouse parallax on desktop.
+
 The proof of concept covers six destinations:
 - **Paris:** Eiffel Tower, Arc de Triomphe, Champs-Élysées, Place de la Concorde, Louvre, Notre-Dame and Sacré-Cœur.
 - **Nice:** Promenade des Anglais, Hotel Negresco, Place Masséna, Nice Cathedral, Palais Lascaris, Castle Hill and St Nicholas Orthodox Cathedral. Street view is from Panoramax; Castle Hill and the Orthodox cathedral have none yet.

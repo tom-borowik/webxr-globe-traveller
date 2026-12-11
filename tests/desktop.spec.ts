@@ -176,7 +176,7 @@ test('Rome: seven places, six curated Mapillary street views, none at the Roman 
   }
 });
 
-test('Kraków: seven places, four curated Mapillary street views, three without imagery', async ({ page }) => {
+test('Kraków: seven places, four curated Mapillary street views, three without (one has a gallery)', async ({ page }) => {
   await page.goto('/#krakow');
   await settled(page, 'city:krakow');
   await expect(page.locator('.crumb')).toHaveText('Kraków, Poland');
@@ -188,7 +188,9 @@ test('Kraków: seven places, four curated Mapillary street views, three without 
       const c = (window as any).gt.shell.active;
       c.showPoi(c.pins.find((x: any) => x.poi.id === i).poi);
     }, id);
-    await expect(page.locator('.info-card button[data-id=street]'), id).toHaveText('No 360° imagery here yet');
+    // Schindler's Factory has a 3D photo gallery instead
+    if (id === 'schindler-factory') await expect(page.locator('.info-card button[data-id=gallery]'), id).toHaveText('3D photo gallery');
+    else await expect(page.locator('.info-card button[data-id=street]'), id).toHaveText('No 360° imagery here yet');
   }
   for (const id of ['main-square', 'st-marys', 'wawel-castle', 'barbican']) {
     await page.evaluate((i) => (location.hash = `#krakow/${i}`), id);
@@ -280,6 +282,36 @@ test('?debug lists other pictures near a place; viewing one and copying its id a
   await page.goto('/?debug=0#paris');
   await settled(page, 'city:paris');
   await expect(page.locator('.debug-panel')).toHaveCount(0);
+});
+
+test('a place without street view offers a 3D photo gallery (Schindler’s Factory)', async ({ page }) => {
+  await page.goto('/#krakow');
+  await settled(page, 'city:krakow');
+  await page.evaluate(() => {
+    const c = (window as any).gt.shell.active;
+    c.showPoi(c.pins.find((x: any) => x.poi.id === 'schindler-factory').poi);
+  });
+  await page.locator('.info-card button[data-id=gallery]').click();
+  await settled(page, 'gallery');
+  expect(await page.evaluate(() => location.hash)).toBe('#krakow/schindler-factory/gallery');
+  await expect(page.locator('.gallery-count')).toHaveText('1 / 10');
+  await expect(page.locator('.gallery-thumbs button')).toHaveCount(10);
+  const g = await page.evaluate(() => {
+    const s = (window as any).gt.gallery;
+    return { depth: !!s.uniforms.depthMap.value?.image?.width, relief: s.uniforms.relief.value };
+  });
+  expect(g.depth).toBe(true);
+  expect(g.relief).toBeGreaterThan(0);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.gallery-count')).toHaveText('2 / 10');
+  await page.locator('[data-act=prev]').click();
+  await page.locator('[data-act=prev]').click();
+  await expect(page.locator('.gallery-count')).toHaveText('10 / 10');
+  await page.locator('.gallery-thumbs button').nth(4).click();
+  await expect(page.locator('.gallery-count')).toHaveText('5 / 10');
+  await expect(page.locator('.street-credit a')).toHaveAttribute('href', /commons\.wikimedia\.org/);
+  await page.locator('[data-act=back]').click();
+  await settled(page, 'city:krakow');
 });
 
 test('street view survives tracker blockers that stop Meta domains (Mapillary goes through /mly)', async ({ page }) => {
