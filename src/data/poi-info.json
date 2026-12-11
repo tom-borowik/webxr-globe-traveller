@@ -1,6 +1,6 @@
 {
   "source": "Wikipedia (CC BY-SA 4.0); images Wikimedia Commons",
-  "fetched": "2026-12-10",
+  "fetched": "2026-12-11",
   "pages": {
     "Paris": {
       "title": "Paris",
@@ -401,6 +401,134 @@
         }
       },
       "url": "https://en.wikipedia.org/wiki/St._Peter's_Basilica"
+    },
+    "Kraków": {
+      "title": "Kraków",
+      "description": "City in Poland",
+      "extract": "Kraków, officially the Royal Capital City of Kraków, is the second-largest and one of the oldest cities in Poland. Situated on the Vistula river in Lesser Poland Voivodeship, the city has a population of 816,614 (2025), with 1,428,363 people living in the Kraków metropolitan area. Kraków was the official capital of Poland until 1596 and has traditionally been one of the leading centres of Polish academic, cultural and artistic life. Its historic center was declared a World Heritage Site in 1978, one of the world's first sites granted the status.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Krakow_Rynek_Glowny_panorama_2.jpg/960px-Krakow_Rynek_Glowny_panorama_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 315,
+        "credit": {
+          "artist": "Andrzej Otrębski",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Krakow_Rynek_Glowny_panorama_2.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Krak%C3%B3w"
+    },
+    "Main_Square,_Kraków": {
+      "title": "Main Square, Kraków",
+      "description": "Urban square in the Old Town of Kraków, Poland",
+      "extract": "The Main Market Square is a historic square in the Old Town of Kraków, Poland.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG/960px-Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 436,
+        "credit": {
+          "artist": "Jorge Lascar",
+          "licence": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Sukiennice_and_Main_Market_Square_Krakow_Poland.JPG"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Main_Square%2C_Krak%C3%B3w"
+    },
+    "Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków": {
+      "title": "Basilica of the Assumption of the Blessed Virgin Mary, Kraków",
+      "description": "Roman Catholic church in Kraków Old Town, Poland",
+      "extract": "The Basilica of the Assumption of the Blessed Virgin Mary, known colloquially as the St. Mary's Basilica, is a historic Roman Catholic parish church located at Mariacki Square at the north-eastern corner of the Main Market Square in the Old Town of Kraków, Poland.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Church_of_Our_Lady_Assumed_into_Heaven%2C_5_Mariacki_square%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg/960px-Church_of_Our_Lady_Assumed_into_Heaven%2C_5_Mariacki_square%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 446,
+        "credit": {
+          "artist": "Zygmunt Put",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Church_of_Our_Lady_Assumed_into_Heaven,_5_Mariacki_square,_Old_Town,_Krak%C3%B3w,_Poland.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary%2C_Krak%C3%B3w"
+    },
+    "Wawel_Castle": {
+      "title": "Wawel Castle",
+      "description": "Castle in Kraków, Poland",
+      "extract": "The Wawel Royal Castle and the Wawel Hill on which it sits constitute the most historically and culturally significant site in Poland. A fortified residency on the Vistula River in Kraków, it was established on the orders of Casimir III the Great and enlarged over the centuries into a number of structures around a Polish Renaissance courtyard. It represents nearly all European architectural styles of the Medieval, Renaissance and Baroque periods. With over 3.47 million visitors in 2025, Wawel Castle is the most visited art museum in Poland and the 14th most visited art museum in the world.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Wawel_%284%29.jpg/960px-Wawel_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 480,
+        "credit": {
+          "artist": "Monika Towiańska",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Wawel_(4).jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Wawel_Castle"
+    },
+    "Kazimierz": {
+      "title": "Kazimierz",
+      "description": "Former town, former quarter of Kraków, Poland",
+      "extract": "Kazimierz was historically a city and is now a district incorporated into Kraków, Poland. Until 1954 the VIII quarter of the city, it is now part of the District I Old Town.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Krak%C3%B3w_dzielnica_I_Stare_Miasto.svg/960px-Krak%C3%B3w_dzielnica_I_Stare_Miasto.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 451,
+        "credit": {
+          "artist": "Unknown",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_dzielnica_I_Stare_Miasto.svg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Kazimierz"
+    },
+    "Kraków_Barbican": {
+      "title": "Kraków Barbican",
+      "description": "Polish fortified defensive outpost",
+      "extract": "The Barbican is a barbican – a fortified outpost once connected to the city walls. It is a historic gateway leading into the Old Town of Kraków, Poland. The barbican is one of the few remaining relics of the complex network of fortifications and defensive barriers that once encircled the royal city of Kraków in the south of Poland. It currently serves as a tourist attraction and venue for a variety of exhibitions.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Barbican%2C_Florian_Gate_and_Planty_Park%2C_Basztowa_Street%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg/960px-Barbican%2C_Florian_Gate_and_Planty_Park%2C_Basztowa_Street%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 381,
+        "credit": {
+          "artist": "Jeremiah Z. Cockroach",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Barbican,_Florian_Gate_and_Planty_Park,_Basztowa_Street,_Old_Town,_Krak%C3%B3w,_Poland.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Krak%C3%B3w_Barbican"
+    },
+    "Collegium_Maius,_Kraków": {
+      "title": "Collegium Maius, Kraków",
+      "description": "Museum, building of the Jagiellonian University, Kraków",
+      "extract": "The Collegium Maius located in Kraków Old Town, Poland, is the Jagiellonian University's oldest building, dating back to the 14th century. It stands at the corner of ulica Jagiellońska and ulica Świętej Anny near the Main Square of the historic city centre. Collegium Maius is the location of the Jagiellonian University Museum, a registered museum established on the initiative of Prof. Karol Estreicher after meticulous restorations which lasted from 1949 through 1964, bringing the edifice back to its original look from before 1840.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Jagiellonian_University%2C_Collegium_Maius_facade%2C_15_Jagiello%C5%84ska_street%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg/960px-Jagiellonian_University%2C_Collegium_Maius_facade%2C_15_Jagiello%C5%84ska_street%2C_Old_Town%2C_Krak%C3%B3w%2C_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 437,
+        "credit": {
+          "artist": "Zygmunt Put",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Jagiellonian_University,_Collegium_Maius_facade,_15_Jagiello%C5%84ska_street,_Old_Town,_Krak%C3%B3w,_Poland.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Collegium_Maius%2C_Krak%C3%B3w"
+    },
+    "Oskar_Schindler's_Enamel_Factory": {
+      "title": "Oskar Schindler's Enamel Factory",
+      "description": "History museum in Kraków, Poland",
+      "extract": "Oskar Schindler's Enamel Factory is a former metal item factory in Kraków. It now hosts two museums: the Museum of Contemporary Art in Kraków, on the former workshops, and a branch of the Historical Museum of the City of Kraków, situated at ul. Lipowa 4 in the district of Zabłocie, in the administrative building of the former enamel factory known as Oskar Schindler's Deutsche Emailwarenfabrik (DEF), as seen in the 1993 film Schindler's List. Operating here before DEF was the first Malopolska factory of enamelware and metal products limited liability company, instituted in March 1937.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Schindler%E2%80%99s_factory%2C_Krak%C3%B3w%2C_2011.jpg/960px-Schindler%E2%80%99s_factory%2C_Krak%C3%B3w%2C_2011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 425,
+        "credit": {
+          "artist": "Jennifer Boyer",
+          "licence": "CC BY 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Schindler%E2%80%99s_factory,_Krak%C3%B3w,_2011.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Oskar_Schindler's_Enamel_Factory"
     },
     "New_York_City": {
       "title": "New York City",

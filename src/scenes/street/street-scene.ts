@@ -15,6 +15,7 @@ import { NameTag } from '../../xr/name-tag';
 import { THEME } from '../../theme/theme';
 import { disposeTexture, formatProgress, loadPanoTexture, type LoadProgress } from './pano-texture';
 import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
+import { icon } from '../../ui/icons';
 import { dirHeading, headingDir, rotationFacing, rotationKeepingNorth, spreadNeighbours, worldHeadingOf } from './orientation';
 
 const SPHERE_R = 50;
@@ -85,7 +86,7 @@ export class StreetScene extends BaseScene {
     this.camera.rotation.order = 'YXZ';
     this.dom.innerHTML = `
       <div class="street-bar">
-        <button class="btn ghost" data-act="back">◂ Map</button>
+        <button class="btn ghost" data-act="back">${icon('map')}<span>Map</span></button>
         <div class="street-meta"><strong class="street-title"></strong><span class="street-credit"></span></div>
         <span class="street-status"></span>
       </div>
@@ -303,7 +304,7 @@ export class StreetScene extends BaseScene {
     const m = this.pano;
     if (!m || !this.poi) return;
     this.ui.title.textContent = this.title;
-    this.ui.credit.innerHTML = `<a href="${esc(m.pageUrl)}" target="_blank" rel="noopener">${esc(this.credit(m))}</a>`;
+    this.ui.credit.innerHTML = `<a href="${esc(m.pageUrl)}" target="_blank" rel="noopener">${esc(this.credit(m))}${icon('external', 12)}</a>`;
     this.drawPanel();
   }
 
@@ -340,7 +341,7 @@ export class StreetScene extends BaseScene {
         c.font = `500 30px ${THEME.font}`;
         c.fillText(this.statusText || 'Look around · point at a floor marker to walk', 50, 280, 740);
       },
-      [{ id: 'back', label: '◂ Map', x: 820, y: 80, w: 280, h: 170 }, ...audioButtons(this.shell.narrator.state, 1120, 80, 270, 170, 20)],
+      [{ id: 'back', label: 'Map', icon: 'map', x: 820, y: 80, w: 280, h: 170 }, ...audioButtons(this.shell.narrator.state, 1120, 80, 270, 170, 20)],
     );
   }
 

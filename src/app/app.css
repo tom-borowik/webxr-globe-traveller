@@ -21,7 +21,13 @@ a { color: var(--accent); }
 .app-fade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; z-index: 30; }
 body.xr-presenting .hud-header, body.xr-presenting .scene-ui { display: none; }
 
-.btn { font: 600 14px var(--font); border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text); }
+.btn { font: 600 14px var(--font); border-radius: 999px; padding: 8px 16px; cursor: pointer; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06); color: var(--text);
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+.btn[hidden] { display: none; } /* display: inline-flex above would otherwise override the hidden attribute */
+/* Phosphor icons (src/ui/icons.ts): inline SVG in currentColor */
+.icon { flex: none; display: inline-block; vertical-align: -0.15em; }
+.btn .icon { width: 17px; height: 17px; }
+a .icon { margin-left: 3px; opacity: 0.8; }
 .btn:hover:not(:disabled) { border-color: var(--line-strong); background: rgba(255, 196, 92, 0.14); }
 .btn.primary { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
 .btn.primary:hover:not(:disabled) { background: #ffd88a; }
@@ -59,7 +65,9 @@ body.xr-presenting .hud-header, body.xr-presenting .scene-ui { display: none; }
 .info-card .text { color: var(--text-2); line-height: 1.5; font-size: 14px; }
 .info-card .source { color: var(--muted); font-size: 12px; }
 .info-card .actions { display: flex; gap: 8px; margin-top: 12px; }
-.info-card .close { position: absolute; top: 24px; right: 24px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(7, 17, 31, 0.75); border: 0; color: var(--muted); font-size: 24px; cursor: pointer; }
+.info-card .close { position: absolute; top: 24px; right: 24px; z-index: 1; width: 32px; height: 32px; border-radius: 50%; background: rgba(7, 17, 31, 0.75); border: 0; color: var(--muted); cursor: pointer;
+  display: grid; place-items: center; padding: 0; }
+.info-card .close:hover { color: var(--text); }
 
 .street-bar { position: absolute; left: 18px; right: 18px; bottom: 52px; display: flex; align-items: center; gap: 14px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
@@ -77,7 +85,8 @@ body.xr-presenting .audio-controls { display: none; }
 .round[aria-pressed="true"] { color: var(--accent); border-color: var(--line-strong); }
 
 .toast { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); z-index: 40; background: var(--panel); border: 1px solid var(--line-strong);
-  border-radius: 10px; padding: 10px 16px; font-size: 14px; }
+  border-radius: 10px; padding: 10px 16px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.toast .icon { color: var(--accent); }
 .toast[hidden] { display: none; }
 
 dialog.credits { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 16px; max-width: 640px; padding: 22px; }

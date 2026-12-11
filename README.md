@@ -6,10 +6,11 @@ Globe Traveller is a WebXR app that helps tourism students get to know world des
 2. **City:** a tabletop aerial map or street map with pins for the main points of interest. Pick one to read about it.
 3. **Street view:** step into a 360° photo taken at the place. On Quest you look all the way around with your head. Floor markers walk you to nearby photos, and a label points at the landmark.
 
-The proof of concept covers three destinations:
+The proof of concept covers four destinations:
 - **Paris:** Eiffel Tower, Arc de Triomphe, Champs-Élysées, Place de la Concorde, Louvre, Notre-Dame and Sacré-Cœur.
 - **Edinburgh:** Edinburgh Castle, Royal Mile, St Giles' Cathedral, Palace of Holyroodhouse, Arthur's Seat, Calton Hill and the National Museum of Scotland. Street view here needs a Mapillary token (see below).
 - **Rome:** Colosseum, Roman Forum, Pantheon, Trevi Fountain, Spanish Steps, Piazza Navona and St. Peter's Basilica. Street view is from Mapillary too; the Roman Forum has none yet.
+- **Kraków:** Main Market Square, St. Mary's Basilica, Wawel Castle, Kazimierz, the Barbican, Collegium Maius and Schindler's Factory. Street view is from Mapillary; Kazimierz, Collegium Maius and Schindler's Factory have none yet.
 
 ## Open data
 | What | Source | Licence |
@@ -27,7 +28,7 @@ The proof of concept covers three destinations:
 - It has true 360° panoramas at every Paris POI (up to 13888 px wide) under open licences.
 - It needs no account or token.
 - It is a commons project.
-- Mapillary has wider coverage worldwide but needs a Meta access token, so it is used only where Panoramax has nothing (Edinburgh, Rome): `src/imagery/mapillary.ts`.
+- Mapillary has wider coverage worldwide but needs a Meta access token, so it is used only where Panoramax has nothing (Edinburgh, Rome, Kraków): `src/imagery/mapillary.ts`.
 
 ## Narration
 Each scene has a short voiceover: a welcome on the globe, an intro per city, and one per place. The scripts are in `src/data/narration.json`. They are rendered offline with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0, voice `bf_isabella`) to 64 kbps mono MP3s in `public/audio/`:

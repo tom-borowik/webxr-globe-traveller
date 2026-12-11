@@ -3,6 +3,7 @@
 
 import * as THREE from 'three';
 import { THEME } from '../theme/theme';
+import { drawIcon, type IconName } from '../ui/icons';
 
 export interface PanelButton {
   id: string;
@@ -11,6 +12,8 @@ export interface PanelButton {
   w: number;
   h: number;
   label: string;
+  /** Drawn before the label (or alone, centred, when the label is empty). */
+  icon?: IconName;
   primary?: boolean;
   disabled?: boolean;
 }
@@ -85,11 +88,26 @@ export class CanvasPanel {
     c.lineWidth = 3;
     c.strokeStyle = b.disabled ? 'rgba(255,255,255,0.1)' : hot ? THEME.lineStrong : THEME.line;
     c.stroke();
-    c.fillStyle = b.disabled ? THEME.muted : b.primary ? THEME.accentDark : THEME.text;
+    const color = b.disabled ? THEME.muted : b.primary ? THEME.accentDark : THEME.text;
+    const cy = b.y + b.h / 2 + (down ? 3 : 0);
+    c.fillStyle = color;
     c.font = `600 ${Math.round(b.h * 0.42)}px ${THEME.font}`;
-    c.textAlign = 'center';
     c.textBaseline = 'middle';
-    c.fillText(b.label, b.x + b.w / 2, b.y + b.h / 2 + (down ? 3 : 0), b.w - 20);
+    if (!b.icon) {
+      c.textAlign = 'center';
+      c.fillText(b.label, b.x + b.w / 2, cy, b.w - 20);
+      return;
+    }
+    // icon and label centred together; the label shrinks (fillText maxWidth) when the key is narrow
+    const size = Math.round(b.h * (b.label ? 0.42 : 0.5));
+    const gap = b.label ? Math.round(size * 0.35) : 0;
+    const textW = b.label ? Math.min(c.measureText(b.label).width, b.w - 28 - size - gap) : 0;
+    const x0 = b.x + (b.w - (size + gap + textW)) / 2;
+    drawIcon(c, b.icon, x0, cy - size / 2, size, color);
+    if (b.label) {
+      c.textAlign = 'left';
+      c.fillText(b.label, x0 + size + gap, cy, textW);
+    }
   }
 
   /** Where a ray hits the panel (null when it misses or the panel is hidden). */

@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { Narrator, type AudioLike } from '../src/audio/narrator';
+import { Narrator, type AudioLike, type FadeClock } from '../src/audio/narrator';
 
 class FakeAudio implements AudioLike {
-  src = '';
   muted = false;
+  volume = 1;
+  /** Volume at each pause() and src change: a fade leaves it at 0. */
+  volumeAtPause: number[] = [];
+  volumeAtSrc: number[] = [];
+  private _src = '';
+  get src() {
+    return this._src;
+  }
+  set src(v: string) {
+    this.volumeAtSrc.push(this.volume);
+    this._src = v;
+  }
   paused = true;
   ended = false;
   currentTime = 0;
@@ -29,6 +40,7 @@ class FakeAudio implements AudioLike {
     this.fire('play');
   }
   pause() {
+    this.volumeAtPause.push(this.volume);
     this.paused = true;
     this.fire('pause');
   }
@@ -51,7 +63,24 @@ class MemoryStore {
 
 const manifest = { clips: { globe: { file: 'globe.mp3', duration: 20 }, 'city:paris': { file: 'city-paris.mp3', duration: 23 }, 'poi:paris/louvre': { file: 'poi-paris-louvre.mp3', duration: 31 } } };
 const fetchManifest = (async () => new Response(JSON.stringify(manifest))) as unknown as typeof fetch;
-const make = (store = new MemoryStore(), audio = new FakeAudio()) => ({ n: new Narrator('https://site.test/audio/', audio, store, fetchManifest), audio, store });
+/** Fade time that moves on by each step's delay, the step running as a microtask: fades finish within an await or two. */
+class StepClock implements FadeClock {
+  t = 0;
+  now = () => this.t;
+  after = (ms: number, fn: () => void) => {
+    this.t += ms;
+    queueMicrotask(fn);
+  };
+}
+/** Let fades and play() promises run. */
+const settle = async () => {
+  for (let i = 0; i < 50; i++) await Promise.resolve();
+};
+const make = (store = new MemoryStore(), audio = new FakeAudio()) => ({
+  n: new Narrator('https://site.test/audio/', audio, store, fetchManifest, { clock: new StepClock() }),
+  audio,
+  store,
+});
 
 describe('Narrator', () => {
   it('plays a clip from the manifest and replaces the current one', async () => {
@@ -133,5 +162,47 @@ describe('Narrator', () => {
     await n.play('globe');
     n.stop();
     expect(n.state).toMatchObject({ clip: null, playing: false });
+  });
+
+  it('fades a clip in when it starts, and out before it is replaced, stopped or paused', async () => {
+    const { n, audio } = make();
+    await n.play('globe');
+    expect(audio.volume).toBeLessThan(1); // starts quiet...
+    await settle();
+    expect(audio.volume).toBe(1); // ...and fades in
+    await n.play('city:paris'); // replacing: the old clip is silent before it pauses and the file changes
+    expect(audio.volumeAtPause.at(-1)).toBe(0);
+    expect(audio.volumeAtSrc.at(-1)).toBe(0);
+    await settle();
+    n.stop();
+    expect(audio.paused).toBe(false); // still fading out
+    await settle();
+    expect(audio.paused).toBe(true);
+    expect(audio.volumeAtPause.at(-1)).toBe(0);
+    await n.play('globe');
+    await settle();
+    n.togglePause();
+    expect(n.state.paused).toBe(true); // reported at once, while it fades
+    await settle();
+    expect(audio.paused).toBe(true);
+    expect(audio.volumeAtPause.at(-1)).toBe(0);
+    n.togglePause(); // resume fades back in
+    await settle();
+    expect(n.state.playing).toBe(true);
+    expect(audio.volume).toBe(1);
+  });
+
+  it('resuming while a pause is still fading out cancels the pause', async () => {
+    const { n, audio } = make();
+    await n.play('globe');
+    await settle();
+    n.togglePause();
+    await Promise.resolve(); // part-way through the fade
+    n.togglePause();
+    await settle();
+    expect(audio.paused).toBe(false);
+    expect(audio.volumeAtPause).toEqual([]);
+    expect(n.state).toMatchObject({ playing: true, paused: false });
+    expect(audio.volume).toBe(1);
   });
 });

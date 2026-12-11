@@ -6,6 +6,12 @@
       "duration": 26.14,
       "bytes": 209088
     },
+    "city:krakow": {
+      "file": "city-krakow.mp3",
+      "hash": "4cba2a1e19fd0f39",
+      "duration": 27.62,
+      "bytes": 220992
+    },
     "city:paris": {
       "file": "city-paris.mp3",
       "hash": "c1b66ac840759fe0",
@@ -65,6 +71,48 @@
       "hash": "89ab3e1a547bde39",
       "duration": 22.54,
       "bytes": 180288
+    },
+    "poi:krakow/barbican": {
+      "file": "poi-krakow-barbican.mp3",
+      "hash": "09acacbc7a412cfc",
+      "duration": 27.34,
+      "bytes": 218688
+    },
+    "poi:krakow/collegium-maius": {
+      "file": "poi-krakow-collegium-maius.mp3",
+      "hash": "d1a7b6951eb390de",
+      "duration": 31.9,
+      "bytes": 255168
+    },
+    "poi:krakow/kazimierz": {
+      "file": "poi-krakow-kazimierz.mp3",
+      "hash": "9f0f07662f18281a",
+      "duration": 30.53,
+      "bytes": 244224
+    },
+    "poi:krakow/main-square": {
+      "file": "poi-krakow-main-square.mp3",
+      "hash": "7483c47c31f6b247",
+      "duration": 30.1,
+      "bytes": 240768
+    },
+    "poi:krakow/schindler-factory": {
+      "file": "poi-krakow-schindler-factory.mp3",
+      "hash": "d8860fd1a37d42fd",
+      "duration": 27.0,
+      "bytes": 216000
+    },
+    "poi:krakow/st-marys": {
+      "file": "poi-krakow-st-marys.mp3",
+      "hash": "acacd06105317493",
+      "duration": 26.52,
+      "bytes": 212160
+    },
+    "poi:krakow/wawel-castle": {
+      "file": "poi-krakow-wawel-castle.mp3",
+      "hash": "f41c98a8c8380adc",
+      "duration": 27.12,
+      "bytes": 216960
     },
     "poi:paris/arc-de-triomphe": {
       "file": "poi-paris-arc-de-triomphe.mp3",

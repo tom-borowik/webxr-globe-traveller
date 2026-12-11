@@ -2,10 +2,12 @@
 // canvas panel in XR. Actions (buttons) call onAction with their id.
 import { CanvasPanel, wrapText } from '../xr/panel';
 import { THEME } from '../theme/theme';
+import { icon, type IconName } from './icons';
 
 export interface CardAction {
   id: string;
   label: string;
+  icon?: IconName;
   primary?: boolean;
   disabled?: boolean;
 }
@@ -55,16 +57,16 @@ export class InfoCard {
   show(data: CardData): void {
     this.data = data;
     this.el.innerHTML = `
-      <button class="close" data-id="close" aria-label="Close">×</button>
+      <button class="close" data-id="close" aria-label="Close">${icon('close', 18)}</button>
       ${data.thumbnail ? `<figure class="${data.thumbnailFit === 'contain' ? 'contain' : ''}"><img src="${esc(data.thumbnail)}" alt="" crossorigin="anonymous">${
-        data.imageCredit ? `<figcaption>Photo: <a href="${esc(data.imageCredit.url)}" target="_blank" rel="noopener">${esc(data.imageCredit.label)}</a></figcaption>` : ''
+        data.imageCredit ? `<figcaption>Photo: <a href="${esc(data.imageCredit.url)}" target="_blank" rel="noopener">${esc(data.imageCredit.label)}${icon('external', 12)}</a></figcaption>` : ''
       }</figure>` : ''}
       <p class="subtitle">${esc(data.subtitle)}</p>
       <h2>${esc(data.title)}</h2>
       <p class="text">${esc(data.text)}</p>
-      ${data.source ? `<p class="source">Text: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.label)}</a></p>` : ''}
+      ${data.source ? `<p class="source">Text: <a href="${esc(data.source.url)}" target="_blank" rel="noopener">${esc(data.source.label)}${icon('external', 12)}</a></p>` : ''}
       <div class="actions">${data.actions
-        .map((a) => `<button class="btn ${a.primary ? 'primary' : 'ghost'}" data-id="${esc(a.id)}" ${a.disabled ? 'disabled' : ''}>${esc(a.label)}</button>`)
+        .map((a) => `<button class="btn ${a.primary ? 'primary' : 'ghost'}" data-id="${esc(a.id)}" ${a.disabled ? 'disabled' : ''}>${a.icon ? icon(a.icon) : ''}<span>${esc(a.label)}</span></button>`)
         .join('')}</div>`;
     this.el.hidden = false;
     this.panel.mesh.visible = true;

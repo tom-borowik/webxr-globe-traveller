@@ -13,8 +13,11 @@ import { NameTag } from '../../xr/name-tag';
 import { showDecluttered } from '../../xr/declutter';
 import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
 import { CATEGORY_COLOURS, THEME } from '../../theme/theme';
+import { icon, type IconName } from '../../ui/icons';
 
 const MAP_W = 0.9;
+/** The map style switch shows the style it switches to: aerial photos or a street map. */
+const styleIcon = (style: string): IconName => (style === 'ign-ortho' ? 'aerial' : 'map');
 const PIN_H = 0.07;
 const tmpV = new THREE.Vector3();
 
@@ -90,7 +93,7 @@ export class CityScene extends BaseScene {
 
     this.dom.innerHTML = `
       <div class="scene-bar">
-        <button class="btn ghost" data-act="globe">◂ Globe</button>
+        <button class="btn ghost" data-act="globe">${icon('globe')}<span>Globe</span></button>
         <button class="btn ghost" data-act="style"></button>
       </div>
       <p class="hint">Drag to orbit · scroll to zoom · click a pin to learn about a place</p>`;
@@ -123,7 +126,7 @@ export class CityScene extends BaseScene {
   private updateStyleLabel() {
     const other = this.otherStyle();
     this.styleBtn.hidden = !other;
-    if (other) this.styleBtn.textContent = `Show ${MAP_PROVIDERS[other].label.toLowerCase()}`;
+    if (other) this.styleBtn.innerHTML = `${icon(styleIcon(other))}<span>Show ${MAP_PROVIDERS[other].label.toLowerCase()}</span>`;
     this.drawControls();
   }
 
@@ -144,8 +147,8 @@ export class CityScene extends BaseScene {
         c.fillText('Grip or drag the map to move it', 50, 215, 510);
       },
       [
-        { id: 'globe', label: '◂ Globe', x: 590, y: 60, w: 280, h: 140 },
-        ...(other ? [{ id: 'style', label: MAP_PROVIDERS[other].label, x: 890, y: 60, w: 280, h: 140 }] : []),
+        { id: 'globe', label: 'Globe', icon: 'globe', x: 590, y: 60, w: 280, h: 140 },
+        ...(other ? [{ id: 'style', label: MAP_PROVIDERS[other].label, icon: styleIcon(other), x: 890, y: 60, w: 280, h: 140 }] : []),
         ...audioButtons(this.shell.narrator.state, 1190, 60, 270, 140, 20),
       ],
     );
@@ -404,9 +407,9 @@ export class CityScene extends BaseScene {
       source: w ? { label: 'Wikipedia · CC BY-SA 4.0', url: w.url } : undefined,
       actions: [
         this.streetAvailable(poi)
-          ? { id: 'street', label: 'Street view 360°', primary: true }
-          : { id: 'street', label: poi.streetView === false ? 'No 360° imagery here yet' : 'Street view unavailable', disabled: true },
-        { id: 'close', label: 'Close' },
+          ? { id: 'street', label: 'Street view 360°', icon: 'street', primary: true }
+          : { id: 'street', label: poi.streetView === false ? 'No 360° imagery here yet' : 'Street view unavailable', icon: 'noStreet', disabled: true },
+        { id: 'close', label: 'Close', icon: 'close' },
       ],
     });
   }

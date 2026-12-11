@@ -4,7 +4,7 @@ A WebXR app for tourism students. It runs in desktop browsers and on Meta Quest,
 
 The student path is: spin a 3D globe → pick a destination → see a tabletop map with POI pins → open a POI's 360° street view. In XR the student looks around with head tracking.
 
-The proof of concept covers Paris, Edinburgh and Rome (7 POIs each). The other destinations on the globe are marked "coming soon".
+The proof of concept covers Paris, Edinburgh, Rome and Kraków (7 POIs each). The other destinations on the globe are marked "coming soon".
 
 ## Commands
 - `npm run dev`: dev server on :5173.
@@ -33,6 +33,7 @@ The proof of concept covers Paris, Edinburgh and Rome (7 POIs each). The other d
   - A scene only says what a ray hits.
   - XR UI is `CanvasPanel` (`src/xr/panel.ts`). Desktop UI is DOM in `scene.dom`.
   - `InfoCard` (`src/ui/info-card.ts`) draws one data model both ways.
+  - **Icons:** Phosphor (`@phosphor-icons/core`, regular weight, MIT) through `src/ui/icons.ts`, named by meaning (`'globe'`, `'street'`, `'close'`…). `icon()` gives inline SVG for the DOM. `drawIcon()` fills the same path data on XR canvas panels with `Path2D`, because emoji and symbol glyphs aren't reliable in the Quest browser's canvas fonts. `PanelButton` and `CardAction` take an optional `icon`. Import only the icons used (`?raw`), so the rest stay out of the bundle.
 - **XR placement** always uses `XRHost.head`, never `renderer.xr.getCamera()`, because that is the left eye.
   - Scenes re-place themselves on the reference space `reset` event (Quest: hold the Meta button). They do this through `needsPlacement`.
 - **Controller models** are Meta's Quest Touch Plus GLBs from `@webxr-input-profiles/assets`, bundled into `public/xr-profiles/`.
@@ -58,6 +59,7 @@ The proof of concept covers Paris, Edinburgh and Rome (7 POIs each). The other d
     - place clip when its card opens; closing the card stops it
     - street view `ensure()`s the place's clip, so it continues
   - **Mute** silences without stopping and persists in `localStorage gt:muted`; **pause** is per clip.
+  - **Fades:** a clip fades out (150 ms) before it is stopped, paused or replaced, and fades in (80 ms) when it starts or resumes, by ramping the element's `volume`. Steps use `setTimeout`, because `window.requestAnimationFrame` stops during an XR session. Mute stays instant.
   - **Autoplay:** browsers refuse audio before a user gesture. A refused clip waits (`pending`) and `unlock()` starts it on the first click, key, or XR select/squeeze. Playwright runs with `--autoplay-policy=no-user-gesture-required`; the refused path is unit-tested.
   - **Controls:** desktop `.audio-controls` (bottom right, `hud.ts`); XR Pause/Mute keys on each scene's panel (`src/ui/audio-buttons.ts`).
 - **Snap turn:** stick right turns the user right, so `content.rotation.y` increases. The XR test checks it with the landmark label.
@@ -100,6 +102,11 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
     - Panoramax had 1–2 pictures near the 7 sights, so Rome uses Mapillary, which has dense recent full spheres at all of them except the Roman Forum.
     - Neither service has pictures inside the Forum, on the Capitoline overlooks or on the Palatine. The nearby ones on Via dei Fori Imperiali show the Imperial Fora instead, and the only Commons "360" picture there (Arch of Septimius Severus) is a cylindrical strip. So the Forum has `streetView: false`.
     - The Trevi Fountain's Wikipedia coordinate is about 15 m south of the fountain; the POI uses OpenStreetMap's. Trevi and Piazza Navona have pictures within 25 m, so they set `facing`. The Pantheon picture has no heading (`panoHeading: 191`).
+  - **Kraków coverage, checked 2026-12-11:**
+    - Panoramax has nothing at any of the 7 places, and Commons has no full spheres, so Kraków uses Mapillary.
+    - Usable: Main Market Square, St. Mary's (both 2017, the photographer's hand at the bottom), Wawel Hill (it faces the cathedral, with the castle just behind) and the Barbican.
+    - None: Collegium Maius (only Planty park pictures, which can't see the courtyard building), Kazimierz (only car pictures on Dietla/Starowiślna, 200 m off) and Schindler's Factory (nothing within 300 m). They have `streetView: false`.
+    - The Barbican picture's GPS sits 5 m from the Barbican, yet the picture shows it about 60 m ahead. So it uses `facing: 35`, read off the picture.
   - **Curating:** run `npm run data:panos <poi> [radius]`, then download candidates' previews and *look at them*. The nearest picture is often a side street that can't see the landmark.
   - The Panoramax rules below are about Panoramax only.
   - A picture counts as 360° only when it declares it (`field_of_view: 360` or GPano equirectangular) **and** it is about 2:1. The ratio check drops cylindrical strips.

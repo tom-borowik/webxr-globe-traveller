@@ -176,6 +176,35 @@ test('Rome: seven places, six curated Mapillary street views, none at the Roman 
   }
 });
 
+test('Kraków: seven places, four curated Mapillary street views, three without imagery', async ({ page }) => {
+  await page.goto('/#krakow');
+  await settled(page, 'city:krakow');
+  await expect(page.locator('.crumb')).toHaveText('Kraków, Poland');
+  const ids: string[] = await page.evaluate(() => (window as any).gt.shell.active.pins.map((p: any) => p.poi.id));
+  expect(ids).toEqual(['main-square', 'st-marys', 'wawel-castle', 'kazimierz', 'barbican', 'collegium-maius', 'schindler-factory']);
+  test.skip(!(await page.evaluate(() => (window as any).gt.imagery.mapillary.available)), 'needs MAPILLARY_TOKEN in .env.local');
+  for (const id of ['kazimierz', 'collegium-maius', 'schindler-factory']) {
+    await page.evaluate((i) => {
+      const c = (window as any).gt.shell.active;
+      c.showPoi(c.pins.find((x: any) => x.poi.id === i).poi);
+    }, id);
+    await expect(page.locator('.info-card button[data-id=street]'), id).toHaveText('No 360° imagery here yet');
+  }
+  for (const id of ['main-square', 'st-marys', 'wawel-castle', 'barbican']) {
+    await page.evaluate((i) => (location.hash = `#krakow/${i}`), id);
+    await settled(page, 'street');
+    await page.waitForFunction((i) => (window as any).gt.street.poi?.id === i && (window as any).gt.street.pano, id, { timeout: 60_000 });
+    const s = await page.evaluate(() => {
+      const st = (window as any).gt.street;
+      return { source: st.provider.name, pano: st.pano.id, curated: st.poi.pano };
+    });
+    expect(s.source, id).toBe('Mapillary');
+    expect(s.pano, id).toBe(s.curated);
+    await page.evaluate(() => (location.hash = '#krakow'));
+    await settled(page, 'city:krakow');
+  }
+});
+
 test('street view survives tracker blockers that stop Meta domains (Mapillary goes through /mly)', async ({ page }) => {
   // what Firefox's strict tracking protection or a content blocker does to Mapillary's own hosts
   const direct: string[] = [];

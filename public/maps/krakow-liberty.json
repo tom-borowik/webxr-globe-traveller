@@ -1,0 +1,14 @@
+{
+  "bbox": [
+    19.92500000000055,
+    50.04449846212003,
+    19.968000000000245,
+    50.068501537110706
+  ],
+  "width": 3600,
+  "height": 3130,
+  "zoom": 14.85,
+  "style": "liberty",
+  "source": "OpenFreeMap / OpenMapTiles, data © OpenStreetMap contributors",
+  "rendered": "2026-12-11"
+}

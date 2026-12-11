@@ -7,6 +7,7 @@ export const CREDITS: { what: string; source: string; licence: string; url: stri
   { what: 'Street-level 360° imagery', source: 'Panoramax contributors (photographer shown in street view)', licence: 'CC BY-SA 4.0 / Etalab 2.0', url: 'https://panoramax.fr/' },
   { what: 'Place descriptions', source: 'Wikipedia', licence: 'CC BY-SA 4.0', url: 'https://en.wikipedia.org/' },
   { what: 'Narration voice', source: 'Kokoro-82M by hexgrad (voice bf_isabella), rendered offline', licence: 'Apache 2.0', url: 'https://huggingface.co/hexgrad/Kokoro-82M' },
+  { what: 'Icons', source: 'Phosphor Icons', licence: 'MIT', url: 'https://phosphoricons.com/' },
   { what: 'Place photos', source: 'Wikimedia Commons contributors (photographer shown on each card)', licence: 'Per photo: CC BY / CC BY-SA / CC0 / public domain', url: 'https://commons.wikimedia.org/' },
 ];
 

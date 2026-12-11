@@ -77,6 +77,30 @@
     },
     "poi:rome/st-peters": {
       "text": "Saint Peter's Basilica stands in Vatican City, the smallest country in the world, and is one of the largest churches ever built. It was built between 1506 and 1626, over the place where Saint Peter is believed to be buried, and Michelangelo designed its great dome. In front of it, [Bernini](/bəːnˈini/)'s square is wrapped in curving rows of columns, like arms welcoming visitors. Entry to the basilica is free, but shoulders and knees must be covered. In street view, you're in Saint Peter's Square, looking towards the basilica."
+    },
+    "city:krakow": {
+      "text": "Welcome to [Kraków](/kɹˈakW/), in the south of Poland. For more than five hundred years it was the country's royal capital, and its Old Town, which survived the Second World War almost untouched, was among the very first places named a UNESCO World Heritage Site, in 1978. The River Vistula curves below [Wawel](/vˈɑːvɛl/) Hill, where Polish kings lived and were crowned. On this map you'll find seven highlights, from the Barbican in the north to [Schindler's](/ʃˈɪndləz/) Factory across the river. Choose a pin to learn more."
+    },
+    "poi:krakow/main-square": {
+      "text": "The Main Market Square of [Kraków](/kɹˈakW/) is one of the largest medieval town squares in Europe, laid out in 1257. At its centre stands the Cloth Hall, a long Renaissance trading hall where merchants once sold fabric, spices and salt. Today its arcades are full of stalls selling amber, lace and wooden crafts, and upstairs there is a gallery of Polish paintings. Around the square you'll find cafés, horse-drawn carriages, and the old Town Hall Tower. In street view, you're on the square, facing the Cloth Hall."
+    },
+    "poi:krakow/st-marys": {
+      "text": "Saint Mary's Basilica is a Gothic brick church on the corner of the Main Market Square, and its two towers are of different heights. Every hour, a trumpeter plays a melody called the [Hejnał](/hˈAnW/) from the taller tower, and stops in the middle of a note. Legend says this remembers a trumpeter who was shot by an arrow while warning the city of an attack. Inside is a huge carved wooden altarpiece by [Veit Stoss](/fˈIt stˈɒs/), finished in 1489. In street view, you're in front of the basilica."
+    },
+    "poi:krakow/wawel-castle": {
+      "text": "[Wawel](/vˈɑːvɛl/) Castle stands on a limestone hill above the River Vistula, and for centuries it was the home of the kings of Poland. Its Renaissance courtyard is surrounded by three floors of arcades, and next door is [Wawel](/vˈɑːvɛl/) Cathedral, where Polish kings were crowned and buried. According to legend, a dragon once lived in a cave beneath the hill, and at the foot of the hill a metal statue of the dragon still breathes fire. In street view, you're on [Wawel](/vˈɑːvɛl/) Hill, beside the castle and the cathedral."
+    },
+    "poi:krakow/kazimierz": {
+      "text": "[Kazimierz](/kəʒˈiːmjɛʃ/) was founded in 1335 by King Casimir the Great as a separate town, and for centuries it was the centre of Jewish life in [Kraków](/kɹˈakW/), with synagogues, schools and markets. During the Second World War, its Jewish community was forced into a ghetto across the river, and most were murdered in the Holocaust. Today [Kazimierz](/kəʒˈiːmjɛʃ/) is one of the city's most lively districts, full of cafés, galleries and music, and its old synagogues are museums and places of memory. There's no street view here yet."
+    },
+    "poi:krakow/barbican": {
+      "text": "The Barbican is a round brick fortress with seven small towers, built around 1498 to guard the main gate into the city. It was linked to the Florian Gate by a covered passage and surrounded by a deep moat. Few barbicans like it survive anywhere in Europe. Most of the old city walls were pulled down in the nineteenth century and replaced by the Planty, a ring of parkland that still circles the Old Town. In street view, you're in the Planty, looking towards the Barbican."
+    },
+    "poi:krakow/collegium-maius": {
+      "text": "[Collegium Maius](/kəlˈɛɡiəm mˈIəs/) is the oldest building of the [Jagiellonian](/jˌaɡjɛlˈQniən/) University, which was founded in 1364 and is one of the oldest universities in Europe. The astronomer [Nicolaus](/nˌɪkəlˈAəs/) Copernicus studied here in the 1490s. Its quiet Gothic courtyard has a musical clock, and at certain hours small wooden figures parade across it. Inside, a museum shows old scientific instruments and the university's treasures. There's no street view here yet, but the Main Market Square is just a short walk away to the east."
+    },
+    "poi:krakow/schindler-factory": {
+      "text": "During the Second World War, the German businessman Oskar [Schindler](/ʃˈɪndlə/) ran an enamel factory here, and by employing Jewish workers he saved around twelve hundred of them from the Holocaust. Their story was told in the film [Schindler's](/ʃˈɪndləz/) List. Today the factory is a museum about life in the city under Nazi occupation, from 1939 to 1945. A tip for visitors: book a timed ticket in advance, as it is very popular. There's no street view here yet."
     }
   }
 }

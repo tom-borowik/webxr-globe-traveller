@@ -115,15 +115,15 @@ export class GlobeScene extends BaseScene {
         c.font = `700 64px ${THEME.font}`;
         c.textAlign = 'left';
         c.textBaseline = 'middle';
-        c.fillText('Globe Traveller', 50, 82);
+        c.fillText('Globe Traveller', 50, 82, 630);
         c.fillStyle = THEME.muted;
         c.font = `400 38px ${THEME.font}`;
-        c.fillText('Spin the globe · pick a glowing pin', 50, 162);
+        c.fillText('Spin the globe · pick a glowing pin', 50, 162, 630); // condensed rather than under the keys
       },
       [
-        { id: 'credits', label: 'Credits', x: 760, y: 50, w: 200, h: 140 },
-        { id: 'exit', label: 'Exit', x: 980, y: 50, w: 170, h: 140 },
-        ...audioButtons(this.shell.narrator.state, 1180, 50, 230, 140),
+        { id: 'credits', label: 'Credits', icon: 'credits', x: 700, y: 50, w: 250, h: 140 },
+        { id: 'exit', label: 'Exit', icon: 'exit', x: 970, y: 50, w: 200, h: 140 },
+        ...audioButtons(this.shell.narrator.state, 1190, 50, 230, 140, 20),
       ],
     );
   }
@@ -264,12 +264,12 @@ export class GlobeScene extends BaseScene {
       source: w ? { label: 'Wikipedia · CC BY-SA 4.0', url: w.url } : undefined,
       actions: available
         ? [
-            { id: 'visit', label: `Visit ${d.name}`, primary: true },
-            { id: 'close', label: 'Close' },
+            { id: 'visit', label: `Visit ${d.name}`, icon: 'visit', primary: true },
+            { id: 'close', label: 'Close', icon: 'close' },
           ]
         : [
-            { id: 'soon', label: 'Coming soon', disabled: true },
-            { id: 'close', label: 'Close' },
+            { id: 'soon', label: 'Coming soon', icon: 'soon', disabled: true },
+            { id: 'close', label: 'Close', icon: 'close' },
           ],
     });
   }
@@ -280,7 +280,7 @@ export class GlobeScene extends BaseScene {
       title: 'Credits',
       subtitle: 'Built on open data',
       text: CREDITS.map((c) => `${c.what}: ${c.source} (${c.licence}).`).join(' '),
-      actions: [{ id: 'close', label: 'Close' }],
+      actions: [{ id: 'close', label: 'Close', icon: 'close' }],
     });
   }
 

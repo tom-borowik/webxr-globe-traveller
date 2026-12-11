@@ -386,6 +386,129 @@
       ]
     },
     {
+      "id": "krakow",
+      "name": "Kraków",
+      "country": "Poland",
+      "lat": 50.0614,
+      "lon": 19.9372,
+      "status": "available",
+      "wikipedia": "Kraków",
+      "imagery": "mapillary",
+      "map": {
+        "styles": [
+          "osm-liberty"
+        ],
+        "zoom": 16,
+        "bbox": [
+          19.925,
+          50.0445,
+          19.968,
+          50.0685
+        ]
+      },
+      "pois": [
+        {
+          "id": "main-square",
+          "name": "Main Market Square",
+          "category": "Square",
+          "lat": 50.061667,
+          "lon": 19.937222,
+          "wikipedia": "Main_Square,_Kraków",
+          "wikidata": "Q770631",
+          "viewpoint": {
+            "lat": 50.061521,
+            "lon": 19.93844
+          },
+          "pano": "527366731958521"
+        },
+        {
+          "id": "st-marys",
+          "name": "St. Mary's Basilica",
+          "category": "Basilica",
+          "lat": 50.061655,
+          "lon": 19.939449,
+          "wikipedia": "Basilica_of_the_Assumption_of_the_Blessed_Virgin_Mary,_Kraków",
+          "wikidata": "Q1143171",
+          "viewpoint": {
+            "lat": 50.061458,
+            "lon": 19.938944
+          },
+          "pano": "857754728106343"
+        },
+        {
+          "id": "wawel-castle",
+          "name": "Wawel Castle",
+          "category": "Castle",
+          "lat": 50.054405,
+          "lon": 19.936022,
+          "wikipedia": "Wawel_Castle",
+          "wikidata": "Q18820",
+          "viewpoint": {
+            "lat": 50.054562,
+            "lon": 19.934754
+          },
+          "pano": "541046403737849"
+        },
+        {
+          "id": "kazimierz",
+          "name": "Kazimierz",
+          "category": "District",
+          "lat": 50.051737,
+          "lon": 19.944619,
+          "wikipedia": "Kazimierz",
+          "wikidata": "Q93706",
+          "viewpoint": {
+            "lat": 50.0517,
+            "lon": 19.9446
+          },
+          "streetView": false
+        },
+        {
+          "id": "barbican",
+          "name": "Barbican",
+          "category": "Fortification",
+          "lat": 50.065458,
+          "lon": 19.941451,
+          "wikipedia": "Kraków_Barbican",
+          "wikidata": "Q807309",
+          "viewpoint": {
+            "lat": 50.065435,
+            "lon": 19.941514
+          },
+          "pano": "3441074309385331",
+          "facing": 35
+        },
+        {
+          "id": "collegium-maius",
+          "name": "Collegium Maius",
+          "category": "University",
+          "lat": 50.061563,
+          "lon": 19.933409,
+          "wikipedia": "Collegium_Maius,_Kraków",
+          "wikidata": "Q919596",
+          "viewpoint": {
+            "lat": 50.0616,
+            "lon": 19.9337
+          },
+          "streetView": false
+        },
+        {
+          "id": "schindler-factory",
+          "name": "Schindler's Factory",
+          "category": "Museum",
+          "lat": 50.047455,
+          "lon": 19.961709,
+          "wikipedia": "Oskar_Schindler's_Enamel_Factory",
+          "wikidata": "Q286522",
+          "viewpoint": {
+            "lat": 50.0476,
+            "lon": 19.9616
+          },
+          "streetView": false
+        }
+      ]
+    },
+    {
       "id": "new-york",
       "name": "New York",
       "country": "United States",
