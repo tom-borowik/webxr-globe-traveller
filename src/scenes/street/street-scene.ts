@@ -12,6 +12,7 @@ import { bearing, haversine } from '../../geo/coords';
 import type { PanoMeta, StreetImageryProvider } from '../../imagery/provider';
 import { CanvasPanel, wrapText } from '../../xr/panel';
 import { NameTag } from '../../xr/name-tag';
+import { CompassRose, placeHud, viewYaw } from '../../xr/compass';
 import { THEME } from '../../theme/theme';
 import { disposeTexture, formatProgress, loadPanoTexture, type LoadProgress } from './pano-texture';
 import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
@@ -44,6 +45,9 @@ export class StreetScene extends BaseScene {
   readonly sphere: THREE.Mesh;
   readonly hotspotGroup = new THREE.Group();
   readonly panel = new CanvasPanel(1700, 330, 0.654);
+  /** Compass: in a screen corner on desktop, beside the panel in XR. */
+  readonly roseHud = new CompassRose(true);
+  readonly roseXR = new CompassRose(true);
   hotspots: Hotspot[] = [];
   dest: Destination | null = null;
   provider!: StreetImageryProvider;
@@ -81,6 +85,9 @@ export class StreetScene extends BaseScene {
     this.sphere.name = 'pano-sphere';
     this.content.add(this.sphere, this.hotspotGroup);
     this.scene.add(this.content, this.panel.mesh, this.poiTag.sprite, this.hopTag.sprite);
+    // camera children (the corner compass) only render when the camera is in the scene
+    this.camera.add(this.roseHud.group);
+    this.scene.add(this.camera, this.roseXR.group);
     this.camera.near = 0.05;
     this.camera.far = SPHERE_R * 3;
     this.camera.rotation.order = 'YXZ';
@@ -433,7 +440,7 @@ export class StreetScene extends BaseScene {
 
   // ── Frame ─────────────────────────────────────────────────────────────
 
-  protected update(): void {
+  protected update(dt: number): void {
     const host = this.shell.host;
     if (this.xr) {
       // keep the snap-turn when thumbsticks rest (they report ~0 then)
@@ -448,6 +455,7 @@ export class StreetScene extends BaseScene {
       this.sphere.position.y = EYE_DESKTOP;
       this.camera.rotation.set(this.look.pitch, this.look.yaw, 0, 'YXZ');
     }
+    this.updateCompass(dt);
     const eye = this.eye();
     // the place being visited, floating in its direction
     if (this.pano && this.poi) {
@@ -473,6 +481,28 @@ export class StreetScene extends BaseScene {
     } else this.hopTag.hide();
   }
 
+  /** North's world heading: the picture's compass, its sphere rotation and the snap turn. */
+  get northHeading(): number | null {
+    if (!this.pano) return null;
+    return worldHeadingOf(0, this.pano.heading, this.rotation) - THREE.MathUtils.radToDeg(this.content.rotation.y);
+  }
+
+  private updateCompass(dt: number) {
+    const north = this.northHeading;
+    this.roseHud.visible = !this.xr && north !== null;
+    this.roseXR.visible = this.xr && north !== null && this.shell.host.head.valid;
+    if (north === null) return;
+    if (this.xr) {
+      this.roseXR.setNorth(north, this.roseXR.group.rotation.y);
+      this.roseXR.update(dt);
+    } else {
+      // bottom-left, above the street bar
+      placeHud(this.roseHud, this.camera, this.shell.renderer.domElement, 78, 190);
+      this.roseHud.setNorth(north, viewYaw(this.camera.quaternion));
+      this.roseHud.update(dt);
+    }
+  }
+
   /** The XR panel sits low in front of the user and only follows when they turn well away. */
   private placePanel() {
     const host = this.shell.host;
@@ -482,5 +512,10 @@ export class StreetScene extends BaseScene {
     const p = host.head.position;
     this.panel.mesh.position.set(p.x + Math.sin(this.panelYaw) * 0.62, p.y - 0.42, p.z + Math.cos(this.panelYaw) * 0.62);
     this.panel.mesh.lookAt(p);
+    // compass just left of the panel (as the user sees it), tipped up toward them
+    const off = 0.654 / 2 + 0.08;
+    this.roseXR.group.position.set(this.panel.mesh.position.x + Math.cos(this.panelYaw) * off, p.y - 0.42, this.panel.mesh.position.z - Math.sin(this.panelYaw) * off);
+    this.roseXR.group.rotation.set(0.5, this.panelYaw + Math.PI, 0, 'YXZ');
+    this.roseXR.group.scale.setScalar(0.06 / 1.55);
   }
 }

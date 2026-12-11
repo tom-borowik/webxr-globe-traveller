@@ -124,6 +124,124 @@
       ]
     },
     {
+      "id": "nice",
+      "name": "Nice",
+      "country": "France",
+      "lat": 43.7034,
+      "lon": 7.2663,
+      "status": "available",
+      "wikipedia": "Nice",
+      "map": {
+        "styles": [
+          "ign-ortho",
+          "ign-plan"
+        ],
+        "zoom": 16,
+        "bbox": [
+          7.249,
+          43.6905,
+          7.2855,
+          43.7065
+        ]
+      },
+      "pois": [
+        {
+          "id": "promenade-des-anglais",
+          "name": "Promenade des Anglais",
+          "category": "Promenade",
+          "lat": 43.69485,
+          "lon": 7.26445,
+          "wikipedia": "Promenade_des_Anglais",
+          "wikidata": "Q1849491",
+          "viewpoint": {
+            "lat": 43.6948523,
+            "lon": 7.26445
+          },
+          "pano": "67a13426-0426-4996-b6f9-ac603866a7ae",
+          "facing": 210
+        },
+        {
+          "id": "negresco",
+          "name": "Hotel Negresco",
+          "category": "Hotel",
+          "lat": 43.69471,
+          "lon": 7.258003,
+          "wikipedia": "Hotel_Negresco",
+          "wikidata": "Q743147",
+          "viewpoint": {
+            "lat": 43.6941194,
+            "lon": 7.2580633
+          },
+          "pano": "8e464cf7-36ab-47c1-b270-ccc52071227c"
+        },
+        {
+          "id": "place-massena",
+          "name": "Place Masséna",
+          "category": "Square",
+          "lat": 43.6975,
+          "lon": 7.2711,
+          "wikipedia": "Place_Masséna",
+          "wikidata": "Q3389982",
+          "viewpoint": {
+            "lat": 43.6966536,
+            "lon": 7.2704073
+          },
+          "pano": "b90200ea-81cc-40e1-8b90-f3035891e255"
+        },
+        {
+          "id": "nice-cathedral",
+          "name": "Nice Cathedral",
+          "category": "Cathedral",
+          "lat": 43.697138,
+          "lon": 7.275742,
+          "wikipedia": "Nice_Cathedral",
+          "wikidata": "Q1084011",
+          "viewpoint": {
+            "lat": 43.69714966,
+            "lon": 7.27606058
+          },
+          "pano": "0fd1e1c5-2ca3-47f2-a556-16d11a71a42b",
+          "facing": 275
+        },
+        {
+          "id": "palais-lascaris",
+          "name": "Palais Lascaris",
+          "category": "Museum",
+          "lat": 43.697642,
+          "lon": 7.277255,
+          "wikipedia": "Palais_Lascaris",
+          "wikidata": "Q3360882",
+          "viewpoint": {
+            "lat": 43.69772,
+            "lon": 7.277367
+          },
+          "pano": "65e1fc8c-d90c-4094-85d2-377273da9e7f",
+          "facing": 300
+        },
+        {
+          "id": "castle-hill",
+          "name": "Castle Hill",
+          "category": "Park",
+          "lat": 43.6952,
+          "lon": 7.2805,
+          "wikipedia": "Castle_of_Nice",
+          "wikidata": "Q2970127",
+          "streetView": false,
+          "image": "Nizza-Côte d'Azur.jpg"
+        },
+        {
+          "id": "russian-cathedral",
+          "name": "St Nicholas Orthodox Cathedral",
+          "category": "Cathedral",
+          "lat": 43.703822,
+          "lon": 7.253886,
+          "wikipedia": "Russian_Orthodox_Cathedral,_Nice",
+          "wikidata": "Q2205594",
+          "streetView": false
+        }
+      ]
+    },
+    {
       "id": "edinburgh",
       "name": "Edinburgh",
       "country": "United Kingdom",

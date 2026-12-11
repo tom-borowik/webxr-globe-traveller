@@ -18,6 +18,8 @@ import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
 export const GLOBE_RADIUS = 0.3;
 const PITCH_LIMIT = 1.35;
 const IDLE_SPIN_AFTER_S = 6;
+/** Desktop camera distance from the globe's centre at the default zoom. */
+const DEFAULT_DIST = 1.05;
 
 interface Pin {
   dest: Destination;
@@ -46,7 +48,7 @@ export class GlobeScene extends BaseScene {
   private anim: { from: { yaw: number; pitch: number }; to: { yaw: number; pitch: number }; t: number; dur: number } | null = null;
   private grab = new Map<Source, THREE.Vector3>();
   private idle = 0;
-  private dist = 1.05;
+  private dist = DEFAULT_DIST;
   private hoverIds = new Set<string>();
   private selected: Destination | null = null;
   private earthReady: Promise<void>;
@@ -196,7 +198,7 @@ export class GlobeScene extends BaseScene {
     }
     const eye = this.eye();
     let best: Pick | null = null;
-    const reach = this.xr ? 0.02 : 0.018 * this.dist;
+    const reach = this.xr ? 0.02 : 0.019 * this.pinScale;
     for (const p of this.pins) {
       if (!this.facing(p, eye)) continue;
       p.head.getWorldPosition(tmpV);
@@ -322,6 +324,21 @@ export class GlobeScene extends BaseScene {
     } else this.dragEnd(i);
   }
 
+  /**
+   * Desktop zoom: pins (world size) and labels (screen size) both shrink on screen as you zoom in, so
+   * they stay out of the way of the close-up globe; zoomed out they shrink a little but stay legible.
+   * k is the eye-to-surface distance relative to the default zoom.
+   */
+  private get zoomK(): number {
+    return this.xr ? 1 : (this.dist - GLOBE_RADIUS) / (DEFAULT_DIST - GLOBE_RADIUS);
+  }
+
+  /** World scale of the pins: on screen they appear at k^0.25 of their default size when zoomed in, k^-0.3 out. */
+  private get pinScale(): number {
+    const k = this.zoomK;
+    return k < 1 ? k ** 1.25 : k ** 0.7;
+  }
+
   protected thumb(_i: number, x: number, y: number, dt: number): void {
     this.anim = null;
     this.yaw += x * dt * 1.6;
@@ -366,7 +383,10 @@ export class GlobeScene extends BaseScene {
     const eye = this.eye();
     const t = performance.now() / 1000;
     const tags: TagItem[] = [];
+    const pinScale = this.pinScale;
+    const labelScale = Math.min(1, this.zoomK ** 0.25);
     for (const p of this.pins) {
+      p.group.scale.setScalar(pinScale);
       const id = `pin:${p.dest.id}`;
       const hot = this.hoverIds.has(id) || this.selected === p.dest;
       const available = p.dest.status === 'available';
@@ -375,7 +395,7 @@ export class GlobeScene extends BaseScene {
       if (halo) halo.scale.setScalar(1 + 0.35 * Math.sin(t * 3));
       if (this.facing(p, eye) && (available || hot)) {
         const text = available ? p.dest.name : `${p.dest.name} · soon`;
-        tags.push({ tag: p.tag, text, anchor: p.head.getWorldPosition(new THREE.Vector3()), angular: hot ? 0.04 : 0.032, priority: hot });
+        tags.push({ tag: p.tag, text, anchor: p.head.getWorldPosition(new THREE.Vector3()), angular: (hot ? 0.04 : 0.032) * labelScale, priority: hot });
       } else p.tag.hide();
     }
     // Paris, Edinburgh and London sit close together on a 30 cm globe

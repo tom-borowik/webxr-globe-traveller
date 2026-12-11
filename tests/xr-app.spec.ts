@@ -70,6 +70,8 @@ test('XR: globe → Paris → Eiffel Tower street view → back, in one session'
   await settled(page, 'city:paris');
   await frames(page, 10);
   await page.screenshot({ path: 'test-results/xr-3-city.png' });
+  // the compass rides on the map base in XR; the desktop screen-corner one is hidden
+  expect(await page.evaluate(() => { const c = (window as any).xrt.gt().shell.active; return [c.roseMap.group.visible, c.roseHud.group.visible]; })).toEqual([true, false]);
 
   // Move the map: grip anywhere, move the hand, let go; then trigger-drag on an empty corner of the map
   const rootPos = () => page.evaluate(() => (window as any).xrt.gt().shell.active.root.position.toArray());
@@ -125,6 +127,19 @@ test('XR: globe → Paris → Eiffel Tower street view → back, in one session'
   await page.evaluate(() => (window as any).xrt.device.quaternion.set(0, 0, 0, 1));
   await frames(page, 3);
 
+  // Compass beside the panel: on, and its N settled on world north
+  const rose = () => page.evaluate(() => {
+    const st = (window as any).xrt.gt().street;
+    const r = st.roseXR;
+    const want = (((st.northHeading + (r.group.rotation.y * 180) / Math.PI) % 360) + 360) % 360;
+    const off = Math.abs(((r.northInFrame - want + 540) % 360) - 180);
+    return { visible: r.group.visible, hud: st.roseHud.group.visible, north: st.northHeading as number, off };
+  });
+  await frames(page, 30);
+  const r0 = await rose();
+  expect([r0.visible, r0.hud]).toEqual([true, false]);
+  expect(r0.off).toBeLessThan(2);
+
   // Snap turn: stick right turns the view right, so the landmark straight ahead ends up on the left
   const tagSide = () => page.evaluate(() => (window as any).xrt.sideways((window as any).xrt.gt().street.poiTag.sprite.position.toArray()));
   expect(Math.abs(await tagSide())).toBeLessThan(0.5);
@@ -133,6 +148,11 @@ test('XR: globe → Paris → Eiffel Tower street view → back, in one session'
   await page.evaluate(() => (window as any).xrt.device.controllers.right.updateAxes('thumbstick', 0, 0));
   await frames(page, 3);
   expect(await tagSide()).toBeLessThan(-5);
+  // ...and north turns 30° anticlockwise with the world; the rose follows
+  await frames(page, 30);
+  const r1 = await rose();
+  expect((((r0.north - r1.north) % 360) + 360) % 360).toBeCloseTo(30, 3);
+  expect(r1.off).toBeLessThan(2);
 
   // Narration: the place's clip plays; the panel's Mute key mutes it, and mute carries over to the map
   expect(await page.evaluate(() => (window as any).xrt.gt().shell.narrator.state.clip)).toBe('poi:paris/eiffel-tower');

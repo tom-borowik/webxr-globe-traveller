@@ -130,6 +130,134 @@
       },
       "url": "https://en.wikipedia.org/wiki/Sacr%C3%A9-C%C5%93ur%2C_Paris"
     },
+    "Nice": {
+      "title": "Nice",
+      "description": "Prefecture of Alpes-Maritimes, Southern France",
+      "extract": "Nice is a city and commune, and the prefecture of the department of Alpes-Maritimes, and the administrative region of Provence-Alpes-Côte d'Azur, France. It is located on the French Riviera, the country's southeastern coast on the Mediterranean Sea, at the foot of the French Alps. It was the capital city of the historical County of Nice.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Promenade_des_Anglais_Nice_IMG_1255.jpg/960px-Promenade_des_Anglais_Nice_IMG_1255.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "Alexander Migl",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Promenade_des_Anglais_Nice_IMG_1255.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Nice"
+    },
+    "Promenade_des_Anglais": {
+      "title": "Promenade des Anglais",
+      "description": "Beach boulevard in Nice, France",
+      "extract": "Promenade des Anglais is a promenade along the Mediterranean coast of Nice, France. It extends from Nice Côte d'Azur Airport on the west to the Quai des États-Unis on the east, for a distance of approximately 7 kilometres (4.3 mi). It forms part of Route nationale 98, which runs between Toulon and Menton.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/CollineDuChateau_NiceFrance2022.png/960px-CollineDuChateau_NiceFrance2022.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 482,
+        "credit": {
+          "artist": "3602kiva",
+          "licence": "CC0",
+          "url": "https://commons.wikimedia.org/wiki/File:CollineDuChateau_NiceFrance2022.png"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Promenade_des_Anglais"
+    },
+    "Hotel_Negresco": {
+      "title": "Hotel Negresco",
+      "description": "Hotel in Nice, France",
+      "extract": "The Hotel Negresco is a luxury hotel and site of the restaurant Le Chantecler, located on the Promenade des Anglais on the Baie des Anges in Nice, France. It was named after Henri Negresco (1868–1920), who had the palatial hotel constructed, and who opened it in 1912.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Nice_H%C3%B4tel_Negresco_Ext%C3%A9rieur_07.jpg/960px-Nice_H%C3%B4tel_Negresco_Ext%C3%A9rieur_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 454,
+        "credit": {
+          "artist": "Zairon",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Nice_H%C3%B4tel_Negresco_Ext%C3%A9rieur_07.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Hotel_Negresco"
+    },
+    "Place_Masséna": {
+      "title": "Place Masséna",
+      "description": "Historic square in Nice, Alpes-Maritimes, France",
+      "extract": "The Place Masséna is a historic square in Nice, Alpes-Maritimes, France. It was named for André Masséna. Its layout was designed by Joseph Vernier in 1843-1844.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Place-Mass%C3%A9na_01.jpg/960px-Place-Mass%C3%A9na_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 427,
+        "credit": {
+          "artist": "Magali M from Nice, France",
+          "licence": "CC BY-SA 2.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Place-Mass%C3%A9na_01.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Place_Mass%C3%A9na"
+    },
+    "Nice_Cathedral": {
+      "title": "Nice Cathedral",
+      "description": "Cathedral in Nice, France",
+      "extract": "Nice Cathedral is a Catholic cathedral located in the city of Nice in southern France.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Cathedrale_Sainte-Reparate_Nice.jpg/960px-Cathedrale_Sainte-Reparate_Nice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 847,
+        "credit": {
+          "artist": "Myrabella",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Cathedrale_Sainte-Reparate_Nice.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Nice_Cathedral"
+    },
+    "Palais_Lascaris": {
+      "title": "Palais Lascaris",
+      "description": "Building in Nice, France",
+      "extract": "The Palais Lascaris is a seventeenth-century aristocratic building in Nice, France. Currently, it is a musical instrument museum. Located in the old town of Nice, it houses a collection of over 500 instruments, which makes it France’s second most important collection after the Musée de la Musique de la Philharmonie in Paris.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Room_in_Palais_Lascaris%2C_Nice.JPG/960px-Room_in_Palais_Lascaris%2C_Nice.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 480,
+        "credit": {
+          "artist": "Lascaris",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Room_in_Palais_Lascaris,_Nice.JPG"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Palais_Lascaris"
+    },
+    "Castle_of_Nice": {
+      "title": "Castle of Nice",
+      "description": "Fortified structure in Nice, France",
+      "extract": "The Castle of Nice or Colline du Château was a military citadel. Built at the top of a hill, it stood overlooking the bay of Nice from the 11th century to the 18th century. It was besieged several times, especially in 1543 and in 1691, before it was taken by French troops in 1705 and finally destroyed in 1706 by command of Louis XIV.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nizza-C%C3%B4te_d%27Azur.jpg/960px-Nizza-C%C3%B4te_d%27Azur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 320,
+        "credit": {
+          "artist": "Tobi 87",
+          "licence": "CC BY-SA 3.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Nizza-C%C3%B4te_d%27Azur.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Castle_of_Nice"
+    },
+    "Russian_Orthodox_Cathedral,_Nice": {
+      "title": "Russian Orthodox Cathedral, Nice",
+      "description": "Cathedral located in Alpes-Maritimes, in France",
+      "extract": "The St Nicholas Orthodox Cathedral, Nice is an Eastern Orthodox cathedral located in the French city of Nice. Property of the Russian Federation, it is recognized as a national monument of France, and it currently belongs to the jurisdiction of the Moscow Patriarchate. It is the largest Eastern Orthodox cathedral in Western Europe.",
+      "thumbnail": {
+        "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Russian_Orthodox_Cathedral_Nice_France.jpg/960px-Russian_Orthodox_Cathedral_Nice_France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+        "width": 640,
+        "height": 590,
+        "credit": {
+          "artist": "Amin",
+          "licence": "CC BY-SA 4.0",
+          "url": "https://commons.wikimedia.org/wiki/File:Russian_Orthodox_Cathedral_Nice_France.jpg"
+        }
+      },
+      "url": "https://en.wikipedia.org/wiki/Russian_Orthodox_Cathedral%2C_Nice"
+    },
     "Edinburgh": {
       "title": "Edinburgh",
       "description": "Capital city of Scotland",

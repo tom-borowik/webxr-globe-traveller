@@ -205,6 +205,34 @@ test('Kraków: seven places, four curated Mapillary street views, three without 
   }
 });
 
+test('Nice: seven places on IGN maps, five curated Panoramax street views, two without imagery', async ({ page }) => {
+  await page.goto('/#nice');
+  await settled(page, 'city:nice');
+  await expect(page.locator('.crumb')).toHaveText('Nice, France');
+  const ids: string[] = await page.evaluate(() => (window as any).gt.shell.active.pins.map((p: any) => p.poi.id));
+  expect(ids).toEqual(['promenade-des-anglais', 'negresco', 'place-massena', 'nice-cathedral', 'palais-lascaris', 'castle-hill', 'russian-cathedral']);
+  for (const id of ['castle-hill', 'russian-cathedral']) {
+    await page.evaluate((i) => {
+      const c = (window as any).gt.shell.active;
+      c.showPoi(c.pins.find((x: any) => x.poi.id === i).poi);
+    }, id);
+    await expect(page.locator('.info-card button[data-id=street]'), id).toHaveText('No 360° imagery here yet');
+  }
+  for (const id of ['promenade-des-anglais', 'negresco', 'place-massena', 'nice-cathedral', 'palais-lascaris']) {
+    await page.evaluate((i) => (location.hash = `#nice/${i}`), id);
+    await settled(page, 'street');
+    await page.waitForFunction((i) => (window as any).gt.street.poi?.id === i && (window as any).gt.street.pano, id, { timeout: 60_000 });
+    const s = await page.evaluate(() => {
+      const st = (window as any).gt.street;
+      return { source: st.provider.name, pano: st.pano.id, curated: st.poi.pano };
+    });
+    expect(s.source, id).toBe('Panoramax');
+    expect(s.pano, id).toBe(s.curated);
+    await page.evaluate(() => (location.hash = '#nice'));
+    await settled(page, 'city:nice');
+  }
+});
+
 test('street view survives tracker blockers that stop Meta domains (Mapillary goes through /mly)', async ({ page }) => {
   // what Firefox's strict tracking protection or a content blocker does to Mapillary's own hosts
   const direct: string[] = [];

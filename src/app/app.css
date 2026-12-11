@@ -69,7 +69,7 @@ a .icon { margin-left: 3px; opacity: 0.8; }
   display: grid; place-items: center; padding: 0; }
 .info-card .close:hover { color: var(--text); }
 
-.street-bar { position: absolute; left: 18px; right: 18px; bottom: 52px; display: flex; align-items: center; gap: 14px;
+.street-bar { position: absolute; left: 18px; right: 18px; bottom: 64px; /* clears .audio-controls (bottom 12px + 40px buttons) with a 12px gap */ display: flex; align-items: center; gap: 14px;
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; }
 .street-meta { display: flex; flex-direction: column; min-width: 0; }
 .street-meta strong { font-size: 16px; }

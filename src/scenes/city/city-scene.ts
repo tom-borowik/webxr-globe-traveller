@@ -9,6 +9,7 @@ import { cardImage, wiki, type Destination, type POI } from '../../data';
 import { bboxProjection, buildMosaic, fitZoom, MAP_PROVIDERS, tileRange, toMosaicUV, type MapProjection, type TileRange } from '../../geo/tiles';
 import { InfoCard } from '../../ui/info-card';
 import { CanvasPanel } from '../../xr/panel';
+import { CompassRose, placeHud, viewYaw } from '../../xr/compass';
 import { NameTag } from '../../xr/name-tag';
 import { showDecluttered } from '../../xr/declutter';
 import { audioButtons, pressAudioButton } from '../../ui/audio-buttons';
@@ -36,6 +37,9 @@ export class CityScene extends BaseScene {
   readonly pins: Pin[] = [];
   readonly card = new InfoCard();
   readonly controls = new CanvasPanel(1800, 260, 0.643);
+  /** Compass: on the map base's corner in XR (north = the map's top, -Z), in a screen corner on desktop. */
+  readonly roseMap = new CompassRose();
+  readonly roseHud = new CompassRose(true);
   private orbit: OrbitControls;
   /** Tile range shared by a destination's tile styles (all styles of one destination share a projection). */
   private range: TileRange | null = null;
@@ -80,7 +84,9 @@ export class CityScene extends BaseScene {
     this.root.add(this.map, base);
 
     for (const poi of dest.pois ?? []) this.addPin(poi);
-    this.root.add(this.card.panel.mesh, this.controls.mesh);
+    this.root.add(this.card.panel.mesh, this.controls.mesh, this.roseMap.group);
+    this.camera.add(this.roseHud.group);
+    this.scene.add(this.camera);
     this.card.onAction = (id) => this.action(id);
 
     this.orbit = new OrbitControls(this.camera, shell.renderer.domElement);
@@ -245,6 +251,10 @@ export class CityScene extends BaseScene {
     this.card.panel.mesh.rotation.set(0, -0.55, 0);
     this.controls.mesh.position.set(0, 0.03, this.mapH / 2 + 0.12);
     this.controls.mesh.rotation.set(-1.0, 0, 0);
+    // beside the map's bottom-left corner, level with it
+    const r = 0.055;
+    this.roseMap.group.position.set(-MAP_W / 2 - r - 0.02, 0.001, this.mapH / 2 - r);
+    this.roseMap.group.scale.setScalar(r / 1.55);
   }
 
   // ── Layout ────────────────────────────────────────────────────────────
@@ -278,6 +288,9 @@ export class CityScene extends BaseScene {
   enter(): void {
     super.enter();
     this.orbit.enabled = !this.xr;
+    // the roses swing onto north on arrival, like a settling needle
+    this.roseMap.kick(140);
+    this.roseHud.kick(140);
     // the city intro plays on arrival, not when coming back from one of its street views
     if (this.shell.previous?.id !== 'street') void this.shell.narrator.play(`city:${this.dest.id}`);
   }
@@ -432,10 +445,20 @@ export class CityScene extends BaseScene {
 
   // ── Frame ─────────────────────────────────────────────────────────────
 
-  protected update(): void {
+  protected update(dt: number): void {
     if (this.xr && this.needsPlacement) this.place();
     if (this.xr) this.updateGrab();
     if (!this.xr) this.orbit.update();
+    this.roseMap.update(dt);
+    // XR: the rose on the base; desktop: the screen-corner one (the base's corner is often off screen)
+    this.roseMap.visible = this.xr;
+    this.roseHud.visible = !this.xr;
+    if (!this.xr) {
+      // map north is world north on desktop (the root isn't turned there)
+      placeHud(this.roseHud, this.camera, this.shell.renderer.domElement, 78, 90);
+      this.roseHud.setNorth(0, viewYaw(this.camera.quaternion));
+      this.roseHud.update(dt);
+    }
     this.card.panel.mesh.visible = this.xr && this.card.visible;
     const eye = this.eye();
     const tags = this.pins.map((p) => {

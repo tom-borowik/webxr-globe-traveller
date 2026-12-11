@@ -4,7 +4,7 @@ A WebXR app for tourism students. It runs in desktop browsers and on Meta Quest,
 
 The student path is: spin a 3D globe → pick a destination → see a tabletop map with POI pins → open a POI's 360° street view. In XR the student looks around with head tracking.
 
-The proof of concept covers Paris, Edinburgh, Rome and Kraków (7 POIs each). The other destinations on the globe are marked "coming soon".
+The proof of concept covers Paris, Nice, Edinburgh, Rome and Kraków (7 POIs each). The other destinations on the globe are marked "coming soon".
 
 ## Commands
 - `npm run dev`: dev server on :5173.
@@ -46,7 +46,7 @@ The proof of concept covers Paris, Edinburgh, Rome and Kraków (7 POIs each). Th
   - Panorama downloads stream with byte progress (`pano-texture.ts`), shown in the status line and on the XR panel, which redraws at most ~6×/s.
 - **Moving the city map (XR):** grip anywhere, or trigger-drag on an empty part of the map, and the map follows the hand (`CityScene.grab` / `updateGrab`). It follows the hand's position and turn (yaw only), so the map stays level. The card and control panels are children of `root`, so they move with it. A view reset re-places the map and drops the grab.
 - **Narration** (`src/audio/narrator.ts`, one shared `shell.narrator`):
-  - **Clips:** 17, rendered offline by **Kokoro-82M**, voice `bf_isabella`, as MP3 64 kbps mono 24 kHz, in `public/audio/` + `manifest.json`.
+  - **Clips:** 41, rendered offline by **Kokoro-82M**, voice `bf_isabella`, as MP3 64 kbps mono 24 kHz, in `public/audio/` + `manifest.json`.
   - **Scripts:** in `src/data/narration.json`. Clip ids are `globe`, `city:<dest>` and `poi:<dest>/<poi>`.
   - **Generator:** `tools/voice/generate.py`, a uv project with CPU-only torch; no ffmpeg or espeak-ng install needed (LAME through `lameenc`; misaki brings espeak).
     - It hashes text + voice + speed + Kokoro version, so only edited clips re-render.
@@ -63,6 +63,11 @@ The proof of concept covers Paris, Edinburgh, Rome and Kraków (7 POIs each). Th
   - **Autoplay:** browsers refuse audio before a user gesture. A refused clip waits (`pending`) and `unlock()` starts it on the first click, key, or XR select/squeeze. Playwright runs with `--autoplay-policy=no-user-gesture-required`; the refused path is unit-tested.
   - **Controls:** desktop `.audio-controls` (bottom right, `hud.ts`); XR Pause/Mute keys on each scene's panel (`src/ui/audio-buttons.ts`).
 - **Snap turn:** stick right turns the user right, so `content.rotation.y` increases. The XR test checks it with the landmark label.
+- **Compass rose** (`src/xr/compass.ts`, `CompassRose`): a faceted 8-point star with N/E/S/W that eases (shortest arc) onto north.
+  - Desktop: in the bottom-left screen corner, a child of the camera (`placeHud`; the scenes add their camera to the scene so it renders), facing the eye and sized in pixels. Hidden in XR, where the camera's children don't follow the head.
+  - City, XR: on the corner of the map base (a child of `root`), so it turns with grab; map north is the root's -Z.
+  - Street, XR: beside the panel (`placePanel`). North is `StreetScene.northHeading`: `worldHeadingOf(0, …)` minus the snap turn.
+  - `setNorth(northDeg, frameYaw)` takes the yaw of the frame the rose sits in (`viewYaw(camera.quaternion)` for the corner one). Overlay roses (corner, panel) skip the depth test, so their parts draw in `renderOrder`.
 - **AR first:** passthrough comes first, so the globe and map stand in the room. `BaseScene` sets `scene.background = null` in AR.
   - The street-view sphere is opaque, so it covers passthrough.
 
@@ -107,6 +112,12 @@ The orientation maths is in `src/scenes/street/orientation.ts` and is unit-teste
     - Usable: Main Market Square, St. Mary's (both 2017, the photographer's hand at the bottom), Wawel Hill (it faces the cathedral, with the castle just behind) and the Barbican.
     - None: Collegium Maius (only Planty park pictures, which can't see the courtyard building), Kazimierz (only car pictures on Dietla/Starowiślna, 200 m off) and Schindler's Factory (nothing within 300 m). They have `streetView: false`.
     - The Barbican picture's GPS sits 5 m from the Barbican, yet the picture shows it about 60 m ahead. So it uses `facing: 35`, read off the picture.
+  - **Nice coverage, checked 2026-12-11:**
+    - Nice uses Panoramax (France) and IGN maps like Paris. July 2024 IGN car pictures cover the Promenade, the Negresco and Place Masséna (the car roof shows at the bottom, and Masséna has Tour de France fencing). June 2024 pedestrian pictures (the photographer's cap at the bottom) cover the old town.
+    - None: Castle Hill (Panoramax, Mapillary and Commons have no sphere on the hill; the nearest are lanes at its foot) and the Orthodox cathedral (only car pictures 120 m off, which can't see it). They have `streetView: false`. Castle Hill's card photo is the view from the top (`image`).
+    - Nice's Panoramax pictures are on hosts Node's `fetch` times out on from here; download previews with curl.
+    - Place Masséna's pin sits on the square's east side, so its view turns to the arcades rather than the event fencing. Nice Cathedral and Palais Lascaris have pictures within 25 m, so they set `facing`; so does the Promenade, whose pin is on its picture.
+    - Narration says Nice as `[Nice](/nˈiːs/)`: plain "Nice" is read like the adjective.
   - **Curating:** run `npm run data:panos <poi> [radius]`, then download candidates' previews and *look at them*. The nearest picture is often a side street that can't see the landmark.
   - The Panoramax rules below are about Panoramax only.
   - A picture counts as 360° only when it declares it (`field_of_view: 360` or GPano equirectangular) **and** it is about 2:1. The ratio check drops cylindrical strips.

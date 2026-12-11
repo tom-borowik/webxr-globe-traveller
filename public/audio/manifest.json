@@ -12,6 +12,12 @@
       "duration": 27.62,
       "bytes": 220992
     },
+    "city:nice": {
+      "file": "city-nice.mp3",
+      "hash": "9605954130501005",
+      "duration": 30.05,
+      "bytes": 240384
+    },
     "city:paris": {
       "file": "city-paris.mp3",
       "hash": "c1b66ac840759fe0",
@@ -113,6 +119,48 @@
       "hash": "f41c98a8c8380adc",
       "duration": 27.12,
       "bytes": 216960
+    },
+    "poi:nice/castle-hill": {
+      "file": "poi-nice-castle-hill.mp3",
+      "hash": "e5d24e192ca0c9ec",
+      "duration": 29.26,
+      "bytes": 234048
+    },
+    "poi:nice/negresco": {
+      "file": "poi-nice-negresco.mp3",
+      "hash": "2deb0df1ce819e0c",
+      "duration": 27.22,
+      "bytes": 217728
+    },
+    "poi:nice/nice-cathedral": {
+      "file": "poi-nice-nice-cathedral.mp3",
+      "hash": "2a41a17fc69c7794",
+      "duration": 28.18,
+      "bytes": 225408
+    },
+    "poi:nice/palais-lascaris": {
+      "file": "poi-nice-palais-lascaris.mp3",
+      "hash": "6bd46059dfb9fec8",
+      "duration": 29.9,
+      "bytes": 239232
+    },
+    "poi:nice/place-massena": {
+      "file": "poi-nice-place-massena.mp3",
+      "hash": "9ef6b2ddcd801641",
+      "duration": 25.13,
+      "bytes": 201024
+    },
+    "poi:nice/promenade-des-anglais": {
+      "file": "poi-nice-promenade-des-anglais.mp3",
+      "hash": "01c082f6c67b54c0",
+      "duration": 26.9,
+      "bytes": 215232
+    },
+    "poi:nice/russian-cathedral": {
+      "file": "poi-nice-russian-cathedral.mp3",
+      "hash": "6116486ce9cf6dbe",
+      "duration": 27.94,
+      "bytes": 223488
     },
     "poi:paris/arc-de-triomphe": {
       "file": "poi-paris-arc-de-triomphe.mp3",

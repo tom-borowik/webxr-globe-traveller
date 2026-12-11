@@ -6,8 +6,11 @@ Globe Traveller is a WebXR app that helps tourism students get to know world des
 2. **City:** a tabletop aerial map or street map with pins for the main points of interest. Pick one to read about it.
 3. **Street view:** step into a 360° photo taken at the place. On Quest you look all the way around with your head. Floor markers walk you to nearby photos, and a label points at the landmark.
 
-The proof of concept covers four destinations:
+A 3D compass rose turns with the view on the map and in street view, so north is always clear.
+
+The proof of concept covers five destinations:
 - **Paris:** Eiffel Tower, Arc de Triomphe, Champs-Élysées, Place de la Concorde, Louvre, Notre-Dame and Sacré-Cœur.
+- **Nice:** Promenade des Anglais, Hotel Negresco, Place Masséna, Nice Cathedral, Palais Lascaris, Castle Hill and St Nicholas Orthodox Cathedral. Street view is from Panoramax; Castle Hill and the Orthodox cathedral have none yet.
 - **Edinburgh:** Edinburgh Castle, Royal Mile, St Giles' Cathedral, Palace of Holyroodhouse, Arthur's Seat, Calton Hill and the National Museum of Scotland. Street view here needs a Mapillary token (see below).
 - **Rome:** Colosseum, Roman Forum, Pantheon, Trevi Fountain, Spanish Steps, Piazza Navona and St. Peter's Basilica. Street view is from Mapillary too; the Roman Forum has none yet.
 - **Kraków:** Main Market Square, St. Mary's Basilica, Wawel Castle, Kazimierz, the Barbican, Collegium Maius and Schindler's Factory. Street view is from Mapillary; Kazimierz, Collegium Maius and Schindler's Factory have none yet.
